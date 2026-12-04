@@ -5,14 +5,23 @@ on:
     paths:
       - "daily_pworld_actions.py"
   schedule:
-    # 日本時間 06:00
-    - cron: "0 21 * * *"
+    # GitHubの定時実行は数時間遅れたり飛ばされたりするため、1日3回実行する。
+    # ポスターは前日の夜に掲載されるので、夜・深夜・朝に取得する。
+    # 日本時間 20:17 / 23:47 / 06:37（UTC表記）
+    - cron: "17 11 * * *"
+    - cron: "47 14 * * *"
+    - cron: "37 21 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   pages: write
   id-token: write
+
+# 同じワークフローが重なって走ったときに、データを取り合わないようにする
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -66,7 +75,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site
           git diff --cached --quiet || git commit -m "自動更新: P-WORLD告知データ"
-          git push
+          # 別のワークフロー（みんレポ収集）が先にpushしていても失敗しないよう、取り込んでからpushする
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 10
+          done
 
       - name: GitHub Pages用ファイル作成
         uses: actions/upload-pages-artifact@v3

@@ -54,4 +54,8 @@ jobs:
 
           git diff --cached --quiet || git commit -m "Update daily P-WORLD and Minrepo data"
 
-          git push
+          # 告知収集のワークフローが先にpushしていても失敗しないよう、取り込んでからpushする
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 10
+          done
