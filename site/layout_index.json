@@ -22,6 +22,10 @@
   "layout_002": {
     "images": [
       {
+        "date": "2026-09-16",
+        "filename": "1791605460588.jpg"
+      },
+      {
         "date": "2026-09-29",
         "filename": "1791026615308.jpg"
       },
@@ -41,6 +45,10 @@
   },
   "layout_004": {
     "images": [
+      {
+        "date": "2026-09-21",
+        "filename": "1791605428396.jpg"
+      },
       {
         "date": "2026-10-03",
         "filename": "01.jpg"
@@ -79,6 +87,14 @@
       },
       {
         "date": "2026-10-07",
+        "filename": "06.jpg"
+      },
+      {
+        "date": "2026-10-27",
+        "filename": "06.jpg"
+      },
+      {
+        "date": "2026-11-17",
         "filename": "06.jpg"
       }
     ]
@@ -127,6 +143,10 @@
       },
       {
         "date": "2026-10-13",
+        "filename": "06.jpg"
+      },
+      {
+        "date": "2026-11-21",
         "filename": "06.jpg"
       }
     ]
@@ -203,14 +223,6 @@
       }
     ]
   },
-  "layout_018": {
-    "images": [
-      {
-        "date": "2026-09-16",
-        "filename": "1791605460588.jpg"
-      }
-    ]
-  },
   "layout_019": {
     "images": [
       {
@@ -220,6 +232,10 @@
       {
         "date": "2026-09-28",
         "filename": "1791605379620.jpg"
+      },
+      {
+        "date": "2026-11-18",
+        "filename": "06.jpg"
       }
     ]
   },
@@ -228,14 +244,6 @@
       {
         "date": "2026-09-20",
         "filename": "1791605434997.jpg"
-      }
-    ]
-  },
-  "layout_021": {
-    "images": [
-      {
-        "date": "2026-09-21",
-        "filename": "1791605428396.jpg"
       }
     ]
   },
@@ -260,6 +268,10 @@
       {
         "date": "2026-11-03",
         "filename": "06.jpg"
+      },
+      {
+        "date": "2026-11-14",
+        "filename": "06.jpg"
       }
     ]
   },
@@ -268,11 +280,7 @@
       {
         "date": "2026-09-24",
         "filename": "1791605404108.jpg"
-      }
-    ]
-  },
-  "layout_025": {
-    "images": [
+      },
       {
         "date": "2026-10-21",
         "filename": "06.jpg"
@@ -283,18 +291,6 @@
     "images": [
       {
         "date": "2026-10-26",
-        "filename": "06.jpg"
-      }
-    ]
-  },
-  "layout_027": {
-    "images": [
-      {
-        "date": "2026-10-27",
-        "filename": "06.jpg"
-      },
-      {
-        "date": "2026-11-17",
         "filename": "06.jpg"
       }
     ]
@@ -327,34 +323,10 @@
       }
     ]
   },
-  "layout_033": {
-    "images": [
-      {
-        "date": "2026-11-14",
-        "filename": "06.jpg"
-      }
-    ]
-  },
-  "layout_034": {
-    "images": [
-      {
-        "date": "2026-11-18",
-        "filename": "06.jpg"
-      }
-    ]
-  },
   "layout_035": {
     "images": [
       {
         "date": "2026-11-19",
-        "filename": "06.jpg"
-      }
-    ]
-  },
-  "layout_036": {
-    "images": [
-      {
-        "date": "2026-11-21",
         "filename": "06.jpg"
       }
     ]
@@ -396,6 +368,22 @@
       {
         "date": "2026-12-04",
         "filename": "07.jpg"
+      }
+    ]
+  },
+  "layout_042": {
+    "images": [
+      {
+        "date": "2026-12-02",
+        "filename": "manual_1202.jpg"
+      }
+    ]
+  },
+  "layout_043": {
+    "images": [
+      {
+        "date": "2026-12-03",
+        "filename": "manual_1203.jpg"
       }
     ]
   }

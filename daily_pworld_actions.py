@@ -173,6 +173,17 @@ def image_file_name(url, content):
     return f"pw{version}_{slot}{ext}"
 
 
+def upload_time(url):
+    """P-WORLDの画像URLの末尾（?1796296362）はアップロード時刻（UNIX秒）。読めなければ None。"""
+    digits = re.sub(r"\D", "", urlparse(url).query or "")
+    if len(digits) != 10:
+        return None
+    try:
+        return datetime.fromtimestamp(int(digits), JST)
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
 def file_sha1(path):
     with open(path, "rb") as f:
         return hashlib.sha1(f.read()).hexdigest()
@@ -427,7 +438,8 @@ def main():
         record = seen.get(url)
 
         # 判定済みの画像は、日付付きでまだファイルが無い場合だけ取り直す
-        if record:
+        # （alt が書き換えられていたら判定し直す）
+        if record and record.get("alt") == alt:
             saved = record.get("saved")
             if not saved or os.path.isfile(os.path.join(DATA_DIR, saved)):
                 print(f"- 判定済み: alt「{alt}」 {record.get('decision')}")
@@ -445,8 +457,13 @@ def main():
             f.write(content)
 
         decision, target_date = None, None
+        uploaded = upload_time(url)
         if poster_date == OUT_OF_RANGE:
             decision = "対象外（alt日付が今日から離れている）"
+        elif poster_date and uploaded and uploaded.date() > poster_date:
+            # ホールが画像だけ差し替えて alt を前のまま残すことがある（2026-12-04 に発生）。
+            # その日を過ぎてから上げた画像がその日のポスターであるはずはないので採用しない。
+            decision = f"保留（alt「{alt}」より後の {uploaded:%m/%d %H:%M} に掲載。altが古いまま画像だけ差し替えられた可能性）"
         elif poster_date:
             decision, target_date = "採用（alt日付）", poster_date
         else:

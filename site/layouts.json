@@ -28,9 +28,14 @@
   },
   {
     "id": "layout_002",
-    "count": 2,
-    "representative": "images/2026-09-29/1791026615308.jpg",
+    "count": 3,
+    "representative": "images/2026-09-16/1791605460588.jpg",
     "images": [
+      {
+        "date": "2026-09-16",
+        "filename": "1791605460588.jpg",
+        "url": "images/2026-09-16/1791605460588.jpg"
+      },
       {
         "date": "2026-09-29",
         "filename": "1791026615308.jpg",
@@ -57,9 +62,14 @@
   },
   {
     "id": "layout_004",
-    "count": 2,
-    "representative": "images/2026-10-03/01.jpg",
+    "count": 3,
+    "representative": "images/2026-09-21/1791605428396.jpg",
     "images": [
+      {
+        "date": "2026-09-21",
+        "filename": "1791605428396.jpg",
+        "url": "images/2026-09-21/1791605428396.jpg"
+      },
       {
         "date": "2026-10-03",
         "filename": "01.jpg",
@@ -101,7 +111,7 @@
   },
   {
     "id": "layout_006",
-    "count": 2,
+    "count": 4,
     "representative": "images/2026-09-17/1791605451935.jpg",
     "images": [
       {
@@ -113,6 +123,16 @@
         "date": "2026-10-07",
         "filename": "06.jpg",
         "url": "images/2026-10-07/06.jpg"
+      },
+      {
+        "date": "2026-10-27",
+        "filename": "06.jpg",
+        "url": "images/2026-10-27/06.jpg"
+      },
+      {
+        "date": "2026-11-17",
+        "filename": "06.jpg",
+        "url": "images/2026-11-17/06.jpg"
       }
     ]
   },
@@ -169,7 +189,7 @@
   },
   {
     "id": "layout_010",
-    "count": 2,
+    "count": 3,
     "representative": "images/2026-09-12/1791605498577.jpg",
     "images": [
       {
@@ -181,6 +201,11 @@
         "date": "2026-10-13",
         "filename": "06.jpg",
         "url": "images/2026-10-13/06.jpg"
+      },
+      {
+        "date": "2026-11-21",
+        "filename": "06.jpg",
+        "url": "images/2026-11-21/06.jpg"
       }
     ]
   },
@@ -287,20 +312,8 @@
     ]
   },
   {
-    "id": "layout_018",
-    "count": 1,
-    "representative": "images/2026-09-16/1791605460588.jpg",
-    "images": [
-      {
-        "date": "2026-09-16",
-        "filename": "1791605460588.jpg",
-        "url": "images/2026-09-16/1791605460588.jpg"
-      }
-    ]
-  },
-  {
     "id": "layout_019",
-    "count": 2,
+    "count": 3,
     "representative": "images/2026-09-18/1791605442215.jpg",
     "images": [
       {
@@ -312,6 +325,11 @@
         "date": "2026-09-28",
         "filename": "1791605379620.jpg",
         "url": "images/2026-09-28/1791605379620.jpg"
+      },
+      {
+        "date": "2026-11-18",
+        "filename": "06.jpg",
+        "url": "images/2026-11-18/06.jpg"
       }
     ]
   },
@@ -324,18 +342,6 @@
         "date": "2026-09-20",
         "filename": "1791605434997.jpg",
         "url": "images/2026-09-20/1791605434997.jpg"
-      }
-    ]
-  },
-  {
-    "id": "layout_021",
-    "count": 1,
-    "representative": "images/2026-09-21/1791605428396.jpg",
-    "images": [
-      {
-        "date": "2026-09-21",
-        "filename": "1791605428396.jpg",
-        "url": "images/2026-09-21/1791605428396.jpg"
       }
     ]
   },
@@ -353,7 +359,7 @@
   },
   {
     "id": "layout_023",
-    "count": 3,
+    "count": 4,
     "representative": "images/2026-09-26/1791605388855.jpg",
     "images": [
       {
@@ -370,26 +376,24 @@
         "date": "2026-11-03",
         "filename": "06.jpg",
         "url": "images/2026-11-03/06.jpg"
+      },
+      {
+        "date": "2026-11-14",
+        "filename": "06.jpg",
+        "url": "images/2026-11-14/06.jpg"
       }
     ]
   },
   {
     "id": "layout_024",
-    "count": 1,
+    "count": 2,
     "representative": "images/2026-09-24/1791605404108.jpg",
     "images": [
       {
         "date": "2026-09-24",
         "filename": "1791605404108.jpg",
         "url": "images/2026-09-24/1791605404108.jpg"
-      }
-    ]
-  },
-  {
-    "id": "layout_025",
-    "count": 1,
-    "representative": "images/2026-10-21/06.jpg",
-    "images": [
+      },
       {
         "date": "2026-10-21",
         "filename": "06.jpg",
@@ -406,23 +410,6 @@
         "date": "2026-10-26",
         "filename": "06.jpg",
         "url": "images/2026-10-26/06.jpg"
-      }
-    ]
-  },
-  {
-    "id": "layout_027",
-    "count": 2,
-    "representative": "images/2026-10-27/06.jpg",
-    "images": [
-      {
-        "date": "2026-10-27",
-        "filename": "06.jpg",
-        "url": "images/2026-10-27/06.jpg"
-      },
-      {
-        "date": "2026-11-17",
-        "filename": "06.jpg",
-        "url": "images/2026-11-17/06.jpg"
       }
     ]
   },
@@ -468,30 +455,6 @@
     ]
   },
   {
-    "id": "layout_033",
-    "count": 1,
-    "representative": "images/2026-11-14/06.jpg",
-    "images": [
-      {
-        "date": "2026-11-14",
-        "filename": "06.jpg",
-        "url": "images/2026-11-14/06.jpg"
-      }
-    ]
-  },
-  {
-    "id": "layout_034",
-    "count": 1,
-    "representative": "images/2026-11-18/06.jpg",
-    "images": [
-      {
-        "date": "2026-11-18",
-        "filename": "06.jpg",
-        "url": "images/2026-11-18/06.jpg"
-      }
-    ]
-  },
-  {
     "id": "layout_035",
     "count": 1,
     "representative": "images/2026-11-19/06.jpg",
@@ -500,18 +463,6 @@
         "date": "2026-11-19",
         "filename": "06.jpg",
         "url": "images/2026-11-19/06.jpg"
-      }
-    ]
-  },
-  {
-    "id": "layout_036",
-    "count": 1,
-    "representative": "images/2026-11-21/06.jpg",
-    "images": [
-      {
-        "date": "2026-11-21",
-        "filename": "06.jpg",
-        "url": "images/2026-11-21/06.jpg"
       }
     ]
   },
@@ -572,6 +523,30 @@
         "date": "2026-12-04",
         "filename": "07.jpg",
         "url": "images/2026-12-04/07.jpg"
+      }
+    ]
+  },
+  {
+    "id": "layout_042",
+    "count": 1,
+    "representative": "images/2026-12-02/manual_1202.jpg",
+    "images": [
+      {
+        "date": "2026-12-02",
+        "filename": "manual_1202.jpg",
+        "url": "images/2026-12-02/manual_1202.jpg"
+      }
+    ]
+  },
+  {
+    "id": "layout_043",
+    "count": 1,
+    "representative": "images/2026-12-03/manual_1203.jpg",
+    "images": [
+      {
+        "date": "2026-12-03",
+        "filename": "manual_1203.jpg",
+        "url": "images/2026-12-03/manual_1203.jpg"
       }
     ]
   }
