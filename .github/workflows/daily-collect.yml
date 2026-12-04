@@ -76,10 +76,13 @@ jobs:
           git add site
           git diff --cached --quiet || git commit -m "自動更新: P-WORLD告知データ"
           # 別のワークフロー（みんレポ収集）が先にpushしていても失敗しないよう、取り込んでからpushする
+          pushed=0
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && break
+            git pull --rebase --autostash origin main && git push && pushed=1 && break
             sleep 10
           done
+          # pushできなかったときは失敗として表示する（データが保存されていないことに気付けるように）
+          [ "$pushed" = "1" ] || { echo "pushに失敗しました"; exit 1; }
 
       - name: GitHub Pages用ファイル作成
         uses: actions/upload-pages-artifact@v3
