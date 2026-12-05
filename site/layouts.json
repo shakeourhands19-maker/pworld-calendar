@@ -480,25 +480,35 @@
   },
   {
     "id": "layout_038",
-    "count": 1,
+    "count": 2,
     "representative": "images/2026-11-29/08.jpg",
     "images": [
       {
         "date": "2026-11-29",
         "filename": "08.jpg",
         "url": "images/2026-11-29/08.jpg"
+      },
+      {
+        "date": "2026-12-06",
+        "filename": "pw1796460935_1-10.jpg",
+        "url": "images/2026-12-06/pw1796460935_1-10.jpg"
       }
     ]
   },
   {
     "id": "layout_039",
-    "count": 1,
+    "count": 2,
     "representative": "images/2026-11-29/10.jpg",
     "images": [
       {
         "date": "2026-11-29",
         "filename": "10.jpg",
         "url": "images/2026-11-29/10.jpg"
+      },
+      {
+        "date": "2026-12-06",
+        "filename": "pw1796460903_1-20.jpg",
+        "url": "images/2026-12-06/pw1796460903_1-20.jpg"
       }
     ]
   },
@@ -571,6 +581,18 @@
         "date": "2026-11-28",
         "filename": "manual_1128.jpg",
         "url": "images/2026-11-28/manual_1128.jpg"
+      }
+    ]
+  },
+  {
+    "id": "layout_046",
+    "count": 1,
+    "representative": "images/2026-12-06/pw1796461113_1-6.jpg",
+    "images": [
+      {
+        "date": "2026-12-06",
+        "filename": "pw1796461113_1-6.jpg",
+        "url": "images/2026-12-06/pw1796461113_1-6.jpg"
       }
     ]
   }
