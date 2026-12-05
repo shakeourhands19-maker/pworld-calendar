@@ -138,6 +138,34 @@ def parse_alt_date(alt, today):
 OUT_OF_RANGE = "out_of_range"
 
 
+def parse_alt_date_prefix(alt, today):
+    """alt が日付で始まり、後ろに文字が付く場合（"12/1入替" "12/5開店" "1210入替"）の日付を返す。
+
+    日付だけの alt と違い、新台情報などの別画像でも付く書き方なので、
+    呼び出し側で画像の文字（開店・時差開放）を確認してから採用すること。
+    """
+    if not alt:
+        return None
+    s = alt.strip().translate(str.maketrans("０１２３４５６７８９／", "0123456789/"))
+    m = re.match(r"(\d{1,2})[/.]\s*(\d{1,2})(?!\d)", s) or re.match(r"(\d{1,2})月\s*(\d{1,2})日?", s) or re.match(r"(\d{2})(\d{2})(?!\d)", s)
+    if not m:
+        return None
+    month, day = int(m.group(1)), int(m.group(2))
+    best = None
+    for year in (today.year - 1, today.year, today.year + 1):
+        try:
+            d = date(year, month, day)
+        except ValueError:
+            continue
+        if best is None or abs((d - today).days) < abs((best - today).days):
+            best = d
+    if best is None:
+        return None
+    if -DATE_WINDOW_PAST <= (best - today).days <= DATE_WINDOW_FUTURE:
+        return best
+    return None
+
+
 # ============================================================
 # 画像の一覧
 # ============================================================
@@ -466,6 +494,19 @@ def main():
             decision = f"保留（alt「{alt}」より後の {uploaded:%m/%d %H:%M} に掲載。altが古いまま画像だけ差し替えられた可能性）"
         elif poster_date:
             decision, target_date = "採用（alt日付）", poster_date
+        elif parse_alt_date_prefix(alt, today):
+            # "12/1入替" のように日付＋文字のalt。2026-12-01 の告知ポスターがこれで漏れた。
+            # 日付は alt から、告知ポスターかどうかは画像の文字で判断する。
+            prefix_date = parse_alt_date_prefix(alt, today)
+            text = run_ocr(temp_path)
+            if any(k.lower() in text for k in (x.lower() for x in HARD_EXCLUDE_KEYWORDS)):
+                decision = "除外（抽選案内）"
+            elif uploaded and uploaded.date() > prefix_date:
+                decision = f"保留（alt「{alt}」の日付より後の {uploaded:%m/%d %H:%M} に掲載）"
+            elif any(k.lower() in text for k in KEYWORDS):
+                decision, target_date = f"採用（alt先頭の日付＋OCR）", prefix_date
+            else:
+                decision = "対象外（日付付きaltだが開店・時差開放の文字なし）"
         else:
             text = run_ocr(temp_path)
             if any(k.lower() in text for k in (x.lower() for x in HARD_EXCLUDE_KEYWORDS)):
