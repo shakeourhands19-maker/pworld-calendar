@@ -167,7 +167,7 @@
   },
   {
     "id": "layout_009",
-    "count": 3,
+    "count": 4,
     "representative": "images/2026-10-11/07.jpg",
     "images": [
       {
@@ -184,6 +184,11 @@
         "date": "2026-11-06",
         "filename": "07.jpg",
         "url": "images/2026-11-06/07.jpg"
+      },
+      {
+        "date": "2026-12-12",
+        "filename": "pw1796987798_1-3.jpg",
+        "url": "images/2026-12-12/pw1796987798_1-3.jpg"
       }
     ]
   },
@@ -670,6 +675,18 @@
         "date": "2026-12-11",
         "filename": "pw1796977930_1-6.jpg",
         "url": "images/2026-12-11/pw1796977930_1-6.jpg"
+      }
+    ]
+  },
+  {
+    "id": "layout_053",
+    "count": 1,
+    "representative": "images/2026-12-12/pw1796987818_0-1.jpg",
+    "images": [
+      {
+        "date": "2026-12-12",
+        "filename": "pw1796987818_0-1.jpg",
+        "url": "images/2026-12-12/pw1796987818_0-1.jpg"
       }
     ]
   }
