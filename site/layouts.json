@@ -623,18 +623,13 @@
   },
   {
     "id": "layout_047",
-    "count": 3,
+    "count": 2,
     "representative": "images/2026-12-07/pw1796552601_1-4.jpg",
     "images": [
       {
         "date": "2026-12-07",
         "filename": "pw1796552601_1-4.jpg",
         "url": "images/2026-12-07/pw1796552601_1-4.jpg"
-      },
-      {
-        "date": "2026-12-16",
-        "filename": "pw1797413497_1-20.jpg",
-        "url": "images/2026-12-16/pw1797413497_1-20.jpg"
       },
       {
         "date": "2026-12-17",
@@ -699,12 +694,12 @@
   {
     "id": "layout_052",
     "count": 1,
-    "representative": "images/2026-12-11/pw1796977930_1-6.jpg",
+    "representative": "images/2026-12-12/pw1796977930_1-6.jpg",
     "images": [
       {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "filename": "pw1796977930_1-6.jpg",
-        "url": "images/2026-12-11/pw1796977930_1-6.jpg"
+        "url": "images/2026-12-12/pw1796977930_1-6.jpg"
       }
     ]
   },
@@ -845,6 +840,18 @@
         "date": "2026-12-27",
         "filename": "pw1798283506_1-20.jpg",
         "url": "images/2026-12-27/pw1798283506_1-20.jpg"
+      }
+    ]
+  },
+  {
+    "id": "layout_063",
+    "count": 1,
+    "representative": "images/2026-12-01/manual_1201.jpg",
+    "images": [
+      {
+        "date": "2026-12-01",
+        "filename": "manual_1201.jpg",
+        "url": "images/2026-12-01/manual_1201.jpg"
       }
     ]
   }
