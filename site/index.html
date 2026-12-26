@@ -42,15 +42,19 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .sm-date{font-size:14px;display:flex;align-items:center;gap:6px}.sm-date input{border:1px solid #ccc;border-radius:8px;padding:7px;font-size:15px}
 .sm-legend{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}.sm-chip{font-size:11px;border-radius:5px;padding:2px 6px;border:1px solid #ccc}.sm-chip.plus{background:#d9f2df;border-color:#8cc99a}.sm-chip.minus{background:#f9dcdc;border-color:#e0a0a0}.sm-chip.none{background:#fff}
 .sm-status{font-weight:600;color:#263a52}
-.sm-area h3{margin:0 0 6px}
-.sm-island{border-top:1px solid #e6e6e6;padding:8px 0 4px}.sm-island-title{font-size:12px;color:#666;margin-bottom:3px}
-.sm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px 6px}.sm-scroll>.sm-island{min-width:max-content}.sm-row-wrap{padding-bottom:3px}.sm-hint{margin:-2px 0 4px;font-size:11px}
-.sm-row{display:flex;gap:3px;min-width:max-content}
-.sm-block{display:flex;flex-direction:column;min-width:0}
-.sm-block-head{border:0;border-radius:5px 5px 0 0;padding:3px 4px;font-size:11px;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1d2a38}.sm-block-head span{font-weight:400;color:#556}
-.sm-cells{display:flex;gap:1px}
-.sm-cell{flex:1 0 28px;width:28px;height:34px;border:1px solid #c4ccd4;background:#fff;border-radius:3px;padding:0;font-size:10px;font-weight:700;color:#1d2a38;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
-.sm-cell.auto{color:#4a6a8a;font-weight:600}.sm-cell.plus{background:#d9f2df;border-color:#8cc99a}.sm-cell.minus{background:#f9dcdc;border-color:#e0a0a0}.sm-cell.blocked{background:#b8b8b8;color:#555;border-color:#999}.sm-cell.named{box-shadow:inset 0 -3px 0 #f0b400}
+.sm-key{font-size:12px;border-radius:5px;padding:2px 7px}.sm-key.s,.sm-name.s{background:#dbe9fb;color:#123f78}.sm-key.j,.sm-name.j{background:#dcf0dc;color:#1c5427}.sm-key.o,.sm-name.o{background:#e9e2fa;color:#46318f}.sm-key.v,.sm-name.v{background:#e6e6e6;color:#444}.sm-key.chk{border:1.5px dashed #b45309;color:#8a4200}
+#smMap svg{display:block;width:100%;max-width:560px;margin:0 auto}
+.sm-isl{cursor:pointer;outline:none}.sm-isl .frame{fill:transparent;stroke:#b9c2cc;stroke-width:1}.sm-isl:focus-visible .frame,.sm-isl.on .frame{stroke:#111;stroke-width:2.2}
+#smMap text{font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:central}#smMap text.nt{font-weight:400;fill:#666}
+#smMap .s,.sm-arc .s{fill:#dbe9fb}#smMap .j{fill:#dcf0dc}#smMap .o{fill:#e9e2fa}#smMap .v{fill:#e6e6e6}#smMap text.s{fill:#123f78}#smMap text.j{fill:#1c5427}#smMap text.o{fill:#46318f}#smMap text.v{fill:#444}#smMap .chk{fill:none;stroke:#b45309;stroke-width:1.4;stroke-dasharray:3 2}
+#smDetail{scroll-margin-top:116px}.sm-dhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sm-dhead h3{margin:0}.sm-dhead button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:7px 10px;font-size:13px}
+.sm-side{font-size:12px;color:#666;margin:12px 0 4px}
+.sm-name{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-radius:7px;padding:8px 10px;font-size:15px;font-weight:700;text-align:left}.sm-name span{white-space:nowrap;font-weight:400;font-size:13px}
+.sm-warn{font-size:12px;color:#8a4200;margin:4px 0 0}
+.sm-cells{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+.sm-cell{width:48px;height:42px;border:1px solid #b9c2cc;background:#fff;border-radius:7px;padding:0;font-size:14px;font-weight:700;color:#1d2a38;font-variant-numeric:tabular-nums}.sm-cell.empty{color:#8a949e;font-weight:400}
+.sm-cell.auto{color:#4a6a8a;font-weight:600}.sm-cell.plus{background:#d9f2df;border-color:#8cc99a}.sm-cell.minus{background:#f9dcdc;border-color:#e0a0a0}.sm-cell.blocked{background:#b8b8b8;color:#444;border-color:#999}.sm-cell.named{box-shadow:inset 0 -3px 0 #f0b400}
+.sm-arc{display:block;width:100%;max-width:440px;margin:6px auto 12px}.sm-arc g{cursor:pointer;outline:none}.sm-arc rect{fill:#fff;stroke:#b9c2cc}.sm-arc text{font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d2a38}.sm-arc .empty text{fill:#8a949e;font-weight:400}.sm-arc .auto text{fill:#4a6a8a}.sm-arc .plus rect{fill:#d9f2df;stroke:#8cc99a}.sm-arc .minus rect{fill:#f9dcdc;stroke:#e0a0a0}.sm-arc .blocked rect{fill:#b8b8b8}.sm-arc g:focus-visible rect{stroke:#111;stroke-width:2}
 .sm-sheet{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end;justify-content:center}.sm-sheet.hidden{display:none}
 .sm-sheet-body{background:#fff;width:100%;max-width:520px;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}.sm-sheet-body h3{margin:0 0 8px}
 .sm-check{display:flex;align-items:center;gap:6px;font-size:14px;margin-top:10px}.sm-check select{border:1px solid #ccc;border-radius:6px;padding:5px;font-size:14px}
@@ -84,11 +88,13 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <h2>スロット島図</h2>
 <label class="sm-date">日付 <input id="smDate" type="date" onchange="smChangeDate()"></label>
 </div>
-<p class="small">チラシ（2026/11/27 新スロットエリア）の配置に、P-WORLDの機種別台数を当てはめた仮の島図です。台数が違うブロックは、機種名の帯をタップして直せます。台番号は、台を1つタップして番号を入れると、同じ列の残りが連番で埋まります（4と9が付く番号は飛ばします）。</p>
+<p class="small">島をタップすると、下に台が大きく出ます。台を1つタップして台番号を入れると、同じ列の残りが連番で埋まります（4と9が付く番号は飛ばします）。機種名の帯をタップすると、機種名と台数を直せます。</p>
+<div class="sm-legend"><span class="sm-key s">スマスロ</span><span class="sm-key j">ジャグラー</span><span class="sm-key o">沖スロ</span><span class="sm-key v">バラエティ</span><span class="sm-key chk">入替で要確認</span></div>
 <div class="sm-legend"><span class="sm-chip plus">プラス</span><span class="sm-chip minus">マイナス</span><span class="sm-chip none">データなし</span><span id="smDataNote" class="small"></span></div>
 <p id="smStatus" class="small sm-status"></p>
 </div>
-<div id="smMap"></div>
+<div class="card"><div id="smMap"></div></div>
+<div id="smDetail" class="card" aria-live="polite"></div>
 <div class="card">
 <h3>機種別の台番号をまとめて登録</h3>
 <p class="small">サイトセブンなどからコピーした台番号を貼り付けると、同じ機種のブロックに小さい番号から順に配置します。1行ごとに「機種名 台番号 台番号…」または「台番号 機種名」の形式にしてください。</p>
@@ -97,8 +103,8 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <p id="smBulkStatus" class="small"></p>
 </div>
 <div class="card">
-<h3>チラシの島に載っていない機種</h3>
-<p class="small">P-WORLD（2026/12/04時点）にあって、チラシに名前がない機種です。バラエティコーナーなどに置かれていると思われます。バラエティの台をタップすると、その台だけ機種名を入れられます。</p>
+<h3>配置未確認の機種</h3>
+<p class="small">P-WORLD（2026/12/26更新）にあって、島図に場所がない機種です。場所がわかったら、島の機種名の帯をタップして名前を選び直してください。バラエティの台は、台をタップすると機種名を入れられます。</p>
 <div id="smUnplaced"></div>
 </div>
 <div class="card">
@@ -156,27 +162,30 @@ async function openCalendarDate(date){
 // ブロック: [表示名, P-WORLD機種名, 仮の台数]
 const SM_LAYOUT=[
  {id:'L',title:'左エリア（カウンター側）',islands:[
-  {title:'壁際（上）',rows:[[['L東京喰種','Ｌ 東京喰種',11],['L戦国乙女5','Ｌ戦国乙女５ 業火を穿つ宿焔の双刃',9]]]},
-  {title:'島1',rows:[[['L東京喰種','Ｌ 東京喰種',11],['L戦国乙女5','Ｌ戦国乙女５ 業火を穿つ宿焔の双刃',9]],[['Lカバネリ 海門決戦','スマスロ 甲鉄城のカバネリ 海門（うなと）決戦',15]]]},
-  {title:'島2',rows:[[['Lカバネリ 海門決戦','スマスロ 甲鉄城のカバネリ 海門（うなと）決戦',14]],[['L SAO2','スロット ソードアート・オンラインＩＩ',5],['Lリコリス','スマスロ リコリス・リコイル',4],['Lモンキーターン','スマスロモンキーターンＶ',4],['Lマギレコ','スマスロ マギアレコード 魔法少女まどか☆マギカ外伝',3]]]},
-  {title:'島3',rows:[[['L SAO2','スロット ソードアート・オンラインＩＩ',5],['Lリコリス','スマスロ リコリス・リコイル',3],['Lモンキーターン','スマスロモンキーターンＶ',4],['Lマギレコ','スマスロ マギアレコード 魔法少女まどか☆マギカ外伝',3]],[['L真打 吉宗','真打 吉宗',5],['Lミリオンゴッド','スマスロ ミリオンゴッド‐神々の軌跡‐',5],['L獣王','スマスロ 獣王',4]]]},
-  {title:'島4',rows:[[['L真打 吉宗','真打 吉宗',5],['Lミリオンゴッド','スマスロ ミリオンゴッド‐神々の軌跡‐',4],['L獣王','スマスロ 獣王',4]],[['沖ドキ!ゴージャス','沖ドキ！ゴージャス ３０Φ',11],['沖ドキ!GOLD','沖ドキ！ＧＯＬＤ‐３０',6]]]},
-  {title:'島5',rows:[[['沖ドキ!ゴージャス','沖ドキ！ゴージャス ３０Φ',10],['沖ドキ!GOLD','沖ドキ！ＧＯＬＤ‐３０',6]],[['沖ドキ!BLACK','沖ドキ！ＢＬＡＣＫ',11],['L沖ドキ!DUO','スマスロ 沖ドキ！ＤＵＯ アンコール',3],['Lチバリヨ2','チバリヨ２',4]]]},
-  {title:'島6',rows:[[['沖ドキ!BLACK','沖ドキ！ＢＬＡＣＫ',10],['Lハナハナ','スマート沖スロ ニューキングハナハナＶ',6]],[['L北斗の拳','スマスロ北斗の拳',11],['L転生の章2','スマスロ 北斗の拳 転生の章２',6]]]},
-  {title:'島7（裏は4円パチンコ）',rows:[[['L北斗の拳','スマスロ北斗の拳',11],['L転生の章2','スマスロ 北斗の拳 転生の章２',6]]]}
+  {title:'左上の壁際',rows:[[['L東京喰種','Ｌ 東京喰種',11],['L戦国乙女5','Ｌ戦国乙女５ 業火を穿つ宿焔の双刃',9]]]},
+  {title:'左 島1',rows:[[['L東京喰種','Ｌ 東京喰種',11],['L戦国乙女5','Ｌ戦国乙女５ 業火を穿つ宿焔の双刃',9]],[['Lカバネリ 海門決戦','スマスロ 甲鉄城のカバネリ 海門（うなと）決戦',15]]]},
+  {title:'左 島2',rows:[[['Lカバネリ 海門決戦','スマスロ 甲鉄城のカバネリ 海門（うなと）決戦',14]],[['L SAO2','スロット ソードアート・オンラインＩＩ',5],['Lリコリス','スマスロ リコリス・リコイル',3],['Lモンキーターン','スマスロモンキーターンＶ',4],['Lマギレコ','スマスロ マギアレコード 魔法少女まどか☆マギカ外伝',3]]]},
+  {title:'左 島3',rows:[[['L SAO2','スロット ソードアート・オンラインＩＩ',5],['Lリコリス','スマスロ リコリス・リコイル',3],['Lモンキーターン','スマスロモンキーターンＶ',4],['Lマギレコ','スマスロ マギアレコード 魔法少女まどか☆マギカ外伝',3]],[['L真打 吉宗','真打 吉宗',5],['Lミリオンゴッド','スマスロ ミリオンゴッド‐神々の軌跡‐',5],['L獣王','スマスロ 獣王',4]]]},
+  {title:'左 島4',rows:[[['L真打 吉宗','真打 吉宗',5],['Lミリオンゴッド','スマスロ ミリオンゴッド‐神々の軌跡‐',4],['L獣王','スマスロ 獣王',4]],[['沖ドキ!ゴージャス','沖ドキ！ゴージャス ３０Φ',11],['沖ドキ!GOLD','沖ドキ！ＧＯＬＤ‐３０',6]]]},
+  {title:'左 島5',rows:[[['沖ドキ!ゴージャス','沖ドキ！ゴージャス ３０Φ',10],['沖ドキ!GOLD','沖ドキ！ＧＯＬＤ‐３０',6]],[['沖ドキ!BLACK','沖ドキ！ＢＬＡＣＫ',11],['L沖ドキ!DUO','スマスロ 沖ドキ！ＤＵＯ アンコール',3],['Lチバリヨ2','チバリヨ２',4]]]},
+  {title:'左 島6',rows:[[['沖ドキ!BLACK','沖ドキ！ＢＬＡＣＫ',10],['Lハナハナ','スマート沖スロ ニューキングハナハナＶ',6]],[['L北斗の拳','スマスロ北斗の拳',11],['L転生の章2','スマスロ 北斗の拳 転生の章２',6]]]},
+  {title:'左 島7',rows:[[['L北斗の拳','スマスロ北斗の拳',11],['L転生の章2','スマスロ 北斗の拳 転生の章２',6]]]},
+  {title:'左下 禁煙コーナー',rows:[[['Lリコリス','スマスロ リコリス・リコイル',1]]]}
  ]},
  {id:'R',title:'右エリア（ジャグラー側）',islands:[
-  {title:'新エリア 壁際（上）',rows:[[['L SAO ガンゲイル','Ｌ ソードアート・オンライン オルタナティブ ガンゲイル・オンライン',4],['Lモンハンライズ','スマスロ モンスターハンターライズ',6],['Lゴジラ対エヴァ2','Ｌパチスロ ゴジラ対エヴァンゲリオン ２',5]]]},
-  {title:'島A',rows:[[['L聖闘士星矢','Ｌ聖闘士星矢 黄金十二宮',4],['L牙狼','Ｌ牙狼 闇を照らす者',3],['Lサンブレイク','スマスロ モンスターハンターライズ：サンブレイク',6],['L攻殻機動隊','スマスロ 攻殻機動隊',4]],[['ゴーゴージャグラー3','ゴーゴージャグラー３',6],['ウルトラミラクル','ウルトラミラクルジャグラー',4],['ミスタージャグラー','ミスタージャグラー',4]]]},
-  {title:'島B',rows:[[['ゴーゴージャグラー3','ゴーゴージャグラー３',14]],[['ネオアイム','ネオアイムジャグラーＥＸ',2],['ファンキー2','ファンキージャグラー２',6],['ハッピー','ハッピージャグラーＶ ＩＩＩ',4]]]},
-  {title:'島C',rows:[[['ネオアイムジャグラーEX','ネオアイムジャグラーＥＸ',16]],[['ネオアイムジャグラーEX','ネオアイムジャグラーＥＸ',16]]]},
-  {title:'島D',rows:[[['ネオアイムジャグラーEX','ネオアイムジャグラーＥＸ',16]],[['マイジャグラーVI','マイジャグラーＶＩ',9],['マイジャグラーV','マイジャグラーＶ',5],['ジャグラーガールズ','ジャグラーガールズＳＳ',3]]]},
-  {title:'島E',rows:[[['マイジャグラーVI','マイジャグラーＶＩ',9],['マイジャグラーV','マイジャグラーＶ',5],['ジャグラーガールズ','ジャグラーガールズＳＳ',3]],[['L青ブタ','Ｌ青春ブタ野郎はバニーガール先輩の夢を見ない',6],['L魔法少女','Ｌ魔法少女にあこがれて',3],['Lパリピ孔明','スマスロパリピ孔明',1],['Lラグナドール','スマスロ ラグナドール',3],['L絆2天膳','スマスロバジリスク～甲賀忍法帖～絆２ 天膳 ＢＬＡＣＫ ＥＤＩＴＩＯＮ',3]]]},
-  {title:'島F',rows:[[['L禁書目録2','スマスロ とある魔術の禁書目録２',6],['L戦国コレクション6','戦国コレクション６',5],['L炎炎ノ消防隊2','Ｌパチスロ 炎炎ノ消防隊２',3],['L Vivy','スロット Ｖｉｖｙ ‐Ｆｌｕｏｒｉｔｅ Ｅｙｅ’ｓ Ｓｏｎｇ‐',3]],[['バラエティコーナー','',16]]]}
+  {title:'右上の壁際',rows:[[['L SAO ガンゲイル','Ｌ ソードアート・オンライン オルタナティブ ガンゲイル・オンライン',4],['Lモンハンライズ','スマスロ モンスターハンターライズ',6],['Lゴジラ対エヴァ2','Ｌパチスロ ゴジラ対エヴァンゲリオン ２',5]]]},
+  {title:'右 島A',rows:[[['L聖闘士星矢','Ｌ聖闘士星矢 黄金十二宮',4],['L牙狼','Ｌ牙狼 闇を照らす者',3],['Lサンブレイク','スマスロ モンスターハンターライズ：サンブレイク',6],['L攻殻機動隊','スマスロ 攻殻機動隊',4]],[['ゴーゴージャグラー3','ゴーゴージャグラー３',6],['ウルトラミラクル','ウルトラミラクルジャグラー',4],['ミスタージャグラー','ミスタージャグラー',4]]]},
+  {title:'右 島B',rows:[[['ゴーゴージャグラー3','ゴーゴージャグラー３',14]],[['ネオアイム','ネオアイムジャグラーＥＸ',2],['ファンキー2','ファンキージャグラー２',6],['ハッピー','ハッピージャグラーＶ ＩＩＩ',4]]]},
+  {title:'右 島C',rows:[[['ネオアイムジャグラーEX','ネオアイムジャグラーＥＸ',16]],[['ネオアイムジャグラーEX','ネオアイムジャグラーＥＸ',16]]]},
+  {title:'右 島D',rows:[[['ネオアイムジャグラーEX','ネオアイムジャグラーＥＸ',16]],[['マイジャグラーVI','マイジャグラーＶＩ',9],['マイジャグラーV','マイジャグラーＶ',5],['ジャグラーガールズ','ジャグラーガールズＳＳ',3]]]},
+  {title:'右 島E',rows:[[['マイジャグラーVI','マイジャグラーＶＩ',9],['マイジャグラーV','マイジャグラーＶ',5],['ジャグラーガールズ','ジャグラーガールズＳＳ',3]],[['L青ブタ','Ｌ青春ブタ野郎はバニーガール先輩の夢を見ない',6],['L魔法少女','Ｌ魔法少女にあこがれて',3],['Lパリピ孔明','スマスロパリピ孔明',1],['Lラグナドール','スマスロ ラグナドール',3],['L絆2天膳','スマスロバジリスク～甲賀忍法帖～絆２ 天膳 ＢＬＡＣＫ ＥＤＩＴＩＯＮ',3]]]},
+  {title:'右 島F',rows:[[['L禁書目録2','スマスロ とある魔術の禁書目録２',6],['L戦国コレクション6','戦国コレクション６',5],['L炎炎ノ消防隊2','Ｌパチスロ 炎炎ノ消防隊２',3],['L Vivy','スロット Ｖｉｖｙ ‐Ｆｌｕｏｒｉｔｅ Ｅｙｅ’ｓ Ｓｏｎｇ‐',3]],[['バラエティコーナー','',16]]]},
+  {title:'右 島G',rows:[[['バラエティコーナー','',16]]]}
  ]}
 ];
-// P-WORLD スロット設置機種（2026/12/04）
-const SM_PWORLD={'ネオアイムジャグラーＥＸ':50,'チバリヨ２':4,'Ｌ 東京喰種':22,'プリズムナナ':1,'沖ドキ！ＢＬＡＣＫ':21,'スマスロ 甲鉄城のカバネリ 海門（うなと）決戦':29,'ゴーゴージャグラー３':20,'沖ドキ！ゴージャス ３０Φ':21,'Ｌ戦国乙女５ 業火を穿つ宿焔の双刃':18,'スマスロ北斗の拳':22,'スマスロ 北斗の拳 転生の章２':12,'マイジャグラーＶＩ':18,'真打 吉宗':10,'沖ドキ！ＧＯＬＤ‐３０':12,'スマスロ ミリオンゴッド‐神々の軌跡‐':9,'スロット ソードアート・オンラインＩＩ':10,'スマスロモンキーターンＶ':8,'マイジャグラーＶ':10,'スマスロ モンスターハンターライズ：サンブレイク':6,'スマスロ 獣王':8,'スマート沖スロ ニューキングハナハナＶ':6,'スマスロ リコリス・リコイル':7,'スマスロ マギアレコード 魔法少女まどか☆マギカ外伝':6,'Ｌ青春ブタ野郎はバニーガール先輩の夢を見ない':6,'ファンキージャグラー２':6,'スマスロ とある魔術の禁書目録２':6,'ジャグラーガールズＳＳ':6,'スマスロ モンスターハンターライズ':6,'戦国コレクション６':5,'Ｌパチスロ ゴジラ対エヴァンゲリオン ２':5,'ミスタージャグラー':4,'Ｌ聖闘士星矢 黄金十二宮':4,'Ｌ ソードアート・オンライン オルタナティブ ガンゲイル・オンライン':4,'スマスロ 攻殻機動隊':4,'ウルトラミラクルジャグラー':4,'ハッピージャグラーＶ ＩＩＩ':4,'スロット Ｖｉｖｙ ‐Ｆｌｕｏｒｉｔｅ Ｅｙｅ’ｓ Ｓｏｎｇ‐':3,'スマスロ ラグナドール':3,'Ｌ牙狼 闇を照らす者':3,'Ｌ魔法少女にあこがれて':3,'Ｌパチスロ 彼女、お借りします':3,'Ｌパチスロ 炎炎ノ消防隊２':3,'スマスロ 沖ドキ！ＤＵＯ アンコール':3,'Ｌパチスロ 革命機ヴァルヴレイヴ２':3,'スマスロバジリスク～甲賀忍法帖～絆２ 天膳 ＢＬＡＣＫ ＥＤＩＴＩＯＮ':3,'Ｌパチスロ 喰霊‐零‐Ｒｅ':3,'スマスロ タコスロ':2,'スロット ワールドダイスター':2,'Ｌパチスロ からくりサーカス２':2,'スマスロ サンダーＶ':2,'スマスロ ハナビ':2,'クレアの秘宝伝 ～はじまりの扉と太陽の石～ ボーナストリガーｖｅｒ．':2,'スマスロパリピ孔明':1,'モグモグ風林火山 大海戦の巻':1,'スマスロ とんでもスキルで異世界放浪メシ':1,'Ｌ邪神ちゃんドロップキック':1,'スマスロケロット５ＢＴ':1,'Ａ‐ＳＬＯＴ＋ 異世界かるてっとＢＴ':1,'Ｌパチスロうみねこのなく頃に２':1,'麻雀格闘倶楽部 覚醒':1,'Ｌ不二子ＢＴ':1,'ＳＨＡＫＥ ＢＯＮＵＳ ＴＲＩＧＧＥＲ':1,'アレックス ブライト':1,'スマスロ痛いのは嫌なので防御力に極振りしたいと思います。':1,'Ｌラブ嬢３～Ｗご指名はいかがですか？～':1,'Ｌ主役は銭形４':1};
+// P-WORLD スロット設置機種
+const SM_PWORLD_DATE='2026/12/26';
+const SM_PWORLD={"スマスロ バジリスク～甲賀忍法帖～IV":14,"スロット ソードアート・オンラインＩＩ":12,"Lブルーリフレクション帝":2,"スマスロ 魔女と野獣":2,"ネオアイムジャグラーＥＸ":50,"Ｌ 東京喰種":22,"スマスロ北斗の拳":22,"沖ドキ！ゴージャス ３０Φ":21,"沖ドキ！ＢＬＡＣＫ":21,"ゴーゴージャグラー３":20,"マイジャグラーＶＩ":18,"Ｌ戦国乙女５ 業火を穿つ宿焔の双刃":18,"スマスロ 甲鉄城のカバネリ 海門（うなと）決戦":17,"押忍！番長番付":16,"沖ドキ！ＧＯＬＤ‐３０":13,"スマスロ 北斗の拳 転生の章２":12,"マイジャグラーＶ":10,"真打 吉宗":10,"スマスロ ミリオンゴッド‐神々の軌跡‐":9,"スマスロモンキーターンＶ":8,"スマスロ 獣王":8,"Ｌ青春ブタ野郎はバニーガール先輩の夢を見ない":6,"ジャグラーガールズＳＳ":6,"スマスロ マギアレコード 魔法少女まどか☆マギカ外伝":6,"スマート沖スロ ニューキングハナハナＶ":6,"ファンキージャグラー２":6,"Ｌパチスロ ゴジラ対エヴァンゲリオン ２":5,"L アカマター":5,"スマスロ リコリス・リコイル":5,"スマスロ モンスターハンターライズ：サンブレイク":5,"スマスロ モンスターハンターライズ":5,"ミスタージャグラー":4,"スマスロゼーガペインETR":4,"Ｌ ソードアート・オンライン オルタナティブ ガンゲイル・オンライン":4,"Ｌ聖闘士星矢 黄金十二宮":4,"ハッピージャグラーＶ ＩＩＩ":4,"ウルトラミラクルジャグラー":4,"L アサルトリリィ":3,"スマスロ 快盗天使ツインエンジェル2":3,"Ｌ魔法少女にあこがれて":3,"Ｌ牙狼 闇を照らす者":3,"Ｌパチスロ 炎炎ノ消防隊２":3,"スマスロ とある魔術の禁書目録２":3,"Ｌパチスロ 革命機ヴァルヴレイヴ２":3,"スマスロ 攻殻機動隊":3,"スマスロバジリスク～甲賀忍法帖～絆２ 天膳 ＢＬＡＣＫ ＥＤＩＴＩＯＮ":3,"スマスロ サンダーＶ":2,"スマスロ タコスロ":2,"スマスロ 沖ドキ！ＤＵＯ アンコール":2,"スマスロ ハナビ":2,"Ｌ邪神ちゃんドロップキック":1,"Ｌパチスロ 喰霊‐零‐Ｒｅ":1,"Ａ‐ＳＬＯＴ＋ 異世界かるてっとＢＴ":1,"スマスロケロット５ＢＴ":1,"Ｌ不二子ＢＴ":1,"麻雀格闘倶楽部 覚醒":1,"クレアの秘宝伝 ～はじまりの扉と太陽の石～ ボーナストリガーｖｅｒ．":1,"ＳＨＡＫＥ ＢＯＮＵＳ ＴＲＩＧＧＥＲ":1,"スマスロ痛いのは嫌なので防御力に極振りしたいと思います。":1,"アレックス ブライト":1,"Ｌラブ嬢３～Ｗご指名はいかがですか？～":1,"HEY！エリートサラリーマン鏡":1};
 const SM_KEY='pworldSlotMapV2';
 let smMinrepo={date:'',byNumber:{}};
 let smEditing=null;
@@ -212,7 +221,8 @@ function smSetStatus(t){document.getElementById('smStatus').textContent=t}
 // ---- 台番号の連番（4・9が付く番号は飛ばす） ----
 function smStep(n,dir){do{n+=dir}while(n>0&&/[49]/.test(String(n)));return n}
 
-function smBlockCount(p,b){const v=p.blocks[b.id]?.count;return Number.isInteger(v)&&v>=0?v:b.count}
+// 台数の初期値を減らしても、保存済みの台番号が隠れないようにする
+function smBlockCount(p,b){const v=p.blocks[b.id]?.count;if(Number.isInteger(v)&&v>=0)return v;let c=b.count;for(const key in p.nums)if(key.startsWith(b.id+'-'))c=Math.max(c,Number(key.slice(b.id.length+1))||0);return c}
 function smBlockLabel(p,b){return p.blocks[b.id]?.label||b.label}
 function smRowSlots(p,row){const out=[];row.blocks.forEach(b=>{const c=smBlockCount(p,b);for(let k=1;k<=c;k++)out.push({key:b.id+'-'+k,block:b,k})});return out}
 
@@ -236,43 +246,102 @@ async function smLoadMinrepo(){
 function smDiff(n){const v=smMinrepo.byNumber[n];if(!v)return null;const d=Number(String(v['差枚']??v.diff??'').replace(/,/g,''));return Number.isFinite(d)?d:null}
 
 // ---- 描画 ----
-function smColor(label){let h=0;for(const c of label)h=(h*31+c.charCodeAt(0))%360;return 'hsl('+h+' 45% 88%)'}
+// 全体図で使う短い名前
+const SM_SHORT={'L東京喰種':'東京喰種','L戦国乙女5':'乙女5','Lカバネリ 海門決戦':'カバネリ','L SAO2':'SAO2','Lリコリス':'リコ','Lモンキーターン':'モンキ','Lマギレコ':'マギ','L真打 吉宗':'吉宗','Lミリオンゴッド':'ゴッド','L獣王':'獣王','沖ドキ!ゴージャス':'ゴージャス','沖ドキ!GOLD':'GOLD','沖ドキ!BLACK':'BLACK','L沖ドキ!DUO':'DUO','Lチバリヨ2':'チバ2','Lハナハナ':'ハナハナ','L北斗の拳':'北斗','L転生の章2':'転生2','L SAO ガンゲイル':'GGO','Lモンハンライズ':'モンハン','Lゴジラ対エヴァ2':'ゴジエヴァ','L聖闘士星矢':'星矢','L牙狼':'牙狼','Lサンブレイク':'サンブレ','L攻殻機動隊':'攻殻','ゴーゴージャグラー3':'ゴーゴー3','ウルトラミラクル':'ミラクル','ミスタージャグラー':'ミスター','ネオアイムジャグラーEX':'ネオアイム','ファンキー2':'ファンキー','マイジャグラーVI':'マイVI','マイジャグラーV':'マイV','ジャグラーガールズ':'ガル','L青ブタ':'青ブタ','L魔法少女':'魔法','Lパリピ孔明':'孔','Lラグナドール':'ラグ','L絆2天膳':'絆2','L禁書目録2':'禁書2','L戦国コレクション6':'戦コレ','L炎炎ノ消防隊2':'炎炎','L Vivy':'Vivy','バラエティコーナー':'バラエティ'};
+let smSel='L5';
+const SM_ISLANDS={};
+SM_LAYOUT.forEach(area=>area.islands.forEach((isl,ii)=>{const id=area.id+(ii+1);SM_ISLANDS[id]={id,title:isl.title,rows:isl.rows.map((_,ri)=>SM_ROW_BY_ID[id+'-'+(ri+1)])}}));
+
+// ブロックが指す P-WORLD の機種。表示名を直したブロックは、直した名前で探す
+function smBlockPw(p,b){
+ const lb=p.blocks[b.id]?.label;if(!lb||lb===b.label)return b.pw;
+ const names=Object.keys(SM_PWORLD),same=names.filter(k=>smNorm(k)===smNorm(lb));if(same.length)return same[0];
+ const near=names.filter(k=>smNameMatch(k,lb));return near.length===1?near[0]:'';
+}
+function smPlaced(p){const placed={};SM_ROWS.forEach(r=>r.blocks.forEach(b=>{const k=smBlockPw(p,b);if(k)placed[k]=(placed[k]||0)+smBlockCount(p,b)}));
+ Object.entries(p.names).forEach(([key,nm])=>{const s=smFindSlot(key);if(!s||smBlockPw(p,s.block))return;const k=Object.keys(SM_PWORLD).find(x=>smNorm(x)===smNorm(nm))||Object.keys(SM_PWORLD).find(x=>smNameMatch(x,nm));if(k)placed[k]=(placed[k]||0)+1});return placed}
+function smUnplaced(p){const placed=smPlaced(p);return Object.entries(SM_PWORLD).filter(([k])=>!placed[k]).sort((a,b)=>b[1]-a[1])}
+function smCategory(p,b){const pw=smBlockPw(p,b),n=pw||smBlockLabel(p,b);if(!pw&&n===b.label)return 'v';return /ジャグラー/.test(n)?'j':/沖ドキ|ハナハナ|チバリヨ/.test(n)?'o':'s'}
+function smWarn(p,b,placed){const k=smBlockPw(p,b);if(!k)return '';const now=SM_PWORLD[k];if(!now)return 'P-WORLD '+SM_PWORLD_DATE+' に掲載がありません。入れ替わった可能性があります。';return now===placed[k]?'':'P-WORLD '+SM_PWORLD_DATE+' は全'+now+'台、島図は計'+placed[k]+'台です。'}
+
+// ---- 全体図 ----
+// 幅に入らない名前は少し縮め、それでも入らなければ切る
+function smFit(text,w,max=1.4){let used=0,out='';for(const c of text){const n=/[ -~]/.test(c)?7:11;if(used+n>(w-3)*max)break;used+=n;out+=c}return {text:out,attr:used>w-3?' textLength="'+(w-3).toFixed(1)+'" lengthAdjust="spacingAndGlyphs"':''}}
+function smShort(p,b){const l=smBlockLabel(p,b);return l===b.label?(SM_SHORT[l]||l):l.normalize('NFKC').replace(/^(Lパチスロ|スマスロ|スロット|押忍!|L)\s*/,'')}
+function smBar(p,row,x,y,W,placed){
+ const list=row.blocks.map(b=>({b,c:smBlockCount(p,b)})).filter(o=>o.c>0);if(!list.length)return '';
+ const min=Math.min(21,W/list.length),total=list.reduce((n,o)=>n+o.c,0);
+ let small=list.filter(o=>W*o.c/total<min),rest=list.filter(o=>!small.includes(o)),rw=W-small.length*min,rt=rest.reduce((n,o)=>n+o.c,0);
+ return list.map(o=>{
+  const w=small.includes(o)?min:rw*o.c/rt,f=smFit(smShort(p,o.b),w-2),cls=smCategory(p,o.b),r='x="'+x.toFixed(1)+'" y="'+y+'" width="'+(w-2).toFixed(1)+'" height="25" rx="3"';
+  const s='<rect class="'+cls+'" '+r+'/>'+(smWarn(p,o.b,placed)?'<rect class="chk" '+r+'/>':'')+'<text class="'+cls+'" x="'+(x+w/2-1).toFixed(1)+'" y="'+(y+12.5)+'"'+f.attr+'>'+esc(f.text)+'</text>';x+=w;return s}).join('');
+}
+function smIslandSvg(id,frame,body){return '<g class="sm-isl'+(smSel===id?' on':'')+'" role="button" tabindex="0" data-id="'+id+'" aria-label="'+esc(SM_ISLANDS[id].title)+'" onclick="smSelect(this.dataset.id)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smSelect(this.dataset.id)}">'+frame+body+'</g>'}
 function renderSlotMap(){
- const p=smProfile(),root=document.getElementById('smMap');let html='',total=0,numbered=0;
- SM_LAYOUT.forEach(area=>{
-  html+='<div class="card sm-area"><h3>'+esc(area.title)+'</h3><p class="small sm-hint">← 横にスクロールできます →</p><div class="sm-scroll">';
-  area.islands.forEach((isl,ii)=>{
-   html+='<div class="sm-island"><div class="sm-island-title">'+esc(isl.title)+'</div>';
-   isl.rows.forEach((_,ri)=>{
-    const row=SM_ROW_BY_ID[area.id+(ii+1)+'-'+(ri+1)];
-    html+='<div class="sm-row-wrap"><div class="sm-row">';
-    row.blocks.forEach(b=>{
-     const c=smBlockCount(p,b),label=smBlockLabel(p,b);
-     html+='<div class="sm-block" style="flex:'+Math.max(c,1)+' 0 '+(Math.max(c,1)*29)+'px"><button type="button" class="sm-block-head" style="background:'+smColor(b.label)+'" data-block="'+b.id+'" onclick="smOpenBlock(this.dataset.block)">'+esc(label)+' <span>'+c+'台</span></button><div class="sm-cells">';
-     for(let k=1;k<=c;k++){
-      const key=b.id+'-'+k,num=p.nums[key]?.n||'',blocked=!!p.blocked[key],d=num?smDiff(num):null;total+=blocked?0:1;if(num&&!blocked)numbered++;
-      const cls=['sm-cell',blocked?'blocked':'',num?'has-num':'',p.nums[key]?.auto?'auto':'',d!=null?(d>0?'plus':d<0?'minus':'even'):'',p.names[key]?'named':''].filter(Boolean).join(' ');
-      html+='<button type="button" class="'+cls+'" data-key="'+key+'" onclick="smOpenCell(this.dataset.key)" aria-label="'+esc(label)+' '+k+'台目 '+(blocked?'設置なし':num||'台番号未入力')+'">'+(blocked?'×':num?esc(num):'')+'</button>';
-     }
-     html+='</div></div>';
-    });
-    html+='</div></div>';
-   });
-   html+='</div>';
-  });
-  html+='</div></div>';
- });
- root.innerHTML=html;
+ const p=smProfile(),placed=smPlaced(p);let total=0,numbered=0;
+ SM_ROWS.forEach(r=>smRowSlots(p,r).forEach(s=>{if(p.blocked[s.key])return;total++;if(p.nums[s.key]?.n)numbered++}));
+ const LX=46,RX=211,W=147,ROW=27,note=(x,y,s)=>'<text class="nt" x="'+x+'" y="'+y+'">'+s+'</text>';
+ const isl=(id,x,y)=>{const rows=SM_ISLANDS[id].rows,h=rows.length*ROW-2;return smIslandSvg(id,'<rect class="frame" x="'+(x-3)+'" y="'+(y-3)+'" width="'+(W+4)+'" height="'+(h+6)+'" rx="6"/>',rows.map((r,i)=>smBar(p,r,x,y+i*ROW,W,placed)).join(''))};
+ // 左上の壁際：1つ目のブロックは左の壁から上の壁へカーブする
+ const wall=SM_ISLANDS.L1.rows[0],[g,...others]=wall.blocks,gc=smBlockCount(p,g),gcls=smCategory(p,g),seg=100/Math.max(gc,1);
+ const curve=smIslandSvg('L1','<path class="frame" d="M4 108 V84 A78 78 0 0 1 82 6 H197 V38 H82 A46 46 0 0 0 36 84 V108 Z"/>',
+  '<path d="M20 104 V84 A62 62 0 0 1 82 22 H126" pathLength="100" stroke-width="26" stroke-dasharray="'+(seg-.8).toFixed(3)+' .8" style="fill:none;stroke:'+({s:'#cfe1f8',j:'#cfe9cf',o:'#dfd5f7',v:'#ddd'})[gcls]+'"/>'+
+  '<path id="smCurveText" d="M20 104 V84 A62 62 0 0 1 82 22 H126" style="fill:none"/><text class="'+gcls+'"><textPath href="#smCurveText" startOffset="50%">'+esc(smFit(smBlockLabel(p,g),130,1).text)+'</textPath></text>'+
+  (smWarn(p,g,placed)?'<path class="chk" d="M9 104 V84 A73 73 0 0 1 82 11 H126 V33 H82 A51 51 0 0 0 31 84 V104 Z"/>':'')+
+  smBar(p,{blocks:others},128,9.5,67,placed));
+ let s=curve+note(280,22,'自販機・喫煙室');
+ for(let i=2;i<=8;i++)s+=isl('L'+i,LX,62+(i-2)*66);
+ s+=isl('R1',RX,89);
+ for(let i=2;i<=8;i++)s+=isl('R'+i,RX,62+(i-1)*66);
+ s+='<rect class="v" x="8" y="128" width="24" height="355" rx="4"/><text class="v" transform="rotate(90 20 305)" x="20" y="305">カウンター</text>';
+ s+=note(LX+W/2,497,'↓ 4円パチンコ')+note(RX+W/2,563,'↓ パチンコ');
+ const kb=SM_ISLANDS.L9.rows[0];
+ s+=smIslandSvg('L9','<rect class="frame" x="7" y="586" width="26" height="31" rx="6"/>',smBar(p,kb,10,589,22,placed));
+ s+='<text class="nt" x="40" y="602" style="text-anchor:start">禁煙コーナー</text>';
+ document.getElementById('smMap').innerHTML='<svg viewBox="0 0 362 622" aria-label="スロット島図の全体図">'+s+'</svg>';
  smSetStatus(smDate()+'：'+total+'台中 '+numbered+'台に台番号あり');
- renderSmUnplaced();
+ renderSmDetail(p,placed);
+ renderSmUnplaced(p,placed);
  smLoadMinrepo();
 }
-function renderSmUnplaced(){
- const placed={};SM_ROWS.forEach(r=>r.blocks.forEach(b=>{if(b.pw)placed[b.pw]=(placed[b.pw]||0)+b.count}));
- const rows=Object.entries(SM_PWORLD).filter(([k])=>!placed[k]).sort((a,b)=>b[1]-a[1]);
- const sum=rows.reduce((n,[,c])=>n+c,0);
- const diff=Object.entries(placed).filter(([k,c])=>SM_PWORLD[k]!==c).map(([k,c])=>esc(k)+'（島図 '+c+'台／P-WORLD '+(SM_PWORLD[k]??'-')+'台）');
- document.getElementById('smUnplaced').innerHTML='<p class="small">'+rows.length+'機種・計'+sum+'台</p><table class="minrepo-table"><tr><th>機種</th><th>台数</th></tr>'+rows.map(([k,c])=>'<tr><td>'+esc(k)+'</td><td>'+c+'</td></tr>').join('')+'</table>'+(diff.length?'<p class="small">台数が合わない機種：'+diff.join('、')+'</p>':'');
+function smSelect(id){smSel=id;renderSlotMap();document.getElementById('smDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// ---- 選んだ島の拡大 ----
+function smCellInfo(p,key,label,k){
+ const num=p.nums[key]?.n||'',blocked=!!p.blocked[key],d=num?smDiff(num):null;
+ return {text:blocked?'×':num||'＋',cls:[blocked?'blocked':num?'':'empty',p.nums[key]?.auto?'auto':'',d!=null&&!blocked?(d>0?'plus':d<0?'minus':'even'):'',p.names[key]?'named':''].filter(Boolean).join(' '),aria:label+' '+k+'台目 '+(blocked?'設置なし':num||'台番号未入力')+(p.names[key]?' '+p.names[key]:'')};
+}
+function smArc(p,b,c){
+ // 左の壁を下から上へ、カーブして上の壁を左から右へ
+ const v=64,q=Math.PI/2*100,h=200,len=v+q+h;let s='';
+ for(let i=0;i<c;i++){
+  const d=len*(i+.5)/c;let x,y,a;
+  if(d<v){x=24;y=188-d;a=-90}else if(d<v+q){const f=(d-v)/100;x=124-100*Math.cos(f);y=124-100*Math.sin(f);a=f*180/Math.PI-90}else{x=124+d-v-q;y=24;a=0}
+  const key=b.id+'-'+(i+1),o=smCellInfo(p,key,smBlockLabel(p,b),i+1),w=Math.min(a%90?32:35,len/c-3);
+  s+='<g class="'+o.cls+'" role="button" tabindex="0" data-key="'+key+'" aria-label="'+esc(o.aria)+'" onclick="smOpenCell(this.dataset.key)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smOpenCell(this.dataset.key)}"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-19).toFixed(1)+'" width="'+w.toFixed(1)+'" height="38" rx="6" transform="rotate('+a.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/><text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(o.text)+'</text></g>';
+ }
+ return '<svg class="sm-arc" viewBox="0 0 330 196">'+s+'<text x="215" y="100" style="font-weight:400;fill:#666">左の壁 → 上の壁へ続く</text></svg>';
+}
+function renderSmDetail(p,placed){
+ const isl=SM_ISLANDS[smSel];
+ let html='<div class="sm-dhead"><h3>'+esc(isl.title)+'</h3><button type="button" onclick="document.getElementById(\'smMap\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">全体図へ戻る</button></div>';
+ isl.rows.forEach((row,ri)=>{
+  html+='<p class="sm-side">'+(isl.rows.length>1?(ri?'下側の列':'上側の列'):'')+'</p>';
+  row.blocks.forEach((b,bi)=>{
+   const c=smBlockCount(p,b),label=smBlockLabel(p,b),warn=smWarn(p,b,placed);
+   html+='<button type="button" class="sm-name '+smCategory(p,b)+'" data-block="'+b.id+'" onclick="smOpenBlock(this.dataset.block)">'+esc(label)+'<span>'+c+'台 ✎</span></button>'+(warn?'<p class="sm-warn">'+esc(warn)+'</p>':'');
+   if(isl.id==='L1'&&bi===0&&c>=5&&c<=14){html+=smArc(p,b,c);return}
+   html+='<div class="sm-cells">';
+   for(let k=1;k<=c;k++){const key=b.id+'-'+k,o=smCellInfo(p,key,label,k);html+='<button type="button" class="sm-cell '+o.cls+'" data-key="'+key+'" onclick="smOpenCell(this.dataset.key)" aria-label="'+esc(o.aria)+'">'+esc(o.text)+'</button>'}
+   html+='</div>';
+  });
+ });
+ document.getElementById('smDetail').innerHTML=html;
+}
+function renderSmUnplaced(p,placed){
+ const rows=smUnplaced(p),sum=rows.reduce((n,[,c])=>n+c,0);
+ const diff=Object.entries(placed).filter(([k,c])=>SM_PWORLD[k]!==c).map(([k,c])=>'<tr><td>'+esc(k)+'</td><td>'+c+'台</td><td>'+(SM_PWORLD[k]?SM_PWORLD[k]+'台':'なし')+'</td></tr>');
+ document.getElementById('smUnplaced').innerHTML='<p class="small">'+rows.length+'機種・計'+sum+'台</p><table class="minrepo-table"><tr><th>機種</th><th>台数</th></tr>'+rows.map(([k,c])=>'<tr><td>'+esc(k)+'</td><td>'+c+'</td></tr>').join('')+'</table>'+(diff.length?'<h3 class="section-title">台数が合わない機種</h3><table class="minrepo-table"><tr><th>機種</th><th>島図</th><th>P-WORLD</th></tr>'+diff.join('')+'</table>':'');
 }
 
 // ---- 台の編集シート ----
@@ -305,9 +374,9 @@ function smClearCell(){const p=smProfile();delete p.nums[smEditing.key];smSavePr
 function smToggleBlocked(){const p=smProfile(),k=smEditing.key;if(p.blocked[k])delete p.blocked[k];else{p.blocked[k]=true;delete p.nums[k]}smSaveProfile(p);smCloseSheet();renderSlotMap()}
 function smOpenBlock(id){
  const p=smProfile(),b=SM_ROWS.flatMap(r=>r.blocks).find(x=>x.id===id);if(!b)return;smEditing={type:'block',id};
- let html='<h3>ブロックの設定</h3><p class="small">チラシの表示：'+esc(b.label)+(b.pw?'<br>P-WORLD：'+esc(b.pw)+'（全'+(SM_PWORLD[b.pw]??'-')+'台）':'')+'</p>';
+ let html='<h3>ブロックの設定</h3><p class="small">チラシの表示：'+esc(b.label)+(b.pw?'<br>P-WORLD '+SM_PWORLD_DATE+'：'+(SM_PWORLD[b.pw]?esc(b.pw)+'（全'+SM_PWORLD[b.pw]+'台）':'掲載なし'):'')+'</p>';
  html+='<label class="island-label" for="smBlkCount">このブロックの台数</label><input id="smBlkCount" class="island-input" type="number" min="0" max="40" inputmode="numeric" value="'+smBlockCount(p,b)+'">';
- html+='<label class="island-label" for="smBlkLabel">表示名</label><input id="smBlkLabel" class="island-input" type="text" value="'+esc(smBlockLabel(p,b))+'">';
+ html+='<label class="island-label" for="smBlkLabel">表示名</label><input id="smBlkLabel" list="smNameList" class="island-input" type="text" value="'+esc(smBlockLabel(p,b))+'"><datalist id="smNameList">'+smUnplaced(p).map(([k])=>'<option value="'+esc(k)+'">').join('')+'</datalist>';
  html+='<div class="island-actions sm-wrap"><button class="primary" onclick="smSaveBlock()">保存</button><button onclick="smResetBlock()">初期値に戻す</button><button onclick="smCloseSheet()">閉じる</button></div>';
  smShowSheet(html);
 }
