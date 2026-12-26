@@ -137,6 +137,38 @@ def parse_alt_date(alt, today):
 # alt は日付だが、今日から離れすぎている（古いポスターなど）
 OUT_OF_RANGE = "out_of_range"
 
+# 日付の後ろにこの言葉が付いた alt（"1217時差" "12/5開店"）は開店告知とみなす
+OPENING_WORDS = ("時差", "開店", "開放", "解放", "OPEN")
+
+
+def parse_alt_date_with_text(alt, today):
+    """"12/1入替" "12.12時差" "122011時差"（12/20 11時）のような「日付＋文字」の alt を読む。
+
+    (日付, 後ろの文字) を返す。該当しなければ (None, "")。
+    """
+    s = (alt or "").strip().translate(str.maketrans("０１２３４５６７８９／．", "0123456789/."))
+    m = (
+        re.match(r"(\d{1,2})[/.](\d{1,2})(?!\d)\s*(\D.*)$", s)
+        or re.match(r"(\d{1,2})月(\d{1,2})日?(?!\d)\s*(\D.*)$", s)
+        or re.match(r"(\d{2})(\d{2})(?:\d{2})?(?!\d)\s*(\D.*)$", s)
+    )
+    if not m:
+        return None, ""
+    found = parse_alt_date(f"{m.group(1)}/{m.group(2)}", today)
+    if found is None or found == OUT_OF_RANGE:
+        return None, ""
+    return found, m.group(3)
+
+
+def decode_page(content):
+    """P-WORLD は EUC-JP。自動判定に任せると alt が文字化けすることがあるため順に試す。"""
+    for encoding in ("utf-8", "euc_jp", "euc_jis_2004", "cp932"):
+        try:
+            return content.decode(encoding)
+        except UnicodeDecodeError:
+            pass
+    return content.decode("euc_jp", errors="replace")
+
 
 # ============================================================
 # 画像の一覧
@@ -423,9 +455,8 @@ def main():
     except Exception as e:
         print(f"ページ取得失敗: {e}")
         raise SystemExit(1)
-    response.encoding = response.apparent_encoding or response.encoding
 
-    items = find_warehouse_images(response.text, PAGE_URL)
+    items = find_warehouse_images(decode_page(response.content), PAGE_URL)
     print(f"ホールの掲載画像: {len(items)}枚")
 
     adopted = []  # (date_str, filename)
@@ -435,6 +466,7 @@ def main():
     for item in items:
         url, alt = item["url"], item["alt"]
         poster_date = parse_alt_date(alt, today)
+        text_date, alt_text = (None, "") if poster_date else parse_alt_date_with_text(alt, today)
         record = seen.get(url)
 
         # 判定済みの画像は、日付付きでまだファイルが無い場合だけ取り直す
@@ -466,12 +498,23 @@ def main():
             decision = f"保留（alt「{alt}」より後の {uploaded:%m/%d %H:%M} に掲載。altが古いまま画像だけ差し替えられた可能性）"
         elif poster_date:
             decision, target_date = "採用（alt日付）", poster_date
+        elif text_date and uploaded and uploaded.date() > text_date:
+            decision = f"保留（alt「{alt}」より後の {uploaded:%m/%d %H:%M} に掲載）"
+        elif text_date and any(w in alt_text.upper() for w in OPENING_WORDS):
+            decision, target_date = "採用（alt日付＋開店・時差）", text_date
+        elif text_date and "入替" not in alt_text:
+            # "1206沖ドキ" などは賞品入荷・取材の画像
+            decision = "対象外（日付付きだが開店告知ではない）"
         else:
             text = run_ocr(temp_path)
             if any(k.lower() in text for k in (x.lower() for x in HARD_EXCLUDE_KEYWORDS)):
                 decision = "除外（抽選案内）"
             elif any(k.lower() in text for k in KEYWORDS):
-                decision, target_date = "採用（OCR）", today
+                if text_date:
+                    decision, target_date = "採用（alt日付＋OCR）", text_date
+                else:
+                    # いつのポスターか分からないまま実行日で登録すると日付を間違える
+                    decision = "要確認（開店の文字はあるが alt に日付なし）"
             else:
                 decision = "対象外"
 
