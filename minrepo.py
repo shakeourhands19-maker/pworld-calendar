@@ -39,7 +39,11 @@ ALL_MIN_COUNT = 300
 MAX_FILL_DAYS = 8
 
 # 設定推測に使う BB・RB の回数を集める機種（site/index.html の SM_SPEC と対応）
-BONUS_MACHINES = ("ジャグラー",)
+BONUS_MACHINES = ("ジャグラー", "ニューキングハナハナ")
+# 回数の数え方をデータランプと照合するまで、集めるだけにする機種（画面では使わない）
+CHECK_MACHINES = ("スマスロ北斗の拳", "東京喰種", "海門決戦")
+CHECK_EXCLUDE = ("転生の章",)
+CHECK_START_DATE = "2026-12-26"
 # 1回の実行で開く機種別ページの上限（9ページ目前後で空のページが返るようになる）
 MAX_BONUS_PAGES = 8
 
@@ -726,7 +730,7 @@ def fetch_all_machines(page, url):
 
 
 def fetch_bonus_counts(page, url, machine):
-    """機種別ページから {台番: [BB, RB, G数]} を返す。"""
+    """機種別ページから {台番: [BB, RB, G数, ART]} を返す。"""
 
     page.goto(
         url.split("?")[0] + "?kishu=" + quote_plus(machine),
@@ -746,7 +750,7 @@ def fetch_bonus_counts(page, url, machine):
 
     found = {}
 
-    for cells in find_rows_by_columns(soup, ["台番", "BB", "RB", "G数"]):
+    for cells in find_rows_by_columns(soup, ["台番", "BB", "RB", "G数", "ART"]):
 
         m = re.match(r"\d+", cells[0])
         values = [clean_number(c) for c in cells[1:]]
@@ -779,16 +783,23 @@ def fill_bonus_counts(page):
             data = json.load(f)
 
         bonus = data.get("bonus_data") or {}
+        check = data.get("check_data") or {}
         skipped = data.get("bonus_skipped") or []
         machines = {}
 
         for number, machine, *_ in data.get("all_data") or []:
-            if any(k in machine for k in BONUS_MACHINES):
+            if any(k in machine for k in BONUS_MACHINES) or (
+                name[:-5] >= CHECK_START_DATE
+                and any(k in machine for k in CHECK_MACHINES)
+                and not any(k in machine for k in CHECK_EXCLUDE)
+            ):
                 machines.setdefault(machine, []).append(number)
 
         for machine, numbers in machines.items():
 
-            if machine in skipped or any(str(n) in bonus for n in numbers):
+            if machine in skipped or any(
+                str(n) in bonus or str(n) in check for n in numbers
+            ):
                 continue
 
             if opened >= MAX_BONUS_PAGES:
@@ -806,9 +817,14 @@ def fill_bonus_counts(page):
 
             hit = {str(n): found[n] for n in numbers if n in found}
 
-            if hit:
-                bonus.update(hit)
+            if hit and any(k in machine for k in BONUS_MACHINES):
+                # 設定推測に使う機種は [BB, RB, G数]
+                bonus.update({n: v[:3] for n, v in hit.items()})
                 data["bonus_data"] = bonus
+            elif hit:
+                # 照合用は [BB, RB, G数, ART]
+                check.update(hit)
+                data["check_data"] = check
             else:
                 # 表がない機種を毎回開き直さないよう覚えておく
                 skipped.append(machine)

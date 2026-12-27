@@ -99,7 +99,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <div class="sm-modes"><button type="button" id="smMode_machine" aria-pressed="true" onclick="smSetMode('machine')">機種</button><button type="button" id="smMode_diff" aria-pressed="false" onclick="smSetMode('diff')">差枚</button><button type="button" id="smMode_guess" aria-pressed="false" onclick="smSetMode('guess')">設定推測</button></div>
 <div id="smLegendMachine" class="sm-legend"><span class="sm-key s">スマスロ</span><span class="sm-key j">ジャグラー</span><span class="sm-key o">沖スロ</span><span class="sm-key v">バラエティ</span></div>
 <div id="smLegendDiff" class="sm-legend hidden"><span class="sm-key p2">+2000枚以上</span><span class="sm-key p1">プラス</span><span class="sm-key m1">マイナス</span><span class="sm-key m2">-2000枚以下</span><span class="sm-key d0">0・データなし</span></div>
-<div id="smLegendGuess" class="hidden"><div class="sm-legend"><span class="sm-key g4">60%以上</span><span class="sm-key g3">40〜59%</span><span class="sm-key g2">20〜39%</span><span class="sm-key g1">20%未満</span><span class="sm-key gf">回転不足</span><span class="sm-key gn">対象外・未取得</span></div><p class="small">数字は「設定5・6の可能性」です。ジャグラー9機種が対象で、BB・RBの確率から計算しています。1日分では外れも多いので、台どうしを比べる目安にしてください。</p></div>
+<div id="smLegendGuess" class="hidden"><div class="sm-legend"><span class="sm-key g4">60%以上</span><span class="sm-key g3">40〜59%</span><span class="sm-key g2">20〜39%</span><span class="sm-key g1">20%未満</span><span class="sm-key gf">回転不足</span><span class="sm-key gn">対象外・未取得</span></div><p class="small">数字は「設定5・6の可能性」です。ジャグラー9機種とハナハナV（設定Vの可能性）が対象で、BB・RBの確率から計算しています。1日分では外れも多いので、台どうしを比べる目安にしてください。</p></div>
 <p id="smStatus" class="small sm-status"></p>
 </div>
 <div class="card"><div id="smMap"></div><p class="small">区切り1つが1台です。島をタップすると、下に台番号と差枚が出ます。</p></div>
@@ -233,7 +233,7 @@ function smDiffClass(n){const d=smDay.data[n]?.d;return d==null?'d0':d>=2000?'p2
 function smSigned(d){return d==null?'':(d>0?'+':'')+d.toLocaleString('ja-JP')}
 
 // ---- 設定推測（BB・RB確率） ----
-// 設定1〜6の公表値 [機種名の判定, BB確率の分母, RB確率の分母, 参照元]
+// 設定ごとの公表値 [機種名の判定, BB確率の分母, RB確率の分母, 参照元, URL, 設定の名前（省略時は1〜6）]
 const SM_SPEC=[
  [/ネオアイム/,[273.1,269.7,269.7,259.0,259.0,255.0],[439.8,399.6,331.0,315.1,255.0,255.0],'なな徹','https://nana-press.com/kaiseki/machine/978/31567/'],
  [/ゴーゴージャグラー3/,[259.0,258.0,257.0,254.0,247.3,234.9],[354.2,332.7,306.2,268.6,247.3,234.9],'パチセブン','https://pachiseven.jp/machines/6760/cutout/4'],
@@ -243,7 +243,8 @@ const SM_SPEC=[
  [/ファンキージャグラー2/,[266.4,259.0,256.0,249.2,240.1,219.9],[439.8,407.1,366.1,322.8,299.3,262.1],'なな徹','https://nana-press.com/kaiseki/machine/142/8879/'],
  [/ハッピージャグラーVIII/,[273.1,270.8,263.2,254.0,239.2,226.0],[397.2,362.1,332.7,300.6,273.1,256.0],'P-WORLD','https://www.p-world.co.jp/machine/database/9705'],
  [/ウルトラミラクル/,[267.5,261.1,256.0,242.7,233.2,216.3],[425.6,402.1,350.5,322.8,297.9,277.7],'なな徹','https://nana-press.com/kaiseki/machine/838/24962/'],
- [/ミスタージャグラー/,[268.6,267.5,260.1,249.2,240.9,237.4],[374.5,354.2,331.0,291.3,257.0,237.4],'なな徹','https://nana-press.com/kaiseki/machine/779/22879/']
+ [/ミスタージャグラー/,[268.6,267.5,260.1,249.2,240.9,237.4],[374.5,354.2,331.0,291.3,257.0,237.4],'なな徹','https://nana-press.com/kaiseki/machine/779/22879/'],
+ [/ニューキングハナハナV/,[299,291,281,268,253],[496,471,442,409,372],'なな徹','https://nana-press.com/kaiseki/machine/1075/',['1','2','3','4','V']]
 ];
 const SM_MIN_GAMES=2000;
 function smSpec(n){const s=smNfkc(smDay.names[n]);return SM_SPEC.find(([re])=>re.test(s))}
@@ -254,7 +255,7 @@ function smGuess(n){
  const [bb,rb,g]=c;if(g<SM_MIN_GAMES)return {state:'few',spec,bb,rb,g};
  const log=spec[1].map((b,i)=>{const pb=1/b,pr=1/spec[2][i];return bb*Math.log(pb)+rb*Math.log(pr)+(g-bb-rb)*Math.log(1-pb-pr)});
  const top=Math.max(...log),w=log.map(x=>Math.exp(x-top)),sum=w.reduce((a,b)=>a+b,0),p=w.map(x=>x/sum);
- return {state:'ok',spec,bb,rb,g,p,high:p[4]+p[5]};
+ return {state:'ok',spec,bb,rb,g,p,high:p[4]+(p[5]||0)};
 }
 function smGuessClass(n){const r=smGuess(n);if(r.state!=='ok')return r.state==='few'?'gf':'gn';const h=Math.round(r.high*100);return h>=60?'g4':h>=40?'g3':h>=20?'g2':'g1'}
 function smSeatClass(n){return smColorMode==='guess'?smGuessClass(n):smDiffClass(n)}
@@ -266,7 +267,7 @@ function smGuessHtml(n){
  if(r.state==='nodata')return head+'<p class="small">この日のBB・RB回数はまだ取り込まれていません。</p>';
  const counts='<p class="small">BB '+r.bb+'回（'+smRate(r.g,r.bb)+'） ／ RB '+r.rb+'回（'+smRate(r.g,r.rb)+'） ／ 合算 '+smRate(r.g,r.bb+r.rb)+'</p>';
  if(r.state==='few')return head+counts+'<p class="small">'+SM_MIN_GAMES+'G未満のため判定しません。</p>';
- return head+'<div class="sm-split"><div class="hi"><strong>'+smPct(r.high)+'</strong>設定5・6</div><div><strong>'+smPct(r.p[3])+'</strong>設定4</div><div><strong>'+smPct(r.p[0]+r.p[1]+r.p[2])+'</strong>設定1〜3</div></div>'+counts+'<table class="minrepo-table"><tr><th>設定</th><th>可能性</th><th>BB</th><th>RB</th></tr>'+r.p.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><span class="sm-bar" style="width:'+(x*90).toFixed(0)+'px"></span>'+smPct(x)+'</td><td>1/'+r.spec[1][i].toFixed(1)+'</td><td>1/'+r.spec[2][i].toFixed(1)+'</td></tr>').join('')+'</table><p class="small">各設定が同じ割合で入っている前提の計算です。実際は低設定が多いはずなので、高めに出ます。5と6は差が小さい機種が多いため、まとめて見てください。確率の参照元：<a href="'+esc(r.spec[4])+'" target="_blank" rel="noopener">'+esc(r.spec[3])+'</a></p>';
+ return head+'<div class="sm-split"><div class="hi"><strong>'+smPct(r.high)+'</strong>'+(r.spec[5]?'設定V':'設定5・6')+'</div><div><strong>'+smPct(r.p[3])+'</strong>設定4</div><div><strong>'+smPct(r.p[0]+r.p[1]+r.p[2])+'</strong>設定1〜3</div></div>'+counts+'<table class="minrepo-table"><tr><th>設定</th><th>可能性</th><th>BB</th><th>RB</th></tr>'+r.p.map((x,i)=>'<tr><td>'+(r.spec[5]?r.spec[5][i]:i+1)+'</td><td><span class="sm-bar" style="width:'+(x*90).toFixed(0)+'px"></span>'+smPct(x)+'</td><td>1/'+r.spec[1][i].toFixed(1)+'</td><td>1/'+r.spec[2][i].toFixed(1)+'</td></tr>').join('')+'</table><p class="small">各設定が同じ割合で入っている前提の計算です。実際は低設定が多いはずなので、高めに出ます。'+(r.spec[5]?'':'5と6は差が小さい機種が多いため、まとめて見てください。')+'確率の参照元：<a href="'+esc(r.spec[4])+'" target="_blank" rel="noopener">'+esc(r.spec[3])+'</a></p>';
 }
 
 // ---- 全体図 ----
