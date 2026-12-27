@@ -693,10 +693,12 @@ def fetch_all_machines(page, url):
 
     soup = BeautifulSoup(page.content(), "html.parser")
 
-    # 全台一覧のページはタイトルに店名が入らない。URLは店舗確認済みのレポートと
-    # 同じ記事番号なので、転送されて別の記事になっていないかだけ確かめる
-    if url.rstrip("/").split("/")[-1] not in page.url:
-        raise ValueError(f"別のページに転送されました（{page.url}）")
+    # 続けて開くと空のページが返ることがある（2026-12-27 に確認）
+    if soup.title is None:
+        raise ValueError("空のページが返りました（アクセス制限の可能性）")
+
+    if not is_target_store(soup):
+        raise ValueError("別店舗のページです")
 
     found = {
         row["台番"]: [
@@ -746,7 +748,7 @@ def fill_missing_details(page):
     for path, data in targets[:MAX_FILL_DAYS]:
 
         label = data["date"]
-        changed = False
+        changed = failed = False
 
         if not data.get("machine_data"):
             result = fetch_report(page, data["url"])
@@ -760,6 +762,7 @@ def fill_missing_details(page):
                 changed = True
             except Exception as e:
                 print(f"  {label} 全台一覧の取得失敗: {e}")
+                failed = True
 
         if changed:
             with open(path, "w", encoding="utf-8") as f:
@@ -769,6 +772,11 @@ def fill_missing_details(page):
             f"  {label} 機種 {len(data.get('machine_data') or [])}件 / "
             f"全台 {len(data.get('all_data') or [])}台"
         )
+
+        # 失敗したら続けて開かず、残りは次回の実行に回す
+        if failed:
+            print("  残りは次回の実行で補います")
+            break
 
 
 # ============================================================
