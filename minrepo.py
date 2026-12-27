@@ -40,8 +40,8 @@ MAX_FILL_DAYS = 8
 
 # 設定推測に使う BB・RB の回数を集める機種（site/index.html の SM_SPEC と対応）
 BONUS_MACHINES = ("ジャグラー",)
-# 1回の実行で開く機種別ページの上限
-MAX_BONUS_PAGES = 18
+# 1回の実行で開く機種別ページの上限（9ページ目前後で空のページが返るようになる）
+MAX_BONUS_PAGES = 8
 
 # 待機時間
 PAGE_WAIT = 5
@@ -793,7 +793,7 @@ def fill_bonus_counts(page):
 
             if opened >= MAX_BONUS_PAGES:
                 print("  残りは次回の実行で補います")
-                return True
+                return False
 
             opened += 1
 
@@ -1119,7 +1119,8 @@ def main():
                         f"{result.get('error', '')}"
                     )
 
-            # 最新日の全台一覧 → BB・RB回数 → 過去日の補完、の順に取る
+            # 最新日の全台一覧 → BB・RB回数 → 過去日の補完、の順に取る。
+            # 開くページ数を抑えるため、過去日の補完は BB・RB を取り終えた回だけ行う
             fill_missing_details(page, limit=1)
 
             if fill_bonus_counts(page):

@@ -256,7 +256,7 @@ function smGuess(n){
  const top=Math.max(...log),w=log.map(x=>Math.exp(x-top)),sum=w.reduce((a,b)=>a+b,0),p=w.map(x=>x/sum);
  return {state:'ok',spec,bb,rb,g,p,high:p[3]+p[4]+p[5]};
 }
-function smGuessClass(n){const r=smGuess(n);return r.state!=='ok'?(r.state==='few'?'gf':'gn'):r.high>=.8?'g4':r.high>=.6?'g3':r.high>=.4?'g2':'g1'}
+function smGuessClass(n){const r=smGuess(n);return r.state!=='ok'?(r.state==='few'?'gf':'gn'):Math.round(r.high*100)>=80?'g4':Math.round(r.high*100)>=60?'g3':Math.round(r.high*100)>=40?'g2':'g1'}
 function smSeatClass(n){return smColorMode==='guess'?smGuessClass(n):smDiffClass(n)}
 function smPct(x){return Math.round(x*100)+'%'}
 function smRate(g,c){return c?'1/'+(g/c).toFixed(1):'-'}
