@@ -442,6 +442,127 @@ def classify_layouts(new_images):
 # メイン
 # ============================================================
 
+# ============================================================
+# 景品・取材などの告知画像
+# ============================================================
+
+EVENT_PATH = os.environ.get("PWORLD_EVENT_PATH", os.path.join("site", "events_auto.json"))
+EVENT_IMAGE_DIR = os.environ.get("PWORLD_EVENT_IMAGE_DIR", os.path.join("site", "event_images"))
+EVENT_MAX_AGE = 14
+
+# ずっと掲載されている案内など、景品・取材ではない画像
+EVENT_IGNORE_ALTS = ("マップ", "求人", "抽選", "最大", "最下部", "サイトセブン", "来店ポイント", "延長", "周年")
+PRIZE_WORDS = ("賞品", "景品", "入荷")
+MEDIA_WORDS = ("取材", "来店イベント", "収録")
+
+# (alt・OCRに出る言葉, 表示名, みんレポの機種名と照合する正規表現)
+EVENT_MACHINES = [
+    (("沖ドキ", "オキドキ"), "沖ドキ", "沖ドキ"),
+    (("カバネリ", "カバ"), "カバネリ", "カバネリ"),
+    (("東京喰種", "グール"), "東京喰種", "東京喰種"),
+    (("サンブレイク", "sunbreak", "モンハンライズ"), "サンブレイク", "サンブレイク"),
+    (("戦国乙女", "乙女5"), "戦国乙女5", "戦国乙女"),
+    (("バジリスク", "バジ"), "バジリスクIV", "甲賀忍法帖[~〜～]?IV"),
+    (("sao", "ソードアート"), "SAOII", "オンラインII"),
+    (("北斗",), "北斗", "北斗"),
+    (("ジャグラー",), "ジャグラー", "ジャグラー"),
+    (("ハナハナ",), "ハナハナ", "ハナハナ"),
+]
+
+
+def event_machine(text):
+    """文字の中から機種を1つに決められるときだけ (表示名, 正規表現) を返す。"""
+    s = (text or "").lower()
+    hits = [(label, match) for words, label, match in EVENT_MACHINES if any(w in s for w in words)]
+    return hits[0] if len(hits) == 1 else (None, None)
+
+
+def event_date(alt, today):
+    """alt から日付を読む。"1225-1231" のような期間は初日とする。"""
+    found = parse_alt_date(alt, today)
+    if found is None:
+        found = parse_alt_date_with_text(alt, today)[0]
+    if found is None:
+        m = re.match(r"(\d{4})\s*[-~〜～]\s*\d{4}$", alt or "")
+        found = parse_alt_date(m.group(1), today) if m else None
+    return None if found == OUT_OF_RANGE else found
+
+
+def is_event_candidate(alt, record, extra_poster, uploaded, now):
+    """景品・取材・新台の告知かもしれない画像か。開店告知として採用した1枚目は含めない。"""
+    if any(w in alt for w in EVENT_IGNORE_ALTS) or alt == "時差開放":
+        return False
+    if not uploaded or (now - uploaded).days > EVENT_MAX_AGE:
+        return False
+    if record.get("saved"):
+        return extra_poster
+    return not record.get("decision", "").startswith(("除外", "保留"))
+
+
+def collect_event_images(items, seen, adopted, now):
+    """景品・取材の可能性がある画像を開店告知とは別に保存する。
+
+    日付・機種・「賞品入荷」の文字がすべて読めたときだけ自動で登録し、
+    それ以外は「要確認」として残す。人が確認した内容は site/events.json に書く。
+    """
+    events = load_json(EVENT_PATH, {"days": {}, "review": []})
+    known = {r["sha1"] for r in events["review"]}
+    first = {}
+    for date_str, filename in adopted:
+        first.setdefault(date_str, filename)
+    extra = {f"{d}/{f}" for d, f in adopted if first[d] != f}
+
+    for item in items:
+        url, alt = item["url"], item["alt"]
+        record = seen.get(url)
+        if not record or record.get("event_checked"):
+            continue
+        uploaded = upload_time(url)
+        if not is_event_candidate(alt, record, record.get("saved") in extra, uploaded, now):
+            record["event_checked"] = True
+            continue
+        try:
+            content = http_get(url).content
+        except Exception as e:
+            print(f"- 景品・取材画像の取得失敗: {url} / {e}")
+            continue  # 次回もう一度試す
+        record["event_checked"] = True
+        digest = hashlib.sha1(content).hexdigest()
+        if digest in known:
+            continue
+        known.add(digest)
+
+        os.makedirs(EVENT_IMAGE_DIR, exist_ok=True)
+        filename = image_file_name(url, content)
+        path = os.path.join(EVENT_IMAGE_DIR, filename)
+        with open(path, "wb") as f:
+            f.write(content)
+
+        text = run_ocr(path)
+        day = event_date(alt, now.date())
+        label, match = event_machine(alt)
+        if not label:
+            label, match = event_machine(text)
+        joined = alt + text
+        kind = "取材" if any(w in joined for w in MEDIA_WORDS) else "景品" if any(w in joined for w in PRIZE_WORDS) else None
+
+        status = "要確認"
+        if day and label and kind == "景品":
+            status = "自動登録"
+            prizes = events["days"].setdefault(day.isoformat(), {}).setdefault("prizes", [])
+            if not any(p["match"] == match for p in prizes):
+                prizes.append({"label": label, "match": match})
+        events["review"].append({
+            "url": f"event_images/{filename}", "alt": alt, "sha1": digest, "status": status,
+            "date": day.isoformat() if day else None,
+            "uploaded": uploaded.strftime("%Y-%m-%d"),
+            "guess": "・".join(x for x in (label, kind) if x) or None,
+        })
+        print(f"- 景品・取材の候補（{status}）: alt「{alt}」 {day or '日付不明'} {label or '機種不明'} {kind or '種類不明'}")
+
+    save_json(EVENT_PATH, events)
+
+
 def main():
     now = datetime.now(JST)
     today = now.date()
@@ -544,6 +665,14 @@ def main():
             "saved": saved,
             "checked": now.strftime("%Y-%m-%d %H:%M"),
         }
+
+    print()
+    print("景品・取材の画像")
+    try:
+        collect_event_images(items, seen, adopted, now)
+    except Exception as e:
+        # 開店告知の保存は、こちらの失敗に巻き込まない
+        print(f"景品・取材の画像の処理に失敗: {e}")
 
     save_json(SEEN_PATH, seen)
 
