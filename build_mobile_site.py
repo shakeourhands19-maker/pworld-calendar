@@ -190,3 +190,7 @@ print(f"OCR検索インデックス: {len(ocr_index)}件")
 print(f"スマホ用ページを生成しました: {TODAY}")
 print(f"履歴日数: {len(dates)}")
 print(f"レイアウト数: {len(layouts)}")
+
+# 傾向タブ用のまとめデータ
+import build_trends
+build_trends.main()
