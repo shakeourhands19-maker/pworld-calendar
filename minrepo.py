@@ -793,7 +793,7 @@ def fill_bonus_counts(page):
 
             if opened >= MAX_BONUS_PAGES:
                 print("  残りは次回の実行で補います")
-                return
+                return True
 
             opened += 1
 
@@ -802,7 +802,7 @@ def fill_bonus_counts(page):
             except Exception as e:
                 # 続けて開かず、残りは次回の実行に回す
                 print(f"  {name[:-5]} {machine} 取得失敗: {e}")
-                return
+                return False
 
             hit = {str(n): found[n] for n in numbers if n in found}
 
@@ -819,8 +819,10 @@ def fill_bonus_counts(page):
 
             print(f"  {name[:-5]} {machine} {len(hit)}/{len(numbers)}台")
 
+    return True
 
-def fill_missing_details(page):
+
+def fill_missing_details(page, limit=MAX_FILL_DAYS):
     """島図の改装日以降で、全台一覧や機種別データが欠けている日を新しい順に補う。"""
 
     targets = []
@@ -844,9 +846,11 @@ def fill_missing_details(page):
             targets.append((path, data))
 
     print()
-    print(f"全台一覧などを補う日: {len(targets)}日（今回は最大{MAX_FILL_DAYS}日）")
+    print(f"全台一覧などを補う日: {len(targets)}日（今回は最大{limit}日）")
 
-    for path, data in targets[:MAX_FILL_DAYS]:
+    failures = 0
+
+    for path, data in targets[:limit]:
 
         label = data["date"]
         changed = failed = False
@@ -874,12 +878,14 @@ def fill_missing_details(page):
             f"全台 {len(data.get('all_data') or [])}台"
         )
 
-        # 失敗したら続けて開かず、残りは次回の実行に回す
-        if failed:
+        # 1日だけの失敗は飛ばし、2回失敗したら制限とみなして次回に回す
+        failures += failed
+
+        if failures >= 2:
             print("  残りは次回の実行で補います")
             return False
 
-    return True
+    return failures == 0
 
 
 # ============================================================
@@ -1113,8 +1119,11 @@ def main():
                         f"{result.get('error', '')}"
                     )
 
-            if fill_missing_details(page):
-                fill_bonus_counts(page)
+            # 最新日の全台一覧 → BB・RB回数 → 過去日の補完、の順に取る
+            fill_missing_details(page, limit=1)
+
+            if fill_bonus_counts(page):
+                fill_missing_details(page)
 
         except KeyboardInterrupt:
 
