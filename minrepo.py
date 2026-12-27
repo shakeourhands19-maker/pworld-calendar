@@ -31,6 +31,12 @@ MAX_NEW_DAYS = 3
 # 10/3の誤取得を修復するため、確認済みURLから再取得
 FORCE_REPORTS = {"2026-10-03": "https://min-repo.com/3389466/"}
 
+# 島図の全台一覧。改装（2026/11/27）で台番号が変わったため、それ以降だけ集める
+ALL_START_DATE = "2026-11-27"
+ALL_MIN_COUNT = 300
+# 1回の実行で補う日数（相手のサイトに負担をかけないよう分けて取る）
+MAX_FILL_DAYS = 8
+
 # 待機時間
 PAGE_WAIT = 5
 REPORT_WAIT = 5
@@ -88,6 +94,34 @@ def find_table_by_header(tables, target_header):
                 return table
 
     return None
+
+
+def find_rows_by_columns(soup, columns):
+    """見出しに columns がすべてある表を探し、その列だけを順番どおりに返す。
+
+    みんレポは表に列を足すことがある（2026-12-25 に「評価」が追加された）。
+    左から何列目かではなく、見出しの名前で読むことで影響を受けないようにする。
+    """
+    for table in soup.find_all("table"):
+
+        index = None
+        rows = []
+
+        for tr in table.find_all("tr"):
+
+            cells = get_row_values(tr)
+
+            if all(c in cells for c in columns):
+                index = [cells.index(c) for c in columns]
+                continue
+
+            if index and len(cells) > max(index):
+                rows.append([cells[i].strip() for i in index])
+
+        if index:
+            return rows
+
+    return []
 
 
 def clean_number(value):
@@ -463,45 +497,24 @@ def extract_overall(soup):
 
 def extract_machine_data(soup):
 
-    tables = soup.find_all("table")
-
-    table = find_table_by_header(
-        tables,
-        MACHINE_HEADER,
-    )
-
-    if table is None:
-        return []
-
     rows = []
 
-    for tr in table.find_all("tr"):
+    for cells in find_rows_by_columns(soup, MACHINE_HEADER):
 
-        cells = get_row_values(tr)
-
-        if cells[:5] == MACHINE_HEADER:
-            continue
-
-        if len(cells) < 5:
-            continue
-
-        machine = cells[0].strip()
+        machine = cells[0]
 
         if not machine:
             continue
 
-        if "バラエティ" in machine:
-            continue
-
-        if "1台設置" in machine:
+        if "バラエティ" in machine or "1台設置" in machine:
             continue
 
         rows.append({
             "機種": machine,
             "平均差枚": clean_number(cells[1]),
             "平均G数": clean_number(cells[2]),
-            "勝率": cells[3].strip(),
-            "出率": cells[4].strip(),
+            "勝率": cells[3],
+            "出率": cells[4],
         })
 
     # 平均G数の降順
@@ -522,43 +535,22 @@ def extract_machine_data(soup):
 
 def extract_number_data(soup):
 
-    tables = soup.find_all("table")
-
-    table = find_table_by_header(
-        tables,
-        NUMBER_HEADER,
-    )
-
-    if table is None:
-        return []
-
     rows = []
 
-    for tr in table.find_all("tr"):
+    for cells in find_rows_by_columns(soup, NUMBER_HEADER):
 
-        cells = get_row_values(tr)
+        # 台番は「521」のほかに「521 グラフ」のような表記もありうる
+        m = re.match(r"\d+", cells[1])
 
-        if cells[:5] == NUMBER_HEADER:
-            continue
-
-        if len(cells) < 5:
-            continue
-
-        machine = cells[0].strip()
-        number = cells[1].strip()
-
-        if not machine:
-            continue
-
-        if not re.fullmatch(r"\d+", number):
+        if not cells[0] or not m:
             continue
 
         rows.append({
-            "機種": machine,
-            "台番": int(number),
+            "機種": cells[0],
+            "台番": int(m.group()),
             "差枚": clean_number(cells[2]),
             "G数": clean_number(cells[3]),
-            "出率": cells[4].strip(),
+            "出率": cells[4],
         })
 
     return rows
@@ -682,6 +674,98 @@ def fetch_report(page, url):
             "status": "error",
             "error": str(e),
         }
+
+
+# ============================================================
+# 全台一覧（島図用）
+# ============================================================
+
+def fetch_all_machines(page, url):
+    """レポートの「全台一覧」から [台番, 機種, 差枚, G数, 出率] を台番順に返す。"""
+
+    page.goto(
+        url.split("?")[0] + "?kishu=all",
+        wait_until="domcontentloaded",
+        timeout=60000,
+    )
+
+    time.sleep(REPORT_WAIT)
+
+    soup = BeautifulSoup(page.content(), "html.parser")
+
+    if not is_target_store(soup):
+        raise ValueError("別店舗のページです")
+
+    found = {
+        row["台番"]: [
+            row["台番"],
+            row["機種"],
+            row["差枚"],
+            row["G数"],
+            row["出率"],
+        ]
+        for row in extract_number_data(soup)
+    }
+
+    # 1台設置の表だけを拾ったときなど、少なすぎる結果は使わない
+    if len(found) < ALL_MIN_COUNT:
+        raise ValueError(f"台数が少なすぎます（{len(found)}台）")
+
+    return [found[n] for n in sorted(found)]
+
+
+def fill_missing_details(page):
+    """島図の改装日以降で、全台一覧や機種別データが欠けている日を新しい順に補う。"""
+
+    targets = []
+
+    for name in sorted(os.listdir(DATA_DIR), reverse=True):
+
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", name):
+            continue
+
+        if name[:-5] < ALL_START_DATE:
+            break
+
+        path = os.path.join(DATA_DIR, name)
+
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        if data.get("url") and not (
+            data.get("all_data") and data.get("machine_data")
+        ):
+            targets.append((path, data))
+
+    print()
+    print(f"全台一覧などを補う日: {len(targets)}日（今回は最大{MAX_FILL_DAYS}日）")
+
+    for path, data in targets[:MAX_FILL_DAYS]:
+
+        label = data["date"]
+        changed = False
+
+        if not data.get("machine_data"):
+            result = fetch_report(page, data["url"])
+            if result.get("machine_data"):
+                data["machine_data"] = result["machine_data"]
+                changed = True
+
+        if not data.get("all_data"):
+            try:
+                data["all_data"] = fetch_all_machines(page, data["url"])
+                changed = True
+            except Exception as e:
+                print(f"  {label} 全台一覧の取得失敗: {e}")
+
+        if changed:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+
+        print(
+            f"  {label} 機種 {len(data.get('machine_data') or [])}件 / "
+            f"全台 {len(data.get('all_data') or [])}台"
+        )
 
 
 # ============================================================
@@ -914,6 +998,8 @@ def main():
                         f"  → 取得失敗: "
                         f"{result.get('error', '')}"
                     )
+
+            fill_missing_details(page)
 
         except KeyboardInterrupt:
 
