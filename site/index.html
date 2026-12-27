@@ -44,7 +44,10 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .sm-modes{display:flex;margin-top:10px;border:1px solid #263a52;border-radius:9px;overflow:hidden}.sm-modes button{flex:1;border:0;background:#fff;color:#263a52;padding:9px 6px;font-size:14px}.sm-modes button[aria-pressed=true]{background:#263a52;color:#fff;font-weight:700}
 .sm-status{font-weight:600;color:#263a52}
 .sm-key{font-size:12px;border-radius:5px;padding:2px 7px}.sm-key.s,.sm-name.s{background:#d3e4fa;color:#123f78}.sm-key.j,.sm-name.j{background:#d3ecd3;color:#1c5427}.sm-key.o,.sm-name.o{background:#e2d9f8;color:#46318f}.sm-key.v,.sm-name.v{background:#e0e0e0;color:#444}
-.sm-key.p2,.sm-cell.p2{background:#7fcf93;color:#0c3a18}.sm-key.p1,.sm-cell.p1{background:#d3f0da;color:#17502a}.sm-key.m1,.sm-cell.m1{background:#fbdcdc;color:#7a1f1f}.sm-key.m2,.sm-cell.m2{background:#ee9c9c;color:#4e0d0d}.sm-key.d0{background:#ececec;color:#555}
+.sm-key.p2,.sm-cell.p2{background:#7fcf93;color:#0c3a18}.sm-key.p1,.sm-cell.p1{background:#d3f0da;color:#17502a}.sm-key.m1,.sm-cell.m1{background:#fbdcdc;color:#7a1f1f}.sm-key.m2,.sm-cell.m2{background:#ee9c9c;color:#4e0d0d}.sm-key.g4,.sm-cell.g4{background:#f0862a;color:#3a1a00}.sm-key.g3,.sm-cell.g3{background:#fbc27c;color:#4a2500}.sm-key.g2,.sm-cell.g2{background:#fdebd2;color:#5c3a10}.sm-key.g1,.sm-cell.g1{background:#cfe0ee;color:#24455f}.sm-key.gf,.sm-cell.gf{background:#dcdcdc;color:#555}.sm-key.gn{background:#fff;color:#666;border:1px solid #ccc}
+#smMap .g4,.sm-arc .g4 rect{fill:#f0862a}#smMap .g3,.sm-arc .g3 rect{fill:#fbc27c}#smMap .g2,.sm-arc .g2 rect{fill:#fdebd2}#smMap .g1,.sm-arc .g1 rect{fill:#cfe0ee}#smMap .gf,.sm-arc .gf rect{fill:#dcdcdc}#smMap .gn{fill:#f3f3f3}.c-g4{stroke:#f0862a}.c-g3{stroke:#fbc27c}.c-g2{stroke:#fdebd2}.c-g1{stroke:#cfe0ee}.c-gf{stroke:#dcdcdc}.c-gn{stroke:#f3f3f3}
+.sm-h4{margin:14px 0 4px;font-size:15px}.sm-high{margin:4px 0}.sm-high strong{font-size:22px}.sm-bar{display:inline-block;height:10px;background:#f0862a;border-radius:2px;margin-right:6px}
+.sm-key.d0{background:#ececec;color:#555}
 #smMap svg{display:block;width:100%;max-width:560px;margin:0 auto}
 .sm-isl{cursor:pointer;outline:none}.sm-isl .frame{fill:#fff;stroke:#b9c2cc;stroke-width:1}.sm-isl:focus-visible .frame,.sm-isl.on .frame{stroke:#111;stroke-width:2.4}
 #smMap text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#222}#smMap text.nt{font-weight:400;fill:#666}
@@ -93,9 +96,10 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <h2>スロット島図</h2>
 <div class="sm-date"><button type="button" onclick="smMoveDay(-1)" aria-label="前の日">‹</button><input id="smDate" type="date" aria-label="日付" onchange="smChangeDate()"><button type="button" onclick="smMoveDay(1)" aria-label="次の日">›</button></div>
 </div>
-<div class="sm-modes"><button type="button" id="smMode_machine" aria-pressed="true" onclick="smSetMode('machine')">機種で色分け</button><button type="button" id="smMode_diff" aria-pressed="false" onclick="smSetMode('diff')">差枚で色分け</button></div>
+<div class="sm-modes"><button type="button" id="smMode_machine" aria-pressed="true" onclick="smSetMode('machine')">機種</button><button type="button" id="smMode_diff" aria-pressed="false" onclick="smSetMode('diff')">差枚</button><button type="button" id="smMode_guess" aria-pressed="false" onclick="smSetMode('guess')">設定推測</button></div>
 <div id="smLegendMachine" class="sm-legend"><span class="sm-key s">スマスロ</span><span class="sm-key j">ジャグラー</span><span class="sm-key o">沖スロ</span><span class="sm-key v">バラエティ</span></div>
 <div id="smLegendDiff" class="sm-legend hidden"><span class="sm-key p2">+2000枚以上</span><span class="sm-key p1">プラス</span><span class="sm-key m1">マイナス</span><span class="sm-key m2">-2000枚以下</span><span class="sm-key d0">0・データなし</span></div>
+<div id="smLegendGuess" class="hidden"><div class="sm-legend"><span class="sm-key g4">80%以上</span><span class="sm-key g3">60〜79%</span><span class="sm-key g2">40〜59%</span><span class="sm-key g1">40%未満</span><span class="sm-key gf">回転不足</span><span class="sm-key gn">対象外・未取得</span></div><p class="small">数字は「設定4以上の可能性」です。ジャグラー9機種が対象で、BB・RBの確率から計算しています。1日分では外れも多いので、台どうしを比べる目安にしてください。</p></div>
 <p id="smStatus" class="small sm-status"></p>
 </div>
 <div class="card"><div id="smMap"></div><p class="small">区切り1つが1台です。島をタップすると、下に台番号と差枚が出ます。</p></div>
@@ -191,7 +195,7 @@ const SM_BASE_DATE='2026-12-26';
 const SM_BASE=[["スロット ソードアート・オンラインII","1185-1208"],["スマスロ 甲鉄城のカバネリ 海門決戦","1175-1183,1210-1220"],["スマスロゼーガペインETR","512-516"],["押忍!番長番付","1101-1120"],["スマスロ バジリスク～甲賀忍法帖～IV","1081-1100,1121-1127"],["沖ドキ!ゴージャス","801-826"],["沖ドキ!GOLD-30","783-800,827-835"],["沖ドキ!BLACK","682-705,708-720"],["L東京喰種","1261-1287"],["マイジャグラーV","657-662,751-756"],["ネオアイムジャグラーEX","762-782,836-872,875-881,883-887,1036"],["真打 吉宗","1008-1010,1015-1023"],["ハッピージャグラーVIII","1055-1058"],["L戦国乙女5 業火を穿つ宿焔の双刃","1250-1260,1288-1308"],["Lパチスロ ゴジラ対エヴァンゲリオン2","558-563"],["スマスロ北斗の拳 転生の章2","565-571,612-618"],["Lスマスロ北斗の拳","572-585,588-611"],["スマスロ快盗天使ツインエンジェル2","355-357"],["Lソードアート・オンライン オルタナティブ ガンゲイル・オンライン","1235-1238"],["スマスロ痛いのは嫌なので防御力に極振りしたいと思います。","353"],["Lパチスロ炎炎ノ消防隊2","533-536"],["スマート沖スロ ニューキングハナハナV","675-681"],["ウルトラミラクルジャグラー","1132-1136"],["ゴーゴージャグラー3","1060-1080,1128-1131"],["ミスタージャグラー","1137-1151"],["スマスロ ミリオンゴッド-神々の軌跡-","1003-1007,1025-1030"],["スマスロ獣王","888-1002,1031-1035"],["L青春ブタ野郎はバニーガール先輩の夢を見ない","620-626"],["L魔法少女にあこがれて","631-633"],["スマスロ ケロット5BT","335"],["スマスロ リコリス・リコイル","635-650"],["L牙狼 闇を照らす者","338-351"],["スマスロ タコスロ","530-531"],["ファンキージャグラー2KT","1037-1053"],["マイジャグラーVI","663-673,730-750"],["スマスロ 沖ドキ!DUO アンコール","721-722"],["Lアカマター","723-728"],["ジャグラーガールズSS","653-656,757-760"],["Lアサルトリリィ","517-520"],["L不二子BT","336"],["スマスロ ハナビ","331-332"],["スマスロ 攻殻機動隊","555-557"],["スマスロ モンスターハンターライズ:サンブレイク","1158-1163"],["スマスロ マギアレコード 魔法少女まどか☆マギカ外伝","1165-1168,1226-1227"],["A-SLOT+異世界かるてっとBT","1310"],["スマスロ モンスターハンターライズ","1228-1233"],["スマスロ とある魔術の禁書目録2","551-553"],["スマスロ サンダーV","527-528"],["スマスロバジリスク～甲賀忍法帖～絆2 天膳 BLACK EDITION","627-630"],["アレックス ブライト","337"],["クレアの秘宝伝～はじまりの扉と太陽の石～ボーナストリガーver.","333"],["スマスロモンキーターンV","1170-1173,1221-1225"],["Lパチスロ革命機ヴァルヴレイヴ2","537-550"],["Lパチスロ喰霊-零-Re","525"],["L麻雀格闘倶楽部 覚醒","521"],["Lブルーリフレクション帝","361-362"],["SHAKE BONUS TRIGGER","526"],["スマスロ魔女と野獣","358-360"],["Lラブ嬢3～Wご指名はいかがですか?～","522"],["L邪神ちゃんドロップキック","352"],["L HEY!エリートサラリーマン鏡","523"],["L聖闘士星矢 黄金十二宮","1153-1157"]];
 
 let smSel='L5',smColorMode='machine',smReady=false;
-let smDay={date:'',names:{},data:{},nameDate:'',full:false};
+let smDay={date:'',names:{},data:{},bonus:{},nameDate:'',full:false};
 const smCache={};
 
 function smDate(){return document.getElementById('smDate').value||localDateKey()}
@@ -203,7 +207,7 @@ async function smFetchDay(date){
 function smBaseNames(){const o={};for(const [name,ranges] of SM_BASE)ranges.split(',').forEach(x=>{const [a,b=a]=x.split('-').map(Number);for(let n=a;n<=b;n++)if(SM_SEAT[n])o[n]=name});return o}
 function smNum(v){if(v==null||v==='')return null;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?n:null}
 async function smLoadDay(date){
- const x=await smFetchDay(date),day={date,names:null,data:{},nameDate:'',full:false};
+ const x=await smFetchDay(date),day={date,names:null,data:{},bonus:x?.bonus_data||{},nameDate:'',full:false};
  // all_data の1行は [台番, 機種, 差枚, G数, 出率]
  if(x?.all_data?.length){day.full=true;day.nameDate=date;day.names={};x.all_data.forEach(([n,name,d,g,p])=>{day.names[n]=name;day.data[n]={name,d:smNum(d),g,p}})}
  else (x?.number_data||x?.machine_numbers||[]).forEach(v=>{const n=v['台番']??v['台番号']??v.machine_number;if(n&&date>=SM_START)day.data[n]={name:v['機種']??v.machine,d:smNum(v['差枚']??v.diff),g:v['G数']??v.games,p:v['出率']??v.payout_rate}});
@@ -228,6 +232,43 @@ function smCategory(name){const s=smNfkc(name);return !s?'v':/ジャグラー/.t
 function smDiffClass(n){const d=smDay.data[n]?.d;return d==null?'d0':d>=2000?'p2':d>0?'p1':d<=-2000?'m2':d<0?'m1':'d0'}
 function smSigned(d){return d==null?'':(d>0?'+':'')+d.toLocaleString('ja-JP')}
 
+// ---- 設定推測（BB・RB確率） ----
+// 設定1〜6の公表値 [機種名の判定, BB確率の分母, RB確率の分母, 参照元]
+const SM_SPEC=[
+ [/ネオアイム/,[273.1,269.7,269.7,259.0,259.0,255.0],[439.8,399.6,331.0,315.1,255.0,255.0],'なな徹','https://nana-press.com/kaiseki/machine/978/31567/'],
+ [/ゴーゴージャグラー3/,[259.0,258.0,257.0,254.0,247.3,234.9],[354.2,332.7,306.2,268.6,247.3,234.9],'パチセブン','https://pachiseven.jp/machines/6760/cutout/4'],
+ [/マイジャグラーVI/,[273.1,270.8,266.4,254.0,240.1,229.1],[409.6,385.5,336.1,290.0,268.6,229.1],'一撃','https://1geki.jp/slot/s_myj6/0/'],
+ [/マイジャグラーV/,[273.1,270.8,266.4,254.0,240.1,229.1],[409.6,385.5,336.1,290.0,268.6,229.1],'なな徹','https://nana-press.com/kaiseki/machine/191/8706/'],
+ [/ジャグラーガールズ/,[273.1,270.8,260.1,250.1,243.6,226.0],[381.0,350.5,316.6,281.3,270.8,252.1],'一撃','https://1geki.jp/slot/s_jag_girls/'],
+ [/ファンキージャグラー2/,[266.4,259.0,256.0,249.2,240.1,219.9],[439.8,407.1,366.1,322.8,299.3,262.1],'なな徹','https://nana-press.com/kaiseki/machine/142/8879/'],
+ [/ハッピージャグラーVIII/,[273.1,270.8,263.2,254.0,239.2,226.0],[397.2,362.1,332.7,300.6,273.1,256.0],'P-WORLD','https://www.p-world.co.jp/machine/database/9705'],
+ [/ウルトラミラクル/,[267.5,261.1,256.0,242.7,233.2,216.3],[425.6,402.1,350.5,322.8,297.9,277.7],'なな徹','https://nana-press.com/kaiseki/machine/838/24962/'],
+ [/ミスタージャグラー/,[268.6,267.5,260.1,249.2,240.9,237.4],[374.5,354.2,331.0,291.3,257.0,237.4],'なな徹','https://nana-press.com/kaiseki/machine/779/22879/']
+];
+const SM_MIN_GAMES=2000;
+function smSpec(n){const s=smNfkc(smDay.names[n]);return SM_SPEC.find(([re])=>re.test(s))}
+// 設定1〜6が同じ割合で入っている前提で、BB・RBの回数から各設定の可能性を計算する
+function smGuess(n){
+ const spec=smSpec(n);if(!spec)return {state:'none'};
+ const c=smDay.bonus[n];if(!c)return {state:'nodata',spec};
+ const [bb,rb,g]=c;if(g<SM_MIN_GAMES)return {state:'few',spec,bb,rb,g};
+ const log=spec[1].map((b,i)=>{const pb=1/b,pr=1/spec[2][i];return bb*Math.log(pb)+rb*Math.log(pr)+(g-bb-rb)*Math.log(1-pb-pr)});
+ const top=Math.max(...log),w=log.map(x=>Math.exp(x-top)),sum=w.reduce((a,b)=>a+b,0),p=w.map(x=>x/sum);
+ return {state:'ok',spec,bb,rb,g,p,high:p[3]+p[4]+p[5]};
+}
+function smGuessClass(n){const r=smGuess(n);return r.state!=='ok'?(r.state==='few'?'gf':'gn'):Math.round(r.high*100)>=80?'g4':Math.round(r.high*100)>=60?'g3':Math.round(r.high*100)>=40?'g2':'g1'}
+function smSeatClass(n){return smColorMode==='guess'?smGuessClass(n):smDiffClass(n)}
+function smPct(x){return Math.round(x*100)+'%'}
+function smRate(g,c){return c?'1/'+(g/c).toFixed(1):'-'}
+function smGuessHtml(n){
+ const r=smGuess(n),head='<h4 class="sm-h4">設定推測</h4>';
+ if(r.state==='none')return head+'<p class="small">この機種は、みんレポの数字から設定を推測できないため対象外です。</p>';
+ if(r.state==='nodata')return head+'<p class="small">この日のBB・RB回数はまだ取り込まれていません。</p>';
+ const counts='<p class="small">BB '+r.bb+'回（'+smRate(r.g,r.bb)+'） ／ RB '+r.rb+'回（'+smRate(r.g,r.rb)+'） ／ 合算 '+smRate(r.g,r.bb+r.rb)+'</p>';
+ if(r.state==='few')return head+counts+'<p class="small">'+SM_MIN_GAMES+'G未満のため判定しません。</p>';
+ return head+'<p class="sm-high">設定4以上の可能性 <strong>'+smPct(r.high)+'</strong></p>'+counts+'<table class="minrepo-table"><tr><th>設定</th><th>可能性</th><th>BB</th><th>RB</th></tr>'+r.p.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><span class="sm-bar" style="width:'+(x*90).toFixed(0)+'px"></span>'+smPct(x)+'</td><td>1/'+r.spec[1][i].toFixed(1)+'</td><td>1/'+r.spec[2][i].toFixed(1)+'</td></tr>').join('')+'</table><p class="small">各設定が同じ割合で入っている前提の計算です。実際は低設定が多いはずなので、高めに出ます。確率の参照元：<a href="'+esc(r.spec[4])+'" target="_blank" rel="noopener">'+esc(r.spec[3])+'</a></p>';
+}
+
 // ---- 全体図 ----
 // 幅に入らない名前は少し縮め、それでも入らなければ切る
 function smFit(text,w,max=1.5){let used=0,out='';for(const c of text){const n=/[ -~]/.test(c)?7:11;if(used+n>(w-2)*max)break;used+=n;out+=c}return {text:out,attr:used>w-2?' textLength="'+(w-2).toFixed(1)+'" lengthAdjust="spacingAndGlyphs"':''}}
@@ -235,7 +276,7 @@ function smBar(nums,x,y,W,variety){
  const sw=W/nums.length,groups=smGroups(nums);let s='',i=0,labels='',ticks='';
  groups.forEach(g=>{
   const gx=x+i*sw,w=g.nums.length*sw,cls=variety?'v':smCategory(g.name);
-  if(smColorMode==='diff')g.nums.forEach((n,k)=>s+='<rect class="'+smDiffClass(n)+'" x="'+(gx+k*sw).toFixed(2)+'" y="'+y+'" width="'+sw.toFixed(2)+'" height="25"/>');
+  if(smColorMode!=='machine')g.nums.forEach((n,k)=>s+='<rect class="'+smSeatClass(n)+'" x="'+(gx+k*sw).toFixed(2)+'" y="'+y+'" width="'+sw.toFixed(2)+'" height="25"/>');
   else s+='<rect class="'+cls+'" x="'+gx.toFixed(2)+'" y="'+y+'" width="'+w.toFixed(2)+'" height="25"/>';
   for(let k=1;k<g.nums.length;k++){const tx=(gx+k*sw).toFixed(2);ticks+='<line class="tick" x1="'+tx+'" y1="'+y+'" x2="'+tx+'" y2="'+(y+25)+'"/>'}
   if(i)ticks+='<line class="'+(variety?'vsep':'sep')+'" x1="'+gx.toFixed(2)+'" y1="'+(y-1)+'" x2="'+gx.toFixed(2)+'" y2="'+(y+26)+'"/>';
@@ -252,7 +293,7 @@ function smCurveSvg(){
  const path='M20 104 V84 A62 62 0 0 1 82 22 H126',n=SM_CURVE.length,u=100/n;let s='',at=0;
  const seg=(cls,from,len)=>'<path class="'+cls+'" d="'+path+'" pathLength="100" stroke-width="25" style="stroke-dasharray:0 '+from.toFixed(3)+' '+len.toFixed(3)+' 200"/>';
  const groups=smGroups(SM_CURVE);
- groups.forEach(g=>{if(smColorMode==='diff')g.nums.forEach((k,j)=>s+=seg('c-'+smDiffClass(k),(at+j)*u,u));else s+=seg('c-'+smCategory(g.name),at*u,g.nums.length*u);at+=g.nums.length});
+ groups.forEach(g=>{if(smColorMode!=='machine')g.nums.forEach((k,j)=>s+=seg('c-'+smSeatClass(k),(at+j)*u,u));else s+=seg('c-'+smCategory(g.name),at*u,g.nums.length*u);at+=g.nums.length});
  for(let k=1;k<n;k++)s+=seg('c-tick',k*u-.35,.7);
  return s+'<path id="smCurveText" d="'+path+'" style="fill:none"/><text class="'+smCategory(groups[0].name)+'"><textPath href="#smCurveText" startOffset="50%">'+esc(smFit(groups.map(g=>smShort(g.name)).join('・'),130,1).text)+'</textPath></text>';
 }
@@ -268,12 +309,13 @@ function renderSlotMap(){
  s+=smIslandSvg('L9','<rect class="frame" x="7" y="586" width="26" height="31" rx="5"/>',smBar(SM_ISLANDS.L9.rows[0],10,589,20));
  s+='<text class="nt" x="40" y="602" style="text-anchor:start">禁煙コーナー：'+esc(smDay.names[1310]||'')+'</text>';
  document.getElementById('smMap').innerHTML='<svg viewBox="0 0 364 622" aria-label="スロット島図の全体図">'+s+'</svg>';
- document.getElementById('smMap').classList.toggle('diff',smColorMode==='diff');
+ document.getElementById('smMap').classList.toggle('diff',smColorMode!=='machine');
  const seats=Object.keys(SM_SEAT).length,has=Object.keys(SM_SEAT).filter(n=>smDay.data[n]?.d!=null).length,extra=smDay.full?Object.keys(smDay.names).filter(n=>!SM_SEAT[n]):[];
- smSetStatus('全'+seats+'台　機種は '+smDay.nameDate+' 時点　差枚は '+(has?has+'台分あり':'まだありません')+(extra.length?'　島図にない台番号：'+extra.join('、'):''));
- ['machine','diff'].forEach(m=>document.getElementById('smMode_'+m).setAttribute('aria-pressed',String(smColorMode===m)));
+ smSetStatus('全'+seats+'台　機種は '+smDay.nameDate+' 時点　差枚は '+(has?has+'台分あり':'まだありません')+(smColorMode==='guess'?'　BB・RBは '+Object.keys(smDay.bonus).length+'台分':'')+(extra.length?'　島図にない台番号：'+extra.join('、'):''));
+ ['machine','diff','guess'].forEach(m=>document.getElementById('smMode_'+m).setAttribute('aria-pressed',String(smColorMode===m)));
  document.getElementById('smLegendMachine').classList.toggle('hidden',smColorMode!=='machine');
  document.getElementById('smLegendDiff').classList.toggle('hidden',smColorMode!=='diff');
+ document.getElementById('smLegendGuess').classList.toggle('hidden',smColorMode!=='guess');
  renderSmDetail();renderSmMachines();
 }
 function smSetMode(m){smColorMode=m;renderSlotMap()}
@@ -288,15 +330,20 @@ function smArc(){
   const d=len*(i+.5)/SM_CURVE.length;let x,y,a;
   if(d<v){x=26;y=bottom-d;a=-90}else if(d<v+q){const f=(d-v)/R;x=26+R-R*Math.cos(f);y=top+R-R*Math.sin(f);a=f*180/Math.PI-90}else{x=26+R+d-v-q;y=top;a=0}
   const w=a%90?29:32;
-  s+='<g class="'+smDiffClass(n)+'" role="button" tabindex="0" data-n="'+n+'" aria-label="'+esc(smAria(n))+'" onclick="smOpenCell(this.dataset.n)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smOpenCell(this.dataset.n)}"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-20).toFixed(1)+'" width="'+w+'" height="40" rx="6" transform="rotate('+a.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/><text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+n+'</text></g>';
+  s+='<g class="'+smSeatClass(n)+'" role="button" tabindex="0" data-n="'+n+'" aria-label="'+esc(smAria(n))+'" onclick="smOpenCell(this.dataset.n)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smOpenCell(this.dataset.n)}"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-20).toFixed(1)+'" width="'+w+'" height="40" rx="6" transform="rotate('+a.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/><text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+n+'</text></g>';
  });
  return '<svg class="sm-arc" viewBox="0 0 336 '+(bottom+4)+'">'+s+'<text class="nt" x="205" y="150">左の壁 → 上の壁へ続く</text></svg>';
 }
 function smGroupHtml(g,body){
  const ds=g.nums.map(n=>smDay.data[n]?.d).filter(d=>d!=null),sum=ds.reduce((a,b)=>a+b,0);
+ if(smColorMode==='guess'){
+  const ok=g.nums.map(smGuess).filter(r=>r.state==='ok');
+  return '<div class="sm-name '+smCategory(g.name)+'">'+esc(g.name||'機種不明')+'<span>'+g.nums.length+'台'+(ok.length?'　平均 '+smPct(ok.reduce((a,r)=>a+r.high,0)/ok.length):smSpec(g.nums[0])?'':'　対象外')+'</span></div>'+body;
+ }
  return '<div class="sm-name '+smCategory(g.name)+'">'+esc(g.name||'機種不明')+'<span>'+g.nums.length+'台'+(ds.length===g.nums.length?'　平均 '+smSigned(Math.round(sum/ds.length)):'')+'</span></div>'+body;
 }
-function smCells(nums){return '<div class="sm-cells">'+nums.map(n=>'<button type="button" class="sm-cell '+smDiffClass(n)+'" data-n="'+n+'" onclick="smOpenCell(this.dataset.n)" aria-label="'+esc(smAria(n))+'">'+n+(smDay.data[n]?.d!=null?'<small>'+smSigned(smDay.data[n].d)+'</small>':'')+'</button>').join('')+'</div>'}
+function smCellNote(n){if(smColorMode==='guess'){const r=smGuess(n);return r.state==='ok'?'<small>'+smPct(r.high)+'</small>':r.state==='few'?'<small>不足</small>':''}const d=smDay.data[n]?.d;return d!=null?'<small>'+smSigned(d)+'</small>':''}
+function smCells(nums){return '<div class="sm-cells">'+nums.map(n=>'<button type="button" class="sm-cell '+smSeatClass(n)+'" data-n="'+n+'" onclick="smOpenCell(this.dataset.n)" aria-label="'+esc(smAria(n))+'">'+n+smCellNote(n)+'</button>').join('')+'</div>'}
 function renderSmDetail(){
  const isl=SM_ISLANDS[smSel];
  let html='<div class="sm-dhead"><h3>'+esc(isl.title)+'</h3><button type="button" onclick="document.getElementById(\'smMap\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">全体図へ戻る</button></div>';
@@ -318,7 +365,7 @@ function renderSmMachines(){
 }
 function smOpenCell(n){
  const v=smDay.data[n],name=smDay.names[n]||'機種不明';
- smShowSheet('<h3>'+n+'番　'+esc(name)+'</h3>'+(v?'<div class="sm-data"><strong>みんレポ '+esc(smDay.date)+'</strong><br>差枚 '+formatNum(v.d)+'枚 ／ G数 '+formatNum(v.g)+' ／ 出率 '+esc(v.p??'-')+'</div>':'<p class="small">'+esc(smDay.date)+' の差枚データはまだありません。</p>')+'<div class="island-actions"><button onclick="smCloseSheet()">閉じる</button></div>');
+ smShowSheet('<h3>'+n+'番　'+esc(name)+'</h3>'+(v?'<div class="sm-data"><strong>みんレポ '+esc(smDay.date)+'</strong><br>差枚 '+formatNum(v.d)+'枚 ／ G数 '+formatNum(v.g)+' ／ 出率 '+esc(v.p??'-')+'</div>':'<p class="small">'+esc(smDay.date)+' の差枚データはまだありません。</p>')+smGuessHtml(n)+'<div class="island-actions"><button onclick="smCloseSheet()">閉じる</button></div>');
 }
 function smShowSheet(html){document.getElementById('smSheetBody').innerHTML=html;document.getElementById('smSheet').classList.remove('hidden')}
 function smCloseSheet(){document.getElementById('smSheet').classList.add('hidden')}

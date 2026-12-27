@@ -2,6 +2,7 @@ import os
 import re
 import json
 import time
+from urllib.parse import quote_plus
 from datetime import datetime, timedelta
 
 import requests
@@ -36,6 +37,11 @@ ALL_START_DATE = "2026-11-27"
 ALL_MIN_COUNT = 300
 # 1回の実行で補う日数（相手のサイトに負担をかけないよう分けて取る）
 MAX_FILL_DAYS = 8
+
+# 設定推測に使う BB・RB の回数を集める機種（site/index.html の SM_SPEC と対応）
+BONUS_MACHINES = ("ジャグラー",)
+# 1回の実行で開く機種別ページの上限（9ページ目前後で空のページが返るようになる）
+MAX_BONUS_PAGES = 8
 
 # 待機時間
 PAGE_WAIT = 5
@@ -719,7 +725,104 @@ def fetch_all_machines(page, url):
     return [found[n] for n in sorted(found)]
 
 
-def fill_missing_details(page):
+def fetch_bonus_counts(page, url, machine):
+    """機種別ページから {台番: [BB, RB, G数]} を返す。"""
+
+    page.goto(
+        url.split("?")[0] + "?kishu=" + quote_plus(machine),
+        wait_until="domcontentloaded",
+        timeout=60000,
+    )
+
+    time.sleep(REPORT_WAIT)
+
+    soup = BeautifulSoup(page.content(), "html.parser")
+
+    if soup.title is None:
+        raise ValueError("空のページが返りました（アクセス制限の可能性）")
+
+    if not is_target_store(soup):
+        raise ValueError("別店舗のページです")
+
+    found = {}
+
+    for cells in find_rows_by_columns(soup, ["台番", "BB", "RB", "G数"]):
+
+        m = re.match(r"\d+", cells[0])
+        values = [clean_number(c) for c in cells[1:]]
+
+        if m and all(isinstance(v, int) for v in values):
+            found[int(m.group())] = values
+
+    return found
+
+
+def fill_bonus_counts(page):
+    """全台一覧がある日について、BB・RB の回数を新しい日から順に補う。"""
+
+    opened = 0
+
+    print()
+    print(f"BB・RB回数の取得（今回は最大{MAX_BONUS_PAGES}ページ）")
+
+    for name in sorted(os.listdir(DATA_DIR), reverse=True):
+
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", name):
+            continue
+
+        if name[:-5] < ALL_START_DATE:
+            break
+
+        path = os.path.join(DATA_DIR, name)
+
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        bonus = data.get("bonus_data") or {}
+        skipped = data.get("bonus_skipped") or []
+        machines = {}
+
+        for number, machine, *_ in data.get("all_data") or []:
+            if any(k in machine for k in BONUS_MACHINES):
+                machines.setdefault(machine, []).append(number)
+
+        for machine, numbers in machines.items():
+
+            if machine in skipped or any(str(n) in bonus for n in numbers):
+                continue
+
+            if opened >= MAX_BONUS_PAGES:
+                print("  残りは次回の実行で補います")
+                return False
+
+            opened += 1
+
+            try:
+                found = fetch_bonus_counts(page, data["url"], machine)
+            except Exception as e:
+                # 続けて開かず、残りは次回の実行に回す
+                print(f"  {name[:-5]} {machine} 取得失敗: {e}")
+                return False
+
+            hit = {str(n): found[n] for n in numbers if n in found}
+
+            if hit:
+                bonus.update(hit)
+                data["bonus_data"] = bonus
+            else:
+                # 表がない機種を毎回開き直さないよう覚えておく
+                skipped.append(machine)
+                data["bonus_skipped"] = skipped
+
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+
+            print(f"  {name[:-5]} {machine} {len(hit)}/{len(numbers)}台")
+
+    return True
+
+
+def fill_missing_details(page, limit=MAX_FILL_DAYS):
     """島図の改装日以降で、全台一覧や機種別データが欠けている日を新しい順に補う。"""
 
     targets = []
@@ -743,9 +846,11 @@ def fill_missing_details(page):
             targets.append((path, data))
 
     print()
-    print(f"全台一覧などを補う日: {len(targets)}日（今回は最大{MAX_FILL_DAYS}日）")
+    print(f"全台一覧などを補う日: {len(targets)}日（今回は最大{limit}日）")
 
-    for path, data in targets[:MAX_FILL_DAYS]:
+    failures = 0
+
+    for path, data in targets[:limit]:
 
         label = data["date"]
         changed = failed = False
@@ -773,10 +878,14 @@ def fill_missing_details(page):
             f"全台 {len(data.get('all_data') or [])}台"
         )
 
-        # 失敗したら続けて開かず、残りは次回の実行に回す
-        if failed:
+        # 1日だけの失敗は飛ばし、2回失敗したら制限とみなして次回に回す
+        failures += failed
+
+        if failures >= 2:
             print("  残りは次回の実行で補います")
-            break
+            return False
+
+    return failures == 0
 
 
 # ============================================================
@@ -1010,7 +1119,12 @@ def main():
                         f"{result.get('error', '')}"
                     )
 
-            fill_missing_details(page)
+            # 最新日の全台一覧 → BB・RB回数 → 過去日の補完、の順に取る。
+            # 開くページ数を抑えるため、過去日の補完は BB・RB を取り終えた回だけ行う
+            fill_missing_details(page, limit=1)
+
+            if fill_bonus_counts(page):
+                fill_missing_details(page)
 
         except KeyboardInterrupt:
 
