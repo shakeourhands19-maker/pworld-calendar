@@ -63,6 +63,10 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .sm-cell{height:44px;border:1px solid #b9c2cc;background:#fff;border-radius:7px;padding:0;font-size:14px;font-weight:700;color:#1d2a38;font-variant-numeric:tabular-nums;line-height:1.25}.sm-cell small{display:block;font-size:11px;font-weight:400}
 .sm-arc{display:block;width:100%;max-width:440px;margin:8px auto 14px}.sm-arc g{cursor:pointer;outline:none}.sm-arc rect{fill:#fff;stroke:#b9c2cc}.sm-arc text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d2a38}.sm-arc text.nt{font-weight:400;fill:#666}.sm-arc .p2 rect{fill:#7fcf93}.sm-arc .p1 rect{fill:#d3f0da}.sm-arc .m1 rect{fill:#fbdcdc}.sm-arc .m2 rect{fill:#ee9c9c}.sm-arc g:focus-visible rect{stroke:#111;stroke-width:2}
 .tr-table td,.tr-table th{padding:8px 5px;vertical-align:top}.tr-table td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}.tr-mark{font-size:11px;color:#555;background:#eceff1;border-radius:5px;padding:2px 6px;white-space:nowrap}.tr-mark.good{background:#7fcf93;color:#0c3a18}.tr-mark.bad{background:#ee9c9c;color:#4e0d0d}.tr-mark.some{background:#fdebd2;color:#5c3a10}.tr-mark.few{background:#fff;border:1px solid #ccc}
+.tr-quick{display:flex;flex-wrap:wrap;gap:6px}.tr-quick button{border:1px solid #2a3f5f;background:#fff;color:#2a3f5f;border-radius:8px;padding:9px 10px;font-size:14px;font-weight:600}.tr-quick button[aria-pressed="true"]{background:#2a3f5f;color:#fff}
+.tr-month{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.tr-month button{border:1px solid #ccc;background:#fff;border-radius:8px;min-width:44px;min-height:40px;font-size:16px}.tr-month button:disabled{opacity:.3}
+.tr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.tr-cal span{text-align:center;font-size:12px;color:#666}.tr-cal button{border:1px solid #d5dbe1;background:#fff;border-radius:7px;min-height:40px;padding:0;font-size:15px;color:#222}.tr-cal button[aria-pressed="true"]{background:#2a3f5f;border-color:#2a3f5f;color:#fff;font-weight:700}.tr-cal button:disabled{border-color:transparent;background:none;color:#bbb}
+.tr-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}.tr-big div{background:#f4f6f8;border-radius:8px;padding:8px}.tr-big strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
 .tr-kind{display:block;margin-top:10px;font-size:14px}.tr-kind select{font-size:16px;padding:7px;border:1px solid #ccc;border-radius:8px;background:#fff;margin-left:6px}.tr-range{margin:10px 4px}.tr-h2{margin:22px 4px 2px;font-size:18px}.tr-lead{margin:4px 0 8px}.tr-lead .tr-mark{margin-left:8px}
 .tr-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.tr-tags span{font-size:13px;background:#eef2f6;border-radius:6px;padding:4px 8px}.tr-review{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tr-review img{width:100%;border-radius:6px;display:block}
 .sm-link{border:0;background:none;padding:0;color:#123f78;font-size:inherit;font-weight:700;text-align:left;text-decoration:underline}
@@ -97,8 +101,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <section id="trends" class="hidden">
 <div class="card">
 <h2>傾向</h2>
-<div class="sm-modes"><button type="button" data-trp="7" aria-pressed="false" onclick="trPeriod=7;renderTrends()">7日</button><button type="button" data-trp="14" aria-pressed="true" onclick="trPeriod=14;renderTrends()">14日</button><button type="button" data-trp="30" aria-pressed="false" onclick="trPeriod=30;renderTrends()">30日</button><button type="button" data-trp="60" aria-pressed="false" onclick="trPeriod=60;renderTrends()">60日</button></div>
-<label class="tr-kind">種類 <select onchange="trKind=this.value;renderTrends()"><option value="all">すべて</option><option value="s">スマスロなど</option><option value="j">ジャグラー</option><option value="o">沖スロ</option></select></label>
+<div id="trPicker"></div>
 </div>
 <div id="trendView"><div class="card"><p class="small">読み込み中…</p></div></div>
 </section>
@@ -404,7 +407,8 @@ function initSlotMap(){
 
 // ===== 傾向 =====
 const TR_MAX_DAYS=60;
-let trDays=null,trPeriod=14,trKind='all',trEvents={days:{},review:[]},trMachineAll=false;
+let trDays=null,trIndex=null,trSel=new Set(),trMonth='',trKind='all',trEvents={days:{},review:[]},trMachineAll=false,trListAll=false;
+const TR_NEAR=15;
 const trAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 // 列の端から何台目か（1=角、2=角2）。1台だけの島は数えない
 const TR_EDGE={};Object.values(SM_ISLANDS).forEach(i=>i.rows.forEach(r=>{if(r.length>=8)r.forEach((n,k)=>TR_EDGE[n]=Math.min(k,r.length-1-k)+1)}));
@@ -417,6 +421,7 @@ async function loadEvents(){
 }
 async function initTrends(){
  if(trDays){renderTrends();return}
+ try{const r=await fetch('trend_index.json',{cache:'no-cache'});if(!r.ok)throw 0;trIndex=await r.json()}catch(e){document.getElementById('trendView').innerHTML='<div class="card"><p>データを読み込めませんでした。もう一度開いてください。</p></div>';return}
  const keys=Object.keys(minrepoDates).filter(k=>k>=SM_START).sort().slice(-TR_MAX_DAYS);
  const files=await Promise.all(keys.map(smFetchDay));
  trDays=keys.map((date,i)=>{
@@ -426,22 +431,92 @@ async function initTrends(){
   Object.values(by).forEach(l=>{if(l.length>=4){const m=trAvg(l.map(s=>s.d));l.forEach(s=>s.r=s.d-m)}});
   return {date,seats,machines:(x?.machine_data||[]).map(m=>({key:smNfkc(m['機種']),d:smNum(m['平均差枚']),win:String(m['勝率']||'').split('/').map(Number)}))};
  });
- renderTrends();
+ trPick('8');
 }
-function trSeats(){const days=trDays.filter(x=>x.seats.length).slice(-trPeriod);return {days,seats:days.flatMap(x=>x.seats).filter(s=>trKind==='all'||smCategory(s.name)===trKind)}}
 function trSummary(list){
  const r=list.map(s=>s.r).filter(v=>v!=null),g=list.reduce((a,s)=>a+s.g,0),d=list.reduce((a,s)=>a+s.d,0),m=trAvg(r);
  const se=r.length>1?Math.sqrt(r.reduce((a,v)=>a+(v-m)**2,0)/(r.length-1)/r.length):null;
  return {n:list.length,avg:list.length?d/list.length:null,rel:m,z:se?m/se:0,rate:g?100+d/(3*g)*100:null,win:list.length?list.filter(s=>s.d>0).length/list.length:null,g:list.length?g/list.length:null};
 }
-// たくさん並べて比べると、どれかは偶然でも良く見える。比べる数が多いほど厳しく見る
-function trMark(s,count){
- if(s.n<100||s.rel==null)return '<span class="tr-mark few">データ不足</span>';
- const strong=count>=8?2.7:2.5;
- return Math.abs(s.z)>=strong?'<span class="tr-mark '+(s.z>0?'good':'bad')+'">'+(s.z>0?'良い':'悪い')+'傾向</span>':Math.abs(s.z)>=2?'<span class="tr-mark some">やや'+(s.z>0?'良い':'悪い')+'</span>':'<span class="tr-mark">偶然の範囲</span>';
+// ---- 日付の選択 ----
+const trKeys=()=>Object.keys(trIndex.days);
+function trPick(kind){
+ trSel=new Set(kind==='all'?trKeys():kind==='none'?[]:trKeys().filter(d=>d.endsWith(kind)));
+ if(!trMonth)trMonth=trKeys().at(-1).slice(0,7);renderTrends();
 }
-function trTable(head,groups){
- return '<table class="minrepo-table tr-table"><tr><th>'+head+'</th><th>同機種比</th><th>平均差枚</th><th>出率</th><th>判定</th></tr>'+groups.map(([name,list])=>{const s=trSummary(list);return '<tr><td><strong>'+esc(name)+'</strong><div class="small">'+s.n.toLocaleString('ja-JP')+'台分</div></td><td>'+(s.rel==null?'-':smSigned(Math.round(s.rel)))+'</td><td>'+(s.avg==null?'-':smSigned(Math.round(s.avg)))+'</td><td>'+(s.rate==null?'-':s.rate.toFixed(1)+'%')+'</td><td>'+trMark(s,groups.length)+'</td></tr>'}).join('')+'</table>';
+function trToggle(d){trSel.has(d)?trSel.delete(d):trSel.add(d);renderTrends()}
+function trMove(n){const [y,m]=trMonth.split('-').map(Number),x=new Date(y,m-1+n,1);trMonth=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');renderTrPicker()}
+function renderTrPicker(){
+ const keys=trKeys(),same=k=>{const l=k==='all'?keys:keys.filter(d=>d.endsWith(k));return l.length===trSel.size&&l.every(d=>trSel.has(d))};
+ const [y,m]=trMonth.split('-').map(Number),pad=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate();
+ let cal=['日','月','火','水','木','金','土'].map(x=>'<span>'+x+'</span>').join('')+'<i></i>'.repeat(pad);
+ for(let i=1;i<=last;i++){const d=trMonth+'-'+String(i).padStart(2,'0'),has=!!trIndex.days[d];cal+='<button type="button" '+(has?'aria-pressed="'+trSel.has(d)+'" onclick="trToggle(\''+d+'\')"':'disabled')+' aria-label="'+m+'月'+i+'日">'+i+'</button>'}
+ document.getElementById('trPicker').innerHTML='<div class="tr-quick">'+[['8','8のつく日'],['0','0のつく日'],['5','5のつく日'],['all','全部の日']].map(([k,l])=>'<button type="button" aria-pressed="'+same(k)+'" onclick="trPick(\''+k+'\')">'+l+'</button>').join('')+'<button type="button" onclick="trPick(\'none\')">選択を消す</button></div>'+
+ '<div class="tr-month"><button type="button" aria-label="前の月" onclick="trMove(-1)"'+(trMonth<=keys[0].slice(0,7)?' disabled':'')+'>‹</button><strong>'+y+'年'+m+'月</strong><button type="button" aria-label="次の月" onclick="trMove(1)"'+(trMonth>=keys.at(-1).slice(0,7)?' disabled':'')+'>›</button></div><div class="tr-cal">'+cal+'</div><p class="small">日付をタップで選択・解除。いま'+trSel.size+'日を選択中です。</p>';
+}
+// ---- 選んだ日とふだんの比較 ----
+// ふだん＝前後15日以内の、選んでいない日の平均。時期による機種や客入りの違いを除くため近い日と比べる
+let trNearCache={};
+function trNear(d){
+ if(!trNearCache[d]){const t=Date.parse(d);trNearCache[d]=trKeys().filter(e=>!trSel.has(e)&&Math.abs(Date.parse(e)-t)<=TR_NEAR*864e5)}
+ return trNearCache[d];
+}
+function trStat(a){const m=trAvg(a),se=a.length>1?Math.sqrt(a.reduce((x,v)=>x+(v-m)**2,0)/(a.length-1)/a.length):null;return {m,se,z:se?m/se:0,n:a.length}}
+function trCompare(value,min=5){
+ const sel=[],base=[],gap=[];
+ [...trSel].forEach(d=>{const v=value(d);if(v==null)return;sel.push(v);const o=trNear(d).map(value).filter(x=>x!=null);if(o.length>=min){const b=trAvg(o);base.push(b);gap.push(v-b)}});
+ return {n:sel.length,sel:trAvg(sel),base:trAvg(base),up:gap.filter(x=>x>0).length,...(({m,se,z,n})=>({gap:m,se,z,pairs:n}))(trStat(gap))};
+}
+// たくさん並べて比べると、どれかは偶然でも良く見える。比べる数が多いほど厳しく見る
+function trMark(n,z,count,min=5){
+ if(n<min)return '<span class="tr-mark few">データ不足</span>';
+ const strong=count>=20?3:count>=5?2.7:2;
+ return Math.abs(z)>=strong?'<span class="tr-mark '+(z>0?'good':'bad')+'">'+(z>0?'良い':'悪い')+'傾向</span>':Math.abs(z)>=2?'<span class="tr-mark some">やや'+(z>0?'良い':'悪い')+'</span>':'<span class="tr-mark">偶然の範囲</span>';
+}
+const trNum=v=>v==null?'-':smSigned(Math.round(v));
+const trPt=v=>v==null?'-':(v>0?'+':'')+(v*100).toFixed(1);
+const trTable=(head,rows)=>'<table class="minrepo-table tr-table"><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
+function trStoreHtml(){
+ const c=trCompare(d=>trIndex.days[d].s[0]),g=trCompare(d=>trIndex.days[d].s[1]),plus=[...trSel].filter(d=>trIndex.days[d].s[0]>0).length;
+ return '<div class="tr-big"><div><span class="small">平均差枚</span><strong>'+trNum(c.sel)+'</strong></div><div><span class="small">ふだん</span><strong>'+trNum(c.base)+'</strong></div><div><span class="small">差</span><strong>'+trNum(c.gap)+'</strong></div></div>'+
+ '<p>'+(c.pairs?trMark(c.pairs,c.z,1)+'　ふだんより良かった日：<strong>'+c.up+' / '+c.pairs+'日</strong><br>':'')+'店全体がプラスの日：<strong>'+plus+' / '+c.n+'日</strong><br>平均G数：<strong>'+formatNum(Math.round(g.sel))+'G</strong>'+(g.base?'（ふだん '+formatNum(Math.round(g.base))+'G）':'')+'</p>';
+}
+function trMachineHtml(){
+ const map={};Object.entries(trIndex.days).forEach(([d,x])=>x.m.forEach(([id,v,g,w,n])=>{(map[id]=map[id]||{})[d]=[v,w,n]}));
+ const latest=trKeys().slice(-14),list=[];
+ for(let id=0;id<trIndex.current;id++){
+  const name=trIndex.names[id];if(trKind!=='all'&&smCategory(name)!==trKind)continue;
+  const m=map[id]||{},c=trCompare(d=>m[d]?.[0]);if(!c.n)continue;
+  const last=latest.filter(d=>m[d]).at(-1);list.push({name,c,units:last?m[last][2]:0,rank:0});
+ }
+ const all=!list.some(x=>x.c.pairs);
+ // 判定の確かなものを上に、その中は差の大きい順
+ list.forEach(x=>x.rank=x.c.pairs<Math.min(5,trSel.size)?-9:x.c.pairs<5?0:Math.abs(x.c.z)>=3?Math.sign(x.c.z)*2:Math.abs(x.c.z)>=2?Math.sign(x.c.z):0);
+ list.sort((a,b)=>all?b.c.sel-a.c.sel:b.rank-a.rank||(b.c.gap??-1e9)-(a.c.gap??-1e9));
+ const show=trMachineAll?list:list.slice(0,10);
+ return '<label class="tr-kind">種類 <select onchange="trKind=this.value;renderTrends()">'+[['all','すべて'],['s','スマスロなど'],['j','ジャグラー'],['o','沖スロ']].map(([k,l])=>'<option value="'+k+'"'+(k===trKind?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+ trTable(['機種','選んだ日','ふだん','差','判定'],show.map(x=>[esc(x.name)+'<div class="small">今'+x.units+'台・'+x.c.n+'日分</div>',trNum(x.c.sel),trNum(x.c.base),trNum(x.c.gap),x.c.pairs?trMark(x.c.pairs,x.c.z,list.length):'-']))+
+ (list.length>10?'<div class="island-actions"><button onclick="trMachineAll=!trMachineAll;renderTrends()">'+(trMachineAll?'上位10機種だけ':'全'+list.length+'機種を見る')+'</button></div>':'');
+}
+function trTailHtml(){
+ // 末尾のプラス台の割合が、その日の店全体よりどれだけ高いか
+ const edge=k=>d=>{const t=trIndex.days[d].t,w=[...'01235678'].map(x=>t[x]).filter(Boolean),n=w.reduce((a,x)=>a+x[1],0);return t[k]&&n?t[k][0]/t[k][1]-w.reduce((a,x)=>a+x[0],0)/n:null};
+ const other=trKeys().filter(d=>!trSel.has(d));
+ return trTable(['末尾','プラス台','店平均との差','ふだんの差','判定'],[...'01235678z'].map(k=>{
+  const s=trStat([...trSel].map(edge(k)).filter(v=>v!=null)),o=trAvg(other.map(edge(k)).filter(v=>v!=null)),r=[...trSel].map(d=>trIndex.days[d].t[k]).filter(Boolean),n=r.reduce((a,x)=>a+x[1],0);
+  return ['<strong>'+(k==='z'?'ゾロ目（下2桁）':'末尾'+k)+'</strong>',n?(r.reduce((a,x)=>a+x[0],0)/n*100).toFixed(1)+'%':'-',trPt(s.m),trPt(o),trMark(s.n,s.z,9)];
+ }));
+}
+function trPlaceHtml(){
+ const days=trDays.filter(x=>x.seats.length),sel=days.filter(x=>trSel.has(x.date)),rest=days.filter(x=>!trSel.has(x.date));
+ if(!sel.length)return '<p class="small">選んだ日には、改装後の全台データがありません。</p>';
+ const f=(l,k)=>trSummary(l.flatMap(x=>x.seats).filter(s=>k<5?TR_EDGE[s.n]===k:TR_EDGE[s.n]>=5));
+ return '<p class="small">改装後の'+sel.length+'日分（'+sel.map(x=>x.date.slice(5).replace('-','/')).slice(-5).join('・')+(sel.length>5?' ほか':'')+'）で計算しています。</p>'+trTable(['場所','同機種比','ふだん','平均差枚','判定'],[1,2,3,4,5].map(k=>{const s=f(sel,k),o=f(rest,k);return ['<strong>'+(k===1?'角':k<5?'角'+k:'角5より内側')+'</strong>',trNum(s.rel),trNum(o.rel),trNum(s.avg),trMark(sel.length,s.z,5)]}))+'<p class="small">同機種比は、同じ日・同じ機種の平均との差です。お店で未確認の配置で数えています。</p>';
+}
+function trListHtml(){
+ const keys=[...trSel].sort().reverse(),show=trListAll?keys:keys.slice(0,8),near=d=>{const o=trNear(d).map(e=>trIndex.days[e].s[0]);return o.length>=5?trAvg(o):null};
+ return trTable(['日・良かった機種','差枚','ふだん','G数','プラス台'],show.map(d=>{const x=trIndex.days[d],w='日月火水木金土'[new Date(d+'T00:00:00').getDay()];return ['<a href="#" onclick="openLayoutImage(\''+d+'\');return false"><strong>'+d.slice(2).replaceAll('-','/')+'</strong></a>（'+w+'）'+x.b.map(b=>'<div class="small">'+esc(smShort(trIndex.names[b[0]]))+' '+trNum(b[1])+'</div>').join(''),trNum(x.s[0]),trNum(near(d)),formatNum(x.s[1]),smPct(x.s[2]/x.s[3])]}))+
+ (keys.length>8?'<div class="island-actions"><button onclick="trListAll=!trListAll;renderTrends()">'+(trListAll?'新しい8日だけ':'全'+keys.length+'日を見る')+'</button></div>':'');
 }
 function trMachineDay(day,re){
  // その日の対象機種の平均差枚と、プラスだった台数
@@ -475,21 +550,12 @@ function trReviewHtml(){
  return '<div class="card"><h3>確認待ちの告知画像</h3><p class="small">景品・取材などの可能性がある画像です。内容を自動で読み切れなかったため、まだ集計に入れていません。</p><div class="tr-review">'+l.map(x=>'<div><img src="'+esc(x.url)+'" loading="lazy" alt="'+esc(x.alt||'告知画像')+'" onclick="openImageModal(this.src)"><div class="small">'+esc(x.date?x.date.slice(5).replace('-','/'):String(x.uploaded||'').slice(5).replace('-','/')+' 掲載')+(x.guess?'　'+esc(x.guess)+'？':'')+'</div></div>').join('')+'</div></div>';
 }
 function renderTrends(){
- const {days,seats}=trSeats(),view=document.getElementById('trendView');
- document.querySelectorAll('[data-trp]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.trp)===trPeriod)));
- if(!days.length){view.innerHTML='<div class="card"><p class="small">全台データがまだありません。</p></div>';return}
- const pick=f=>seats.filter(f),digits=[0,1,2,3,5,6,7,8].map(k=>['末尾'+k,pick(s=>s.n%10===k)]);
- digits.push(['ゾロ目（下2桁）',pick(s=>s.n%100>0&&s.n%100%11===0)]);
- const edge=[1,2,3,4].map(k=>[k===1?'角':'角'+k,pick(s=>TR_EDGE[s.n]===k)]);edge.push(['角5より内側',pick(s=>TR_EDGE[s.n]>=5)]);
- const by={};seats.forEach(s=>(by[s.key]=by[s.key]||[]).push(s));
- const ms=Object.values(by).map(l=>({name:l[0].name,units:l.length/new Set(l.map(s=>s.date)).size,s:trSummary(l)})).sort((a,b)=>b.s.avg-a.s.avg),wide=ms.filter(m=>m.units>=3),show=trMachineAll?wide:wide.slice(0,10);
- view.innerHTML='<p class="small tr-range">'+days[0].date.replaceAll('-','/')+' 〜 '+days[days.length-1].date.replaceAll('-','/')+'（'+days.length+'日分・'+seats.length.toLocaleString('ja-JP')+'台分）</p>'+
- '<div class="card"><h3>末尾</h3>'+trTable('末尾',digits)+'</div>'+
- '<div class="card"><h3>場所（列の端から）</h3>'+trTable('場所',edge)+'<p class="small">お店で未確認の配置で数えています。</p></div>'+
- '<div class="card"><h3>見方</h3><p class="small">「同機種比」は、同じ日・同じ機種の平均より何枚多いかです。4台以上ある機種だけで計算しています。「偶然の範囲」は、設定に関係なく出てもおかしくない差です。</p></div>'+
- '<div class="card"><h3>機種（3台以上）</h3><table class="minrepo-table tr-table"><tr><th>機種</th><th>平均差枚</th><th>出率</th><th>プラス台</th></tr>'+show.map(m=>'<tr><td>'+esc(m.name)+'<div class="small">'+Math.round(m.units)+'台・平均'+formatNum(Math.round(m.s.g))+'G</div></td><td>'+smSigned(Math.round(m.s.avg))+'</td><td>'+m.s.rate.toFixed(1)+'%</td><td>'+smPct(m.s.win)+'</td></tr>').join('')+'</table>'+(wide.length>10?'<div class="island-actions"><button onclick="trMachineAll=!trMachineAll;renderTrends()">'+(trMachineAll?'上位10機種だけ':'全'+wide.length+'機種を見る')+'</button></div>':'')+'</div>'+
- '<h2 class="tr-h2">告知との関係</h2><p class="small">ここから下は期間・種類の選択に関係なく、直近'+TR_MAX_DAYS+'日までの全データで比べています。</p>'+
- '<div class="card"><h3>景品の入荷日</h3>'+trEventHtml('prizes')+'</div><div class="card"><h3>取材・来店</h3>'+trEventHtml('media')+'</div><div class="card"><h3>新台の初日</h3>'+trEventHtml('new')+'</div><div class="card"><h3>スロットの開放時間</h3>'+trOpenHtml()+'</div>'+trReviewHtml();
+ trNearCache={};renderTrPicker();
+ const view=document.getElementById('trendView'),card=(h,b)=>'<div class="card"><h3>'+h+'</h3>'+b+'</div>';
+ view.innerHTML=(trSel.size?card('店全体',trStoreHtml())+card('見方','<p class="small">「ふだん」は、選んだ日の前後'+TR_NEAR+'日以内にある、選んでいない日の平均です。「偶然の範囲」は、日付に関係なく出てもおかしくない差です。</p>')+
+  card('機種',trMachineHtml())+card('末尾',trTailHtml()+'<p class="small">差は、その日の店全体のプラス台の割合との差（ポイント）です。</p>')+card('場所（列の端から）',trPlaceHtml())+card('1日ずつの一覧',trListHtml()):card('日付を選んでください','<p class="small">上のカレンダーかボタンで選ぶと、成績が出ます。</p>'))+
+ '<h2 class="tr-h2">告知との関係</h2><p class="small">ここから下は日付の選択に関係なく、改装後の全データで比べています。</p>'+
+ card('景品の入荷日',trEventHtml('prizes'))+card('取材・来店',trEventHtml('media'))+card('新台の初日',trEventHtml('new'))+card('スロットの開放時間',trOpenHtml())+trReviewHtml();
 }
 function trEventTags(date){
  const e=trEvents.days?.[date];if(!e)return '';const t=[];
