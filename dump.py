@@ -15,11 +15,15 @@ for w in want:
     print('MATCH',w,h[:1],flush=True);todo+=h[:1]
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",locale="ja-JP")
+    fail=0
+    try:pg.goto(m.TAG_URL,wait_until='domcontentloaded',timeout=60000);time.sleep(6)
+    except Exception as e:print('ERR tag',e,flush=True)
     for k in todo:
         try:
-            pg.goto(x['url'].split('?')[0]+'?kishu='+quote_plus(k),wait_until='domcontentloaded',timeout=60000);time.sleep(8)
+            pg.goto(x['url'].split('?')[0]+'?kishu='+quote_plus(k),wait_until='domcontentloaded',timeout=60000);time.sleep(10)
             s=BeautifulSoup(pg.content(),'html.parser')
             r=m.find_rows_by_columns(s,['台番','差枚','G数','BB','RB','ART','合成'])
             print('DUMP',json.dumps([k,r],ensure_ascii=False),flush=True)
-            if s.title is None:break
-        except Exception as e:print('ERR',k,e,flush=True);break
+            fail+=not r
+        except Exception as e:print('ERR',k,str(e)[:90],flush=True);fail+=1;time.sleep(20)
+        if fail>=3:break
