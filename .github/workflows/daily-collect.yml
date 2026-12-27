@@ -2,8 +2,10 @@ name: 毎日P-WORLD自動収集
 
 on:
   push:
+    branches: [main]
     paths:
       - "daily_pworld_actions.py"
+      - "minrepo.py"
   schedule:
     # GitHubの定時実行は数時間遅れたり飛ばされたりするため、1日3回実行する。
     # ポスターは前日の夜に掲載されるので、夜・深夜・朝に取得する。
