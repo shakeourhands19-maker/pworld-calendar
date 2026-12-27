@@ -693,8 +693,10 @@ def fetch_all_machines(page, url):
 
     soup = BeautifulSoup(page.content(), "html.parser")
 
-    if not is_target_store(soup):
-        raise ValueError("別店舗のページです")
+    # 全台一覧のページはタイトルに店名が入らない。URLは店舗確認済みのレポートと
+    # 同じ記事番号なので、転送されて別の記事になっていないかだけ確かめる
+    if url.rstrip("/").split("/")[-1] not in page.url:
+        raise ValueError(f"別のページに転送されました（{page.url}）")
 
     found = {
         row["台番"]: [
@@ -709,7 +711,8 @@ def fetch_all_machines(page, url):
 
     # 1台設置の表だけを拾ったときなど、少なすぎる結果は使わない
     if len(found) < ALL_MIN_COUNT:
-        raise ValueError(f"台数が少なすぎます（{len(found)}台）")
+        title = soup.title.get_text(" ", strip=True) if soup.title else "なし"
+        raise ValueError(f"台数が少なすぎます（{len(found)}台 / ページ名: {title}）")
 
     return [found[n] for n in sorted(found)]
 
