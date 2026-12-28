@@ -126,6 +126,13 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <input id="smQuery" class="island-input" type="search" placeholder="機種名か台番号（例：番長、1101）" aria-label="機種名か台番号" oninput="renderSmMachines()">
 <div id="smMachines"></div>
 </div>
+<div id="smPillarRead" class="card">
+<h3>前の島図の柱を読み出す</h3>
+<p class="small">前の島図で「設置なし（灰色）」にした場所を文字にしてコピーします。保存済みの記録は変わりません。前に入力したのと同じスマホ・同じブラウザーで押してください。</p>
+<div class="island-actions"><button type="button" onclick="smReadPillars()">読み出してコピー</button></div>
+<p id="smPillarStatus" class="small" role="status"></p>
+<textarea id="smPillarText" class="island-input hidden" rows="8" readonly aria-label="読み出した内容"></textarea>
+</div>
 <div id="smOld" class="card hidden">
 <h3>以前の島図に入力した番号</h3>
 <p class="small">台番号は自動で入るようになったため、手入力した番号は使っていません。データはこのブラウザーに残っています。</p>
@@ -403,6 +410,28 @@ async function smChangeDate(){
 }
 function smMoveDay(k){const d=new Date(smDate()+'T00:00:00');d.setDate(d.getDate()+k);const key=localDateKey(d);if(key<SM_START||key>localDateKey())return;document.getElementById('smDate').value=key;smChangeDate()}
 // 以前の島図に手入力した番号は、配置が変わったため使わない。消さずに取り出せるようにしておく
+// 10〜11月の島図（1列17〜18マス）の記録を読むだけの機能。■=設置なし、・=未入力。保存内容は書き換えない
+function smOldPillarText(){
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+ const maps=Object.entries(get('pworldDirectIslandProfiles')||{}).filter(([,p])=>p&&p.map).map(([d,p])=>[d,p.map]).sort((a,b)=>b[0].localeCompare(a[0]));
+ const last=get('pworldDirectIslandMap');if(last)maps.push(['日付なし',last]);
+ const seen=new Set(),out=[];let pillars=0;
+ maps.forEach(([label,map])=>{
+  const cols={};
+  Object.entries(map).forEach(([key,v])=>{const [m,r,c]=key.split('-').map(Number);if(v&&[m,r,c].every(Number.isInteger)){const id=m*100+c;(cols[id]=cols[id]||[])[r]=v==='__NO_MACHINE__'?'■':String(v)}});
+  const text=Object.keys(cols).map(Number).sort((a,b)=>a-b).map(id=>'図'+(Math.floor(id/100)+1)+'-'+(id%100+1)+'列: '+Array.from(cols[id],v=>v||'・').join(' ')).join('\n');
+  if(!text||seen.has(text))return;seen.add(text);pillars+=(text.match(/■/g)||[]).length;out.push('['+label+']\n'+text);
+ });
+ return {text:out.join('\n\n'),pillars};
+}
+async function smReadPillars(){
+ const {text,pillars}=smOldPillarText(),box=document.getElementById('smPillarText'),st=document.getElementById('smPillarStatus');
+ box.value=text;box.classList.toggle('hidden',!text);
+ if(!text){st.textContent='このブラウザーには前の島図の記録がありませんでした。別のブラウザーで入力していた場合は、そちらで開いてください。';return}
+ const found=pillars?'灰色のマスが見つかりました。':'記録はありましたが、灰色のマスはありませんでした。';
+ try{await navigator.clipboard.writeText(text);st.textContent=found+'コピーしたので、Claudeのチャットに貼ってください。'}
+ catch(e){box.focus();box.select();st.textContent=found+'自動でコピーできなかったので、下の文字を全部選んでコピーしてください。'}
+}
 function smOldData(){try{return localStorage.getItem('pworldSlotMapV2')}catch(e){return null}}
 function smExportOld(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([smOldData()||'{}'],{type:'application/json'}));a.download='slot-map-old-'+localDateKey()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function initSlotMap(){
