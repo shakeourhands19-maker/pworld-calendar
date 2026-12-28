@@ -59,6 +59,8 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 #smDetail{scroll-margin-top:116px}.sm-dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sm-dhead h3{margin:0}.sm-dhead button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:7px 10px;font-size:13px}
 .sm-side{font-size:12px;color:#666;margin:12px 0 4px}
 .sm-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-radius:7px;padding:7px 10px;font-size:14px;font-weight:700}.sm-name span{white-space:nowrap;font-weight:400;font-size:12px}
+#smMap .pillar{fill:#c3c9cf}#smMap .pt{fill:#333;font-size:10px}
+.sm-pillar{margin:0 0 12px;padding:7px;text-align:center;font-size:13px;color:#444;background:#d5d9dd;border-radius:7px}
 .sm-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;margin:6px 0 12px}
 .sm-cell{height:44px;border:1px solid #b9c2cc;background:#fff;border-radius:7px;padding:0;font-size:14px;font-weight:700;color:#1d2a38;font-variant-numeric:tabular-nums;line-height:1.25}.sm-cell small{display:block;font-size:11px;font-weight:400}
 .sm-arc{display:block;width:100%;max-width:440px;margin:8px auto 14px}.sm-arc g{cursor:pointer;outline:none}.sm-arc rect{fill:#fff;stroke:#b9c2cc}.sm-arc text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d2a38}.sm-arc text.nt{font-weight:400;fill:#666}.sm-arc .p2 rect{fill:#7fcf93}.sm-arc .p1 rect{fill:#d3f0da}.sm-arc .m1 rect{fill:#fbdcdc}.sm-arc .m2 rect{fill:#ee9c9c}.sm-arc g:focus-visible rect{stroke:#111;stroke-width:2}
@@ -175,13 +177,13 @@ async function openCalendarDate(date){
 
 
 // ===== スロット島図（2026/11/27 改装後） =====
-// 台番号は 4 と 9 を含む番号を飛ばす。みんレポの全台一覧とチラシの並びを照合して決めた配置。
+// 台番号は 4 と 9 を含む番号を飛ばす。みんレポの全台一覧とチラシの並びを照合し、2026/12/28 に店で確認した配置。
 const SM_START='2026-11-27';
 // [列ID, 島の名前, 最小の台番号, 最大の台番号, 向き（1=左→右に増える／-1=右→左に増える）]
 const SM_ROWS=[
  ['L1-1','左上の壁際',1270,1308,1],
- ['L2-1','左 島1',1250,1268,-1],['L2-2','左 島1',1202,1220,1],
- ['L3-1','左 島2',1175,1201,-1],['L3-2','左 島2',1112,1127,1],
+ ['L2-1','左 島1',1250,1268,-1],['L2-2','左 島1',1206,1220,1],
+ ['L3-1','左 島2',1175,1205,-1],['L3-2','左 島2',1112,1127,1],
  ['L4-1','左 島3',1081,1111,-1],['L4-2','左 島3',1020,1035,1],
  ['L5-1','左 島4',888,1018,-1],['L5-2','左 島4',815,835,1],
  ['L6-1','左 島5',783,813,-1],['L6-2','左 島5',708,728,1],
@@ -198,6 +200,8 @@ const SM_ROWS=[
 ];
 // 番号の範囲内で、4・9を含まないのに台がない番号
 const SM_ABSENT=new Set([873,882,1011,1012,1013]);
+// 列の途中にある柱：[手前の台番号, 何台分の幅か]
+const SM_PILLAR=[1208,2];
 const SM_ISLANDS={},SM_SEAT={};
 SM_ROWS.forEach(([rid,title,a,b,dir])=>{
  const nums=[];for(let n=a;n<=b;n++)if(!/[49]/.test(String(n))&&!SM_ABSENT.has(n))nums.push(n);
@@ -288,7 +292,13 @@ function smGuessHtml(n){
 // ---- 全体図 ----
 // 幅に入らない名前は少し縮め、それでも入らなければ切る
 function smFit(text,w,max=1.5){let used=0,out='';for(const c of text){const n=/[ -~]/.test(c)?7:11;if(used+n>(w-2)*max)break;used+=n;out+=c}return {text:out,attr:used>w-2?' textLength="'+(w-2).toFixed(1)+'" lengthAdjust="spacingAndGlyphs"':''}}
+function smSplit(nums){const k=nums.indexOf(SM_PILLAR[0])+1;return k&&k<nums.length?[nums.slice(0,k),nums.slice(k)]:null}
 function smBar(nums,x,y,W,variety){
+ const parts=smSplit(nums);
+ if(parts){
+  const u=W/(nums.length+SM_PILLAR[1]),a=parts[0].length*u,p=SM_PILLAR[1]*u;
+  return smBar(parts[0],x,y,a,variety)+'<rect class="pillar" x="'+(x+a+.5).toFixed(2)+'" y="'+y+'" width="'+(p-1).toFixed(2)+'" height="25"/><text class="pt" x="'+(x+a+p/2).toFixed(2)+'" y="'+(y+12.5)+'">柱</text>'+smBar(parts[1],x+a+p,y,W-a-p,variety);
+ }
  const sw=W/nums.length,groups=smGroups(nums);let s='',i=0,labels='',ticks='';
  groups.forEach(g=>{
   const gx=x+i*sw,w=g.nums.length*sw,cls=variety?'v':smCategory(g.name);
@@ -364,7 +374,7 @@ function renderSmDetail(){
  const isl=SM_ISLANDS[smSel];
  let html='<div class="sm-dhead"><h3>'+esc(isl.title)+'</h3><button type="button" onclick="document.getElementById(\'smMap\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">全体図へ戻る</button></div>';
  if(isl.id==='L1')html+=smGroups(SM_CURVE).map((g,i)=>smGroupHtml(g,i?'':smArc())).join('')+smGroups(SM_WALL).map(g=>smGroupHtml(g,smCells(g.nums))).join('');
- else isl.rows.forEach((nums,ri)=>{html+=(isl.rows.length>1?'<p class="sm-side">'+(ri?'下側の列':'上側の列')+'　左から順</p>':'')+smGroups(nums).map(g=>smGroupHtml(g,smCells(g.nums))).join('')});
+ else isl.rows.forEach((nums,ri)=>{html+=(isl.rows.length>1?'<p class="sm-side">'+(ri?'下側の列':'上側の列')+'　左から順</p>':'')+(smSplit(nums)||[nums]).map(l=>smGroups(l).map(g=>smGroupHtml(g,smCells(g.nums))).join('')).join('<p class="sm-pillar">柱（'+SM_PILLAR[1]+'台分）</p>')});
  document.getElementById('smDetail').innerHTML=html;
 }
 function smRanges(nums){
@@ -511,7 +521,7 @@ function trPlaceHtml(){
  const days=trDays.filter(x=>x.seats.length),sel=days.filter(x=>trSel.has(x.date)),rest=days.filter(x=>!trSel.has(x.date));
  if(!sel.length)return '<p class="small">選んだ日には、改装後の全台データがありません。</p>';
  const f=(l,k)=>trSummary(l.flatMap(x=>x.seats).filter(s=>k<5?TR_EDGE[s.n]===k:TR_EDGE[s.n]>=5));
- return '<p class="small">改装後の'+sel.length+'日分（'+sel.map(x=>x.date.slice(5).replace('-','/')).slice(-5).join('・')+(sel.length>5?' ほか':'')+'）で計算しています。</p>'+trTable(['場所','同機種比','ふだん','平均差枚','判定'],[1,2,3,4,5].map(k=>{const s=f(sel,k),o=f(rest,k);return ['<strong>'+(k===1?'角':k<5?'角'+k:'角5より内側')+'</strong>',trNum(s.rel),trNum(o.rel),trNum(s.avg),trMark(sel.length,s.z,5)]}))+'<p class="small">同機種比は、同じ日・同じ機種の平均との差です。お店で未確認の配置で数えています。</p>';
+ return '<p class="small">改装後の'+sel.length+'日分（'+sel.map(x=>x.date.slice(5).replace('-','/')).slice(-5).join('・')+(sel.length>5?' ほか':'')+'）で計算しています。</p>'+trTable(['場所','同機種比','ふだん','平均差枚','判定'],[1,2,3,4,5].map(k=>{const s=f(sel,k),o=f(rest,k);return ['<strong>'+(k===1?'角':k<5?'角'+k:'角5より内側')+'</strong>',trNum(s.rel),trNum(o.rel),trNum(s.avg),trMark(sel.length,s.z,5)]}))+'<p class="small">同機種比は、同じ日・同じ機種の平均との差です。角は列の両端の台で、柱の隣は角に数えていません。</p>';
 }
 function trListHtml(){
  const keys=[...trSel].sort().reverse(),show=trListAll?keys:keys.slice(0,8),near=d=>{const o=trNear(d).map(e=>trIndex.days[e].s[0]);return o.length>=5?trAvg(o):null};
