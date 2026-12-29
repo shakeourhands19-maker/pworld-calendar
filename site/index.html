@@ -59,8 +59,9 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 #smDetail{scroll-margin-top:116px}.sm-dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sm-dhead h3{margin:0}.sm-dhead button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:7px 10px;font-size:13px}
 .sm-side{font-size:12px;color:#666;margin:12px 0 4px}
 .sm-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-radius:7px;padding:7px 10px;font-size:14px;font-weight:700}.sm-name span{white-space:nowrap;font-weight:400;font-size:12px}
-#smMap .pillar{fill:#c3c9cf}#smMap .pt{fill:#333;font-size:10px}
+#smMap .pillar{fill:#c3c9cf}#smMap .pillar.guess{fill:#fff;stroke:#8d97a1;stroke-dasharray:2 2}#smMap .pt{fill:#333;font-size:10px}
 .sm-pillar{margin:0 0 12px;padding:7px;text-align:center;font-size:13px;color:#444;background:#d5d9dd;border-radius:7px}
+.sm-pillar.g,.sm-pillar.e{background:#fff;border:1px dashed #8d97a1}
 .sm-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;margin:6px 0 12px}
 .sm-cell{height:44px;border:1px solid #b9c2cc;background:#fff;border-radius:7px;padding:0;font-size:14px;font-weight:700;color:#1d2a38;font-variant-numeric:tabular-nums;line-height:1.25}.sm-cell small{display:block;font-size:11px;font-weight:400}
 .sm-arc{display:block;width:100%;max-width:440px;margin:8px auto 14px}.sm-arc g{cursor:pointer;outline:none}.sm-arc rect{fill:#fff;stroke:#b9c2cc}.sm-arc text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d2a38}.sm-arc text.nt{font-weight:400;fill:#666}.sm-arc .p2 rect{fill:#7fcf93}.sm-arc .p1 rect{fill:#d3f0da}.sm-arc .m1 rect{fill:#fbdcdc}.sm-arc .m2 rect{fill:#ee9c9c}.sm-arc g:focus-visible rect{stroke:#111;stroke-width:2}
@@ -125,13 +126,6 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <h3>機種と台番号を探す</h3>
 <input id="smQuery" class="island-input" type="search" placeholder="機種名か台番号（例：番長、1101）" aria-label="機種名か台番号" oninput="renderSmMachines()">
 <div id="smMachines"></div>
-</div>
-<div id="smPillarRead" class="card">
-<h3>前の島図の柱を読み出す</h3>
-<p class="small">前の島図で「設置なし（灰色）」にした場所を文字にしてコピーします。保存済みの記録は変わりません。前に入力したのと同じスマホ・同じブラウザーで押してください。</p>
-<div class="island-actions"><button type="button" onclick="smReadPillars()">読み出してコピー</button></div>
-<p id="smPillarStatus" class="small" role="status"></p>
-<textarea id="smPillarText" class="island-input hidden" rows="8" readonly aria-label="読み出した内容"></textarea>
 </div>
 <div id="smOld" class="card hidden">
 <h3>以前の島図に入力した番号</h3>
@@ -199,7 +193,7 @@ const SM_ROWS=[
  ['R1-1','右上の壁際',1221,1238,1],
  ['R2-1','右 島A',1153,1173,-1],['R2-2','右 島A',1128,1151,1],
  ['R3-1','右 島B',1060,1080,-1],['R3-2','右 島B',1036,1058,1],
- ['R4-1','右 島C',866,887,-1],['R4-2','右 島C',836,865,1],
+ ['R4-1','右 島C',867,887,-1],['R4-2','右 島C',836,866,1],
  ['R5-1','右 島D',762,782,-1],['R5-2','右 島D',730,760,1],
  ['R6-1','右 島E',653,673,-1],['R6-2','右 島E',620,650,1],
  ['R7-1','右 島F',533,563,-1],['R7-2','右 島F',512,531,1],
@@ -207,13 +201,23 @@ const SM_ROWS=[
 ];
 // 番号の範囲内で、4・9を含まないのに台がない番号
 const SM_ABSENT=new Set([873,882,1011,1012,1013]);
-// 列の途中にある柱：[手前の台番号, 何台分の幅か]
-const SM_PILLAR=[1208,2];
+// 列の中で台がない場所：[手前の台番号（0=列の左端）, 何台分の幅か, 種類]
+// p=柱（前の島図の記録か店での確認）／g=柱と推測（未確認）／e=空き
+const SM_GAPS={
+ 'L2-1':[[0,1,'e']],'L2-2':[[0,1,'e'],[1208,2,'p'],[1220,2,'g']],
+ 'L3-2':[[1116,2,'g'],[1127,2,'g']],
+ 'L4-2':[[1023,2,'p'],[1035,2,'p']],
+ 'L5-1':[[1015,2,'p'],[888,1,'p']],
+ 'R2-2':[[1131,3,'g'],[1136,3,'g']],
+ 'R3-2':[[1038,3,'p'],[1053,3,'p']],
+ 'R4-1':[[875,1,'e'],[883,1,'e']],
+ 'R7-2':[[517,2,'p']]
+};
 const SM_ISLANDS={},SM_SEAT={};
 SM_ROWS.forEach(([rid,title,a,b,dir])=>{
  const nums=[];for(let n=a;n<=b;n++)if(!/[49]/.test(String(n))&&!SM_ABSENT.has(n))nums.push(n);
  if(dir<0)nums.reverse();
- const id=rid.split('-')[0];(SM_ISLANDS[id]=SM_ISLANDS[id]||{id,title,rows:[]}).rows.push(nums);
+ const id=rid.split('-')[0];const isl=SM_ISLANDS[id]=SM_ISLANDS[id]||{id,title,rows:[],rids:[]};isl.rows.push(nums);isl.rids.push(rid);
  nums.forEach(n=>SM_SEAT[n]=id);
 });
 // 全台データがまだ届いていない日に使う機種の並び（2026/12/26 のみんレポ全台一覧より）
@@ -299,13 +303,23 @@ function smGuessHtml(n){
 // ---- 全体図 ----
 // 幅に入らない名前は少し縮め、それでも入らなければ切る
 function smFit(text,w,max=1.5){let used=0,out='';for(const c of text){const n=/[ -~]/.test(c)?7:11;if(used+n>(w-2)*max)break;used+=n;out+=c}return {text:out,attr:used>w-2?' textLength="'+(w-2).toFixed(1)+'" lengthAdjust="spacingAndGlyphs"':''}}
-function smSplit(nums){const k=nums.indexOf(SM_PILLAR[0])+1;return k&&k<nums.length?[nums.slice(0,k),nums.slice(k)]:null}
+// 列を「続いている台」と「台がない場所」に分ける
+function smParts(rid,nums){
+ const out=[];let run=[];const gaps=SM_GAPS[rid]||[],put=n=>gaps.filter(g=>g[0]===n).forEach(([,w,kind])=>{if(run.length)out.push({nums:run});run=[];out.push({w,kind})});
+ put(0);nums.forEach(n=>{run.push(n);put(n)});if(run.length)out.push({nums:run});return out;
+}
+const SM_U=8.5; // 全体図での1台の幅（どの列も同じ）
+function smRow(rid,nums,x,y,variety){
+ let s='';
+ smParts(rid,nums).forEach(p=>{
+  const w=(p.nums?p.nums.length:p.w)*SM_U;
+  if(p.nums)s+=smBar(p.nums,x,y,w,variety);
+  else if(p.kind!=='e')s+='<rect class="pillar'+(p.kind==='g'?' guess':'')+'" x="'+(x+1).toFixed(2)+'" y="'+(y+.5)+'" width="'+(w-2).toFixed(2)+'" height="24"/>'+(p.w>1?'<text class="pt" x="'+(x+w/2).toFixed(2)+'" y="'+(y+12.5)+'">柱</text>':'');
+  x+=w;
+ });
+ return s;
+}
 function smBar(nums,x,y,W,variety){
- const parts=smSplit(nums);
- if(parts){
-  const u=W/(nums.length+SM_PILLAR[1]),a=parts[0].length*u,p=SM_PILLAR[1]*u;
-  return smBar(parts[0],x,y,a,variety)+'<rect class="pillar" x="'+(x+a+.5).toFixed(2)+'" y="'+y+'" width="'+(p-1).toFixed(2)+'" height="25"/><text class="pt" x="'+(x+a+p/2).toFixed(2)+'" y="'+(y+12.5)+'">柱</text>'+smBar(parts[1],x+a+p,y,W-a-p,variety);
- }
  const sw=W/nums.length,groups=smGroups(nums);let s='',i=0,labels='',ticks='';
  groups.forEach(g=>{
   const gx=x+i*sw,w=g.nums.length*sw,cls=variety?'v':smCategory(g.name);
@@ -316,14 +330,14 @@ function smBar(nums,x,y,W,variety){
   if(!variety){const f=smFit(smShort(g.name),w-1);labels+='<text class="'+cls+'" x="'+(gx+w/2).toFixed(1)+'" y="'+(y+12.5)+'"'+f.attr+'>'+esc(f.text)+'</text>'}
   i+=g.nums.length;
  });
- if(variety)labels='<text class="v" x="'+(x+W/2)+'" y="'+(y+12.5)+'">バラエティ</text>';
+ if(variety&&W>50)labels='<text class="v" x="'+(x+W/2)+'" y="'+(y+12.5)+'">バラエティ</text>';
  return s+ticks+labels;
 }
 function smIslandSvg(id,frame,body){return '<g class="sm-isl'+(smSel===id?' on':'')+'" role="button" tabindex="0" data-id="'+id+'" aria-label="'+esc(SM_ISLANDS[id].title)+'" onclick="smSelect(this.dataset.id)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smSelect(this.dataset.id)}">'+frame+body+'</g>'}
 // 左上のカーブに並ぶ台（左上の壁際のうち、壁に沿って曲がっている15台）
 const SM_CURVE=SM_ISLANDS.L1.rows[0].slice(0,15),SM_WALL=SM_ISLANDS.L1.rows[0].slice(15);
 function smCurveSvg(){
- const path='M20 104 V84 A62 62 0 0 1 82 22 H126',n=SM_CURVE.length,u=100/n;let s='',at=0;
+ const path='M20 82 A60 60 0 0 1 80 22 H114',n=SM_CURVE.length,u=100/n;let s='',at=0;
  const seg=(cls,from,len)=>'<path class="'+cls+'" d="'+path+'" pathLength="100" stroke-width="25" style="stroke-dasharray:0 '+from.toFixed(3)+' '+len.toFixed(3)+' 200"/>';
  const groups=smGroups(SM_CURVE);
  groups.forEach(g=>{if(smColorMode!=='machine')g.nums.forEach((k,j)=>s+=seg('c-'+smSeatClass(k),(at+j)*u,u));else s+=seg('c-'+smCategory(g.name),at*u,g.nums.length*u);at+=g.nums.length});
@@ -331,15 +345,15 @@ function smCurveSvg(){
  return s+'<path id="smCurveText" d="'+path+'" style="fill:none"/><text class="'+smCategory(groups[0].name)+'"><textPath href="#smCurveText" startOffset="50%">'+esc(smFit(groups.map(g=>smShort(g.name)).join('・'),130,1).text)+'</textPath></text>';
 }
 function renderSlotMap(){
- const LX=46,RX=211,W=147,ROW=27,note=(x,y,s)=>'<text class="nt" x="'+x+'" y="'+y+'">'+s+'</text>';
- const isl=(id,x,y)=>{const rows=SM_ISLANDS[id].rows;return smIslandSvg(id,'<rect class="frame" x="'+(x-3)+'" y="'+(y-3)+'" width="'+(W+6)+'" height="'+(rows.length*ROW+4)+'" rx="5"/>',rows.map((r,i)=>smBar(r,x,y+i*ROW,W,smIsVariety(id,i))).join(''))};
- let s=smIslandSvg('L1','<path class="frame" d="M4 108 V84 A78 78 0 0 1 82 6 H197 V38 H82 A46 46 0 0 0 36 84 V108 Z"/>',smCurveSvg()+smBar(SM_WALL,129,9.5,65))+note(280,22,'自販機・喫煙室');
+ const LX=46,RX=205,ROW=27,WL=17*SM_U,WR=18*SM_U,note=(x,y,s)=>'<text class="nt" x="'+x+'" y="'+y+'">'+s+'</text>';
+ const isl=(id,x,y)=>{const {rows,rids}=SM_ISLANDS[id],W=x===LX?WL:WR;return smIslandSvg(id,'<rect class="frame" x="'+(x-3)+'" y="'+(y-3)+'" width="'+(W+6)+'" height="'+(rows.length*ROW+4)+'" rx="5"/>',rows.map((r,i)=>smRow(rids[i],r,x,y+i*ROW,smIsVariety(id,i))).join(''))};
+ let s=smIslandSvg('L1','<path class="frame" d="M4 86 V82 A76 76 0 0 1 80 6 H193.5 V38 H80 A44 44 0 0 0 36 82 V86 Z"/>',smCurveSvg()+smBar(SM_WALL,114,9.5,SM_WALL.length*SM_U))+note(280,22,'自販機・喫煙室');
  for(let i=2;i<=8;i++)s+=isl('L'+i,LX,62+(i-2)*66);
  s+=isl('R1',RX,89);
  for(let i=2;i<=8;i++)s+=isl('R'+i,RX,62+(i-1)*66);
  s+='<rect class="v" x="8" y="128" width="24" height="355" rx="4"/><text class="v" transform="rotate(90 20 305)" x="20" y="305">カウンター</text>';
- s+=note(LX+W/2,498,'↓ 4円パチンコ')+note(RX+W/2,564,'↓ パチンコ');
- s+=smIslandSvg('L9','<rect class="frame" x="7" y="586" width="26" height="31" rx="5"/>',smBar(SM_ISLANDS.L9.rows[0],10,589,20));
+ s+=note(LX+WL/2,498,'↓ 4円パチンコ')+note(RX+WR/2,564,'↓ パチンコ');
+ s+=smIslandSvg('L9','<rect class="frame" x="7" y="586" width="26" height="31" rx="5"/>',smBar(SM_ISLANDS.L9.rows[0],10+(20-SM_U)/2,589,SM_U));
  s+='<text class="nt" x="40" y="602" style="text-anchor:start">禁煙コーナー：'+esc(smDay.names[1310]||'')+'</text>';
  document.getElementById('smMap').innerHTML='<svg viewBox="0 0 364 622" aria-label="スロット島図の全体図">'+s+'</svg>';
  document.getElementById('smMap').classList.toggle('diff',smColorMode!=='machine');
@@ -381,7 +395,7 @@ function renderSmDetail(){
  const isl=SM_ISLANDS[smSel];
  let html='<div class="sm-dhead"><h3>'+esc(isl.title)+'</h3><button type="button" onclick="document.getElementById(\'smMap\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">全体図へ戻る</button></div>';
  if(isl.id==='L1')html+=smGroups(SM_CURVE).map((g,i)=>smGroupHtml(g,i?'':smArc())).join('')+smGroups(SM_WALL).map(g=>smGroupHtml(g,smCells(g.nums))).join('');
- else isl.rows.forEach((nums,ri)=>{html+=(isl.rows.length>1?'<p class="sm-side">'+(ri?'下側の列':'上側の列')+'　左から順</p>':'')+(smSplit(nums)||[nums]).map(l=>smGroups(l).map(g=>smGroupHtml(g,smCells(g.nums))).join('')).join('<p class="sm-pillar">柱（'+SM_PILLAR[1]+'台分）</p>')});
+ else isl.rows.forEach((nums,ri)=>{html+=(isl.rows.length>1?'<p class="sm-side">'+(ri?'下側の列':'上側の列')+'　左から順</p>':'')+smParts(isl.rids[ri],nums).map(p=>p.nums?smGroups(p.nums).map(g=>smGroupHtml(g,smCells(g.nums))).join(''):'<p class="sm-pillar'+(p.kind==='p'?'':' '+p.kind)+'">'+({p:'柱',g:'柱（推測）',e:'空き'})[p.kind]+'　'+p.w+'台分</p>').join('')});
  document.getElementById('smDetail').innerHTML=html;
 }
 function smRanges(nums){
@@ -410,28 +424,6 @@ async function smChangeDate(){
 }
 function smMoveDay(k){const d=new Date(smDate()+'T00:00:00');d.setDate(d.getDate()+k);const key=localDateKey(d);if(key<SM_START||key>localDateKey())return;document.getElementById('smDate').value=key;smChangeDate()}
 // 以前の島図に手入力した番号は、配置が変わったため使わない。消さずに取り出せるようにしておく
-// 10〜11月の島図（1列17〜18マス）の記録を読むだけの機能。■=設置なし、・=未入力。保存内容は書き換えない
-function smOldPillarText(){
- const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
- const maps=Object.entries(get('pworldDirectIslandProfiles')||{}).filter(([,p])=>p&&p.map).map(([d,p])=>[d,p.map]).sort((a,b)=>b[0].localeCompare(a[0]));
- const last=get('pworldDirectIslandMap');if(last)maps.push(['日付なし',last]);
- const seen=new Set(),out=[];let pillars=0;
- maps.forEach(([label,map])=>{
-  const cols={};
-  Object.entries(map).forEach(([key,v])=>{const [m,r,c]=key.split('-').map(Number);if(v&&[m,r,c].every(Number.isInteger)){const id=m*100+c;(cols[id]=cols[id]||[])[r]=v==='__NO_MACHINE__'?'■':String(v)}});
-  const text=Object.keys(cols).map(Number).sort((a,b)=>a-b).map(id=>'図'+(Math.floor(id/100)+1)+'-'+(id%100+1)+'列: '+Array.from(cols[id],v=>v||'・').join(' ')).join('\n');
-  if(!text||seen.has(text))return;seen.add(text);pillars+=(text.match(/■/g)||[]).length;out.push('['+label+']\n'+text);
- });
- return {text:out.join('\n\n'),pillars};
-}
-async function smReadPillars(){
- const {text,pillars}=smOldPillarText(),box=document.getElementById('smPillarText'),st=document.getElementById('smPillarStatus');
- box.value=text;box.classList.toggle('hidden',!text);
- if(!text){st.textContent='このブラウザーには前の島図の記録がありませんでした。別のブラウザーで入力していた場合は、そちらで開いてください。';return}
- const found=pillars?'灰色のマスが見つかりました。':'記録はありましたが、灰色のマスはありませんでした。';
- try{await navigator.clipboard.writeText(text);st.textContent=found+'コピーしたので、Claudeのチャットに貼ってください。'}
- catch(e){box.focus();box.select();st.textContent=found+'自動でコピーできなかったので、下の文字を全部選んでコピーしてください。'}
-}
 function smOldData(){try{return localStorage.getItem('pworldSlotMapV2')}catch(e){return null}}
 function smExportOld(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([smOldData()||'{}'],{type:'application/json'}));a.download='slot-map-old-'+localDateKey()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function initSlotMap(){
