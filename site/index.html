@@ -17,7 +17,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .layout-card{border:0;background:#fff;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;box-shadow:0 1px 4px #0001}
 .layout-card img{width:100%;height:180px;object-fit:contain;background:#f7f7f7}
 .layout-meta{padding:8px;text-align:center;font-size:13px}
-.layout-meta strong{display:block;font-size:14px;margin-bottom:2px}
+.layout-meta strong{display:block;font-size:14px;margin-bottom:2px}.layout-meta .lay-gap{margin-top:5px}.layout-meta .lay-gap strong{display:inline;margin:0 5px 0 0}
 .image-button{border:0;background:transparent;padding:0;cursor:pointer;text-align:left;width:100%}
 .image-button img{width:100%}
 .image-date{padding:3px 0;color:#777;font-size:12px}
@@ -47,6 +47,8 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .sm-key.p2{background:#7fcf93;color:#0c3a18}.sm-key.p1{background:#d3f0da;color:#17502a}.sm-key.m1{background:#fbdcdc;color:#7a1f1f}.sm-key.m2{background:#ee9c9c;color:#4e0d0d}.sm-key.g4{background:#f0862a;color:#3a1a00}.sm-key.g3{background:#fbc27c;color:#4a2500}.sm-key.g2{background:#fdebd2;color:#5c3a10}.sm-key.g1{background:#cfe0ee;color:#24455f}.sm-key.gf{background:#dcdcdc;color:#555}.sm-key.gn{background:#fff;color:#666;border:1px solid #ccc}
 #smMap .g4{fill:#f0862a}#smMap .g3{fill:#fbc27c}#smMap .g2{fill:#fdebd2}#smMap .g1{fill:#cfe0ee}#smMap .gf{fill:#dcdcdc}#smMap .gn{fill:#f3f3f3}.c-g4{stroke:#f0862a}.c-g3{stroke:#fbc27c}.c-g2{stroke:#fdebd2}.c-g1{stroke:#cfe0ee}.c-gf{stroke:#dcdcdc}.c-gn{stroke:#f3f3f3}
 .sm-h4{margin:14px 0 4px;font-size:15px}.sm-split{display:flex;gap:6px;margin:6px 0}.sm-split div{flex:1;text-align:center;font-size:12px;background:#f1f3f5;border-radius:8px;padding:7px 4px}.sm-split strong{display:block;font-size:20px}.sm-split .hi{background:#fdebd2;color:#5c3a10}.sm-bar{display:inline-block;height:10px;background:#f0862a;border-radius:2px;margin-right:6px}
+.sm-key.t4{background:#1f7a8c;color:#fff}.sm-key.t3{background:#6fb7c4;color:#06303a}.sm-key.t2{background:#c3e2e8;color:#12454f}.sm-key.t1{background:#ebeff1;color:#444}.sm-key.t0{background:#d6d6d6;color:#444}.sm-hotmark{margin-left:8px;font-size:13px}
+#smMap .t4,.sm-zoom .z.t4{fill:#1f7a8c}#smMap .t3,.sm-zoom .z.t3{fill:#6fb7c4}#smMap .t2,.sm-zoom .z.t2{fill:#c3e2e8}#smMap .t1,.sm-zoom .z.t1{fill:#ebeff1}#smMap .t0,.sm-zoom .z.t0{fill:#d6d6d6}.sm-zoom .z.t4 text{fill:#fff}.c-t4{stroke:#1f7a8c}.c-t3{stroke:#6fb7c4}.c-t2{stroke:#c3e2e8}.c-t1{stroke:#ebeff1}.c-t0{stroke:#d6d6d6}
 .sm-key.d0{background:#ececec;color:#555}
 #smMap svg{display:block;width:100%;max-width:560px;margin:0 auto}
 .sm-isl{cursor:pointer;outline:none}.sm-isl .frame{fill:#fff;stroke:#b9c2cc;stroke-width:1}.sm-isl:focus-visible .frame,.sm-isl.on .frame{stroke:#111;stroke-width:2.4}
@@ -64,8 +66,8 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .sm-sum{display:grid;gap:5px;margin-top:8px}
 #smDetail{scroll-margin-top:116px}.sm-dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sm-dhead h3{margin:0}.sm-dhead button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:7px 10px;font-size:13px}
 .sm-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-radius:7px;padding:7px 10px;font-size:14px;font-weight:700}.sm-name span{white-space:nowrap;font-weight:400;font-size:12px}
-#smMap .pillar{fill:#c3c9cf}#smMap .pillar.guess{fill:#fff;stroke:#8d97a1;stroke-dasharray:2 2}#smMap .pt{fill:#333;font-size:10px}
-.tr-table td,.tr-table th{padding:8px 5px;vertical-align:top}.tr-table td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}.tr-mark{font-size:11px;color:#555;background:#eceff1;border-radius:5px;padding:2px 6px;white-space:nowrap}.tr-mark.good{background:#7fcf93;color:#0c3a18}.tr-mark.bad{background:#ee9c9c;color:#4e0d0d}.tr-mark.some{background:#fdebd2;color:#5c3a10}.tr-mark.few{background:#fff;border:1px solid #ccc}
+#smMap.diff text.star{font-size:9px;fill:#b3261e}#smMap .pillar{fill:#c3c9cf}#smMap .pillar.guess{fill:#fff;stroke:#8d97a1;stroke-dasharray:2 2}#smMap .pt{fill:#333;font-size:10px}
+.tr-table td,.tr-table th{padding:8px 5px;vertical-align:top}.tr-table th:first-child{width:36%}.tr-table td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}.tr-mark{font-size:11px;color:#555;background:#eceff1;border-radius:5px;padding:2px 6px;white-space:nowrap}.tr-mark.good{background:#7fcf93;color:#0c3a18}.tr-mark.bad{background:#ee9c9c;color:#4e0d0d}.tr-mark.some{background:#fdebd2;color:#5c3a10}.tr-mark.few{background:#fff;border:1px solid #ccc}
 .tr-quick{display:flex;flex-wrap:wrap;gap:6px}.tr-quick button{border:1px solid #2a3f5f;background:#fff;color:#2a3f5f;border-radius:8px;padding:9px 10px;font-size:14px;font-weight:600}.tr-quick button[aria-pressed="true"]{background:#2a3f5f;color:#fff}
 .tr-month{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.tr-month button{border:1px solid #ccc;background:#fff;border-radius:8px;min-width:44px;min-height:40px;font-size:16px}.tr-month button:disabled{opacity:.3}
 .tr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.tr-cal span{text-align:center;font-size:12px;color:#666}.tr-cal button{border:1px solid #d5dbe1;background:#fff;border-radius:7px;min-height:40px;padding:0;font-size:15px;color:#222}.tr-cal button[aria-pressed="true"]{background:#2a3f5f;border-color:#2a3f5f;color:#fff;font-weight:700}.tr-cal button:disabled{border-color:transparent;background:none;color:#bbb}
@@ -98,7 +100,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 </div><div id="calendarView"></div>
 </section>
 <section id="layouts" class="hidden">
-<div class="card"><h2>基本レイアウト</h2><div class="layout-sort"><span>並び順</span><select id="layoutSort" onchange="renderLayoutList()"><option value="latest_desc">最終使用順（新）</option><option value="latest_asc">最終使用順（古）</option><option value="count_desc">使用回数順（多）</option><option value="count_asc">使用回数順（少）</option><option value="first_desc">初登場順（新）</option><option value="first_asc">初登場順（古）</option></select></div><div class="search-box"><input id="ocrSearchInput" type="search" placeholder="ポスターの文字を検索（例：周年、OPEN）"><button onclick="searchOCR()">検索</button></div><div id="layoutList" class="grid">読み込み中…</div></div>
+<div class="card"><h2>基本レイアウト</h2><div class="layout-sort"><span>並び順</span><select id="layoutSort" onchange="renderLayoutList()"><option value="latest_desc">最終使用順（新）</option><option value="latest_asc">最終使用順（古）</option><option value="count_desc">使用回数順（多）</option><option value="count_asc">使用回数順（少）</option><option value="first_desc">初登場順（新）</option><option value="first_asc">初登場順（古）</option><option value="gap_desc">成績順（良）</option><option value="gap_asc">成績順（悪）</option></select></div><div class="search-box"><input id="ocrSearchInput" type="search" placeholder="ポスターの文字を検索（例：周年、OPEN）"><button onclick="searchOCR()">検索</button></div><div id="layoutList" class="grid">読み込み中…</div></div>
 <div id="layoutView"></div><div id="ocrView"></div>
 </section>
 <section id="trends" class="hidden">
@@ -114,9 +116,10 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 <h2>スロット島図</h2>
 <div class="sm-date"><button type="button" onclick="smMoveDay(-1)" aria-label="前の日">‹</button><input id="smDate" type="date" aria-label="日付" onchange="smChangeDate()"><button type="button" onclick="smMoveDay(1)" aria-label="次の日">›</button></div>
 </div>
-<div class="sm-modes"><button type="button" id="smMode_machine" aria-pressed="true" onclick="smSetMode('machine')">機種</button><button type="button" id="smMode_diff" aria-pressed="false" onclick="smSetMode('diff')">差枚</button><button type="button" id="smMode_guess" aria-pressed="false" onclick="smSetMode('guess')">設定推測</button></div>
+<div class="sm-modes"><button type="button" id="smMode_machine" aria-pressed="true" onclick="smSetMode('machine')">機種</button><button type="button" id="smMode_diff" aria-pressed="false" onclick="smSetMode('diff')">差枚</button><button type="button" id="smMode_guess" aria-pressed="false" onclick="smSetMode('guess')">設定推測</button><button type="button" id="smMode_games" aria-pressed="false" onclick="smSetMode('games')">回転数</button></div>
 <div id="smLegendMachine" class="sm-legend"><span class="sm-key s">スマスロ</span><span class="sm-key j">ジャグラー</span><span class="sm-key o">沖スロ</span><span class="sm-key v">バラエティ</span></div>
 <div id="smLegendDiff" class="sm-legend hidden"><span class="sm-key p2">+2000枚以上</span><span class="sm-key p1">プラス</span><span class="sm-key m1">マイナス</span><span class="sm-key m2">-2000枚以下</span><span class="sm-key d0">0・データなし</span></div>
+<div id="smLegendGames" class="hidden"><div class="sm-legend"><span class="sm-key t4">1.6倍以上</span><span class="sm-key t3">1.3倍〜</span><span class="sm-key t2">1.0倍〜</span><span class="sm-key t1">0.7倍〜</span><span class="sm-key t0">0.7倍未満</span><span class="sm-key gn">比較なし</span></div><p class="small">同じ機種のふだんの回転数と比べた比です。店全体が混んだ分は差し引いています。<strong>★ 注目</strong>は、スマスロなどで1.3倍以上・3000G以上回ったのに差枚がマイナスの台です。設定を断定するものではありません。</p><p id="smHotList" class="small"></p></div>
 <div id="smLegendGuess" class="hidden"><div class="sm-legend"><span class="sm-key g4">60%以上</span><span class="sm-key g3">40〜59%</span><span class="sm-key g2">20〜39%</span><span class="sm-key g1">20%未満</span><span class="sm-key gf">回転不足</span><span class="sm-key gn">対象外・未取得</span></div><p class="small">数字は「設定5・6の可能性」です。ジャグラー9機種とハナハナV（設定Vの可能性）が対象で、BB・RBの確率から計算しています。1日分では外れも多いので、台どうしを比べる目安にしてください。</p></div>
 <p id="smStatus" class="small sm-status"></p>
 </div>
@@ -140,7 +143,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 let dates=[],layouts=[],minrepoDates={},ocrIndex={};let calendarMonth=new Date();calendarMonth.setDate(1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function localDateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function showTab(tab){['calendar','layouts','island','trends'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));['tabCalendar','tabLayouts','tabIsland','tabTrends'].forEach(x=>document.getElementById(x).classList.remove('active'));document.getElementById('tab'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active');if(tab==='calendar')renderCalendar();if(tab==='island')initSlotMap();if(tab==='trends')initTrends()}
+function showTab(tab){['calendar','layouts','island','trends'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));['tabCalendar','tabLayouts','tabIsland','tabTrends'].forEach(x=>document.getElementById(x).classList.remove('active'));document.getElementById('tab'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active');if(tab==='calendar')renderCalendar();if(tab==='island')initSlotMap();if(tab==='trends')initTrends();if(tab==='layouts'&&!trIndex)loadTrIndex().then(ok=>ok&&renderLayoutList())}
 function imageHtml(x){return '<div><button class="image-button" onclick="openImageModal(\''+esc(x.url)+'\');event.stopPropagation()"><div class="image-date">'+esc(x.filename)+'</div><img src="'+esc(x.url)+'" alt=""></button></div>'}
 function renderImages(items){return items.length?'<div class="grid">'+items.map(imageHtml).join('')+'</div>':'<p class="small">告知画像はありません。</p>'}
 function findLayoutForImage(date,filename){return layouts.find(l=>(l.images||[]).some(x=>x.date===date&&x.filename===filename))}
@@ -277,18 +280,18 @@ const SM_SPEC=[
  [/ニューキングハナハナV/,[299,291,281,268,253],[496,471,442,409,372],'なな徹','https://nana-press.com/kaiseki/machine/1075/',['1','2','3','4','V']]
 ];
 const SM_MIN_GAMES=2000;
-function smSpec(n){const s=smNfkc(smDay.names[n]);return SM_SPEC.find(([re])=>re.test(s))}
+function smSpec(n,day=smDay){const s=smNfkc(day.names[n]);return SM_SPEC.find(([re])=>re.test(s))}
 // 設定1〜6が同じ割合で入っている前提で、BB・RBの回数から各設定の可能性を計算する
-function smGuess(n){
- const spec=smSpec(n);if(!spec)return {state:'none'};
- const c=smDay.bonus[n];if(!c)return {state:'nodata',spec};
+function smGuess(n,day=smDay){
+ const spec=smSpec(n,day);if(!spec)return {state:'none'};
+ const c=day.bonus[n];if(!c)return {state:'nodata',spec};
  const [bb,rb,g]=c;if(g<SM_MIN_GAMES)return {state:'few',spec,bb,rb,g};
  const log=spec[1].map((b,i)=>{const pb=1/b,pr=1/spec[2][i];return bb*Math.log(pb)+rb*Math.log(pr)+(g-bb-rb)*Math.log(1-pb-pr)});
  const top=Math.max(...log),w=log.map(x=>Math.exp(x-top)),sum=w.reduce((a,b)=>a+b,0),p=w.map(x=>x/sum);
  return {state:'ok',spec,bb,rb,g,p,high:p[4]+(p[5]||0)};
 }
 function smGuessClass(n){const r=smGuess(n);if(r.state!=='ok')return r.state==='few'?'gf':'gn';const h=Math.round(r.high*100);return h>=60?'g4':h>=40?'g3':h>=20?'g2':'g1'}
-function smSeatClass(n){return smColorMode==='guess'?smGuessClass(n):smDiffClass(n)}
+function smSeatClass(n){return smColorMode==='guess'?smGuessClass(n):smColorMode==='games'?smGamesClass(n):smDiffClass(n)}
 function smPct(x){return Math.round(x*100)+'%'}
 function smRate(g,c){return c?'1/'+(g/c).toFixed(1):'-'}
 function smGuessHtml(n){
@@ -323,7 +326,7 @@ function smBar(nums,x,y,W,variety){
  const sw=W/nums.length,groups=smGroups(nums);let s='',i=0,labels='',ticks='';
  groups.forEach(g=>{
   const gx=x+i*sw,w=g.nums.length*sw,cls=variety?'v':smCategory(g.name);
-  if(smColorMode!=='machine')g.nums.forEach((n,k)=>s+='<rect class="'+smSeatClass(n)+'" x="'+(gx+k*sw).toFixed(2)+'" y="'+y+'" width="'+sw.toFixed(2)+'" height="25"/>');
+  if(smColorMode!=='machine')g.nums.forEach((n,k)=>s+='<rect class="'+smSeatClass(n)+'" x="'+(gx+k*sw).toFixed(2)+'" y="'+y+'" width="'+sw.toFixed(2)+'" height="25"/>'+(smColorMode==='games'&&smHot(n)?'<text class="star" x="'+(gx+(k+.5)*sw).toFixed(1)+'" y="'+(y+20)+'">★</text>':''));
   else s+='<rect class="'+cls+'" x="'+gx.toFixed(2)+'" y="'+y+'" width="'+w.toFixed(2)+'" height="25"/>';
   for(let k=1;k<g.nums.length;k++){const tx=(gx+k*sw).toFixed(2);ticks+='<line class="tick" x1="'+tx+'" y1="'+y+'" x2="'+tx+'" y2="'+(y+25)+'"/>'}
   if(i)ticks+='<line class="'+(variety?'vsep':'sep')+'" x1="'+gx.toFixed(2)+'" y1="'+(y-1)+'" x2="'+gx.toFixed(2)+'" y2="'+(y+26)+'"/>';
@@ -342,6 +345,12 @@ function smCurveSvg(){
  const groups=smGroups(SM_CURVE);
  groups.forEach(g=>{if(smColorMode!=='machine')g.nums.forEach((k,j)=>s+=seg('c-'+smSeatClass(k),(at+j)*u,u));else s+=seg('c-'+smCategory(g.name),at*u,g.nums.length*u);at+=g.nums.length});
  for(let k=1;k<n;k++)s+=seg('c-tick',k*u-.35,.7);
+ if(smColorMode==='games')SM_CURVE.forEach((m,k)=>{
+  if(!smHot(m))return;
+  // 中心線（半径60の4分の1円＋右へ34）の上の位置
+  const q=30*Math.PI,d=(k+.5)/n*(q+34),a=d/60,[x,y]=d<q?[80-52*Math.cos(a),82-52*Math.sin(a)]:[80+d-q,30];
+  s+='<text class="star" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">★</text>';
+ });
  return s+'<path id="smCurveText" d="'+path+'" style="fill:none"/><text class="'+smCategory(groups[0].name)+'"><textPath href="#smCurveText" startOffset="50%">'+esc(smFit(groups.map(g=>smShort(g.name)).join('・'),130,1).text)+'</textPath></text>';
 }
 function renderSlotMap(){
@@ -359,13 +368,15 @@ function renderSlotMap(){
  document.getElementById('smMap').classList.toggle('diff',smColorMode!=='machine');
  const seats=Object.keys(SM_SEAT).length,has=Object.keys(SM_SEAT).filter(n=>smDay.data[n]?.d!=null).length,extra=smDay.full?Object.keys(smDay.names).filter(n=>!SM_SEAT[n]):[];
  smSetStatus('全'+seats+'台　機種は '+smDay.nameDate+' 時点　差枚は '+(has?has+'台分あり':'まだありません')+(smColorMode==='guess'?'　BB・RBは '+Object.keys(smDay.bonus).length+'台分':'')+(extra.length?'　島図にない台番号：'+extra.join('、'):''));
- ['machine','diff','guess'].forEach(m=>document.getElementById('smMode_'+m).setAttribute('aria-pressed',String(smColorMode===m)));
+ ['machine','diff','guess','games'].forEach(m=>document.getElementById('smMode_'+m).setAttribute('aria-pressed',String(smColorMode===m)));
  document.getElementById('smLegendMachine').classList.toggle('hidden',smColorMode!=='machine');
  document.getElementById('smLegendDiff').classList.toggle('hidden',smColorMode!=='diff');
  document.getElementById('smLegendGuess').classList.toggle('hidden',smColorMode!=='guess');
+ document.getElementById('smLegendGames').classList.toggle('hidden',smColorMode!=='games');
+ if(smColorMode==='games'){const hot=Object.keys(SM_SEAT).filter(smHot);document.getElementById('smHotList').textContent=trIndex?'★ 注目：'+(hot.length?hot.length+'台（'+hot.join('、')+'）':'この日はありません'):'回転数のデータを読み込んでいます。'}
  renderSmDetail();renderSmMachines();
 }
-function smSetMode(m){smColorMode=m;renderSlotMap()}
+function smSetMode(m){smColorMode=m;renderSlotMap();if(m==='games'&&!trIndex)loadTrIndex().then(ok=>{if(ok)renderSlotMap();else document.getElementById('smHotList').textContent='回転数のデータを読み込めませんでした。もう一度「回転数」を押してください。'})}
 function smSelect(id){smSel=id;renderSlotMap();document.getElementById('smDetail').scrollIntoView({behavior:'smooth',block:'start'})}
 
 // ---- 選んだ島の拡大 ----
@@ -373,14 +384,14 @@ function smAria(n){const v=smDay.data[n];return n+'番 '+(smDay.names[n]||'機�
 function smGroupHtml(g,body){
  const ds=g.nums.map(n=>smDay.data[n]?.d).filter(d=>d!=null),sum=ds.reduce((a,b)=>a+b,0);
  if(smColorMode==='guess'){
-  const ok=g.nums.map(smGuess).filter(r=>r.state==='ok');
+  const ok=g.nums.map(n=>smGuess(n)).filter(r=>r.state==='ok');
   return '<div class="sm-name '+smCategory(g.name)+'">'+esc(g.name||'機種不明')+'<span>'+g.nums.length+'台'+(ok.length?'　平均 '+smPct(ok.reduce((a,r)=>a+r.high,0)/ok.length):smSpec(g.nums[0])?'':'　対象外')+'</span></div>'+body;
  }
  return '<div class="sm-name '+smCategory(g.name)+'">'+esc(g.name||'機種不明')+'<span>'+g.nums.length+'台'+(ds.length===g.nums.length?'　平均 '+smSigned(Math.round(sum/ds.length)):'')+'</span></div>'+body;
 }
 // 選んだ島を、全体図と同じ配置のまま大きく描く。1台は縦長のマスで、番号と差枚を縦向きに書く
 const SM_ZW=350,SM_ZH=92;
-const smCellText=n=>{if(smColorMode==='guess'){const r=smGuess(n);return r.state==='ok'?smPct(r.high):r.state==='few'?'不足':''}return smSigned(smDay.data[n]?.d)};
+const smCellText=n=>{if(smColorMode==='games'){const r=smGames(n);return r?(smHot(n)?'★ ':'')+trTimes(r.ratio):''}if(smColorMode==='guess'){const r=smGuess(n);return r.state==='ok'?smPct(r.high):r.state==='few'?'不足':''}return smSigned(smDay.data[n]?.d)};
 function smZoomCell(n,shape,x,y,rot,len){
  // (x,y) はマスの中心。len はマスの長い方の長さ
  return '<g class="z '+smSeatClass(n)+'" role="button" tabindex="0" data-n="'+n+'" aria-label="'+esc(smAria(n))+'" onclick="smOpenCell(this.dataset.n)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smOpenCell(this.dataset.n)}">'+shape+'<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(1)+')"><text class="zn" x="'+(5-len/2)+'">'+n+'</text><text class="zd"'+(rot<90?' style="text-anchor:start" x="'+(37-len/2):' x="'+(len/2-4))+'">'+esc(smCellText(n))+'</text></g></g>';
@@ -448,7 +459,8 @@ function renderSmMachines(){
 }
 function smOpenCell(n){
  const v=smDay.data[n],name=smDay.names[n]||'機種不明';
- smShowSheet('<h3>'+n+'番　'+esc(name)+'</h3>'+(v?'<div class="sm-data"><strong>みんレポ '+esc(smDay.date)+'</strong><br>差枚 '+formatNum(v.d)+'枚 ／ G数 '+formatNum(v.g)+' ／ 出率 '+esc(v.p??'-')+'</div>':'<p class="small">'+esc(smDay.date)+' の差枚データはまだありません。</p>')+smGuessHtml(n)+'<div class="island-actions"><button onclick="smCloseSheet()">閉じる</button></div>');
+ smShowSheet('<h3>'+n+'番　'+esc(name)+'</h3>'+(v?'<div class="sm-data"><strong>みんレポ '+esc(smDay.date)+'</strong><br>差枚 '+formatNum(v.d)+'枚 ／ G数 '+formatNum(v.g)+' ／ 出率 '+esc(v.p??'-')+'</div>':'<p class="small">'+esc(smDay.date)+' の差枚データはまだありません。</p>')+smGuessHtml(n)+'<div id="smSheetGames">'+smGamesHtml(n)+'</div><div class="island-actions"><button onclick="smCloseSheet()">閉じる</button></div>');
+ if(!trIndex)loadTrIndex().then(ok=>{const el=document.getElementById('smSheetGames');if(ok&&el)el.innerHTML=smGamesHtml(n)});
 }
 function smShowSheet(html){document.getElementById('smSheetBody').innerHTML=html;document.getElementById('smSheet').classList.remove('hidden')}
 function smCloseSheet(){document.getElementById('smSheet').classList.add('hidden')}
@@ -488,7 +500,7 @@ async function loadEvents(){
 }
 async function initTrends(){
  if(trDays){renderTrends();return}
- try{const r=await fetch('trend_index.json',{cache:'no-cache'});if(!r.ok)throw 0;trIndex=await r.json()}catch(e){document.getElementById('trendView').innerHTML='<div class="card"><p>データを読み込めませんでした。もう一度開いてください。</p></div>';return}
+ if(!await loadTrIndex()){document.getElementById('trendView').innerHTML='<div class="card"><p>データを読み込めませんでした。もう一度開いてください。</p></div>';return}
  const keys=Object.keys(minrepoDates).filter(k=>k>=SM_START).sort().slice(-TR_MAX_DAYS);
  const files=await Promise.all(keys.map(smFetchDay));
  trDays=keys.map((date,i)=>{
@@ -528,7 +540,9 @@ function trNear(d){
  if(!trNearCache[d]){const t=Date.parse(d);trNearCache[d]=trKeys().filter(e=>!trSel.has(e)&&Math.abs(Date.parse(e)-t)<=TR_NEAR*864e5)}
  return trNearCache[d];
 }
-function trStat(a){const m=trAvg(a),se=a.length>1?Math.sqrt(a.reduce((x,v)=>x+(v-m)**2,0)/(a.length-1)/a.length):null;return {m,se,z:se?m/se:0,n:a.length}}
+// 日数が少ないと、たまたまそろっただけでも差が大きく見える。その分を割り引く（t値→z値の近似）
+const trSmallN=(t,df)=>Math.sign(t)*(8*df+1)/(8*df+3)*Math.sqrt(df*Math.log(1+t*t/df));
+function trStat(a){const m=trAvg(a),se=a.length>1?Math.sqrt(a.reduce((x,v)=>x+(v-m)**2,0)/(a.length-1)/a.length):null;return {m,se,z:se?trSmallN(m/se,a.length-1):0,n:a.length}}
 function trCompare(value,min=5){
  const sel=[],base=[],gap=[];
  [...trSel].forEach(d=>{const v=value(d);if(v==null)return;sel.push(v);const o=trNear(d).map(value).filter(x=>x!=null);if(o.length>=min){const b=trAvg(o);base.push(b);gap.push(v-b)}});
@@ -549,12 +563,11 @@ function trStoreHtml(){
  '<p>'+(c.pairs?trMark(c.pairs,c.z,1)+'　ふだんより良かった日：<strong>'+c.up+' / '+c.pairs+'日</strong><br>':'')+'店全体がプラスの日：<strong>'+plus+' / '+c.n+'日</strong><br>平均G数：<strong>'+formatNum(Math.round(g.sel))+'G</strong>'+(g.base?'（ふだん '+formatNum(Math.round(g.base))+'G）':'')+'</p>';
 }
 function trMachineHtml(){
- const map={};Object.entries(trIndex.days).forEach(([d,x])=>x.m.forEach(([id,v,g,w,n])=>{(map[id]=map[id]||{})[d]=[v,w,n]}));
- const latest=trKeys().slice(-14),list=[];
+ const map=trMap(),latest=trKeys().slice(-14),list=[];
  for(let id=0;id<trIndex.current;id++){
   const name=trIndex.names[id];if(trKind!=='all'&&smCategory(name)!==trKind)continue;
   const m=map[id]||{},c=trCompare(d=>m[d]?.[0]);if(!c.n)continue;
-  const last=latest.filter(d=>m[d]).at(-1);list.push({name,c,units:last?m[last][2]:0,rank:0});
+  const last=latest.filter(d=>m[d]).at(-1);list.push({name,c,units:last?m[last][3]:0,rank:0,id});
  }
  const all=!list.some(x=>x.c.pairs);
  // 判定の確かなものを上に、その中は差の大きい順
@@ -562,8 +575,8 @@ function trMachineHtml(){
  list.sort((a,b)=>all?b.c.sel-a.c.sel:b.rank-a.rank||(b.c.gap??-1e9)-(a.c.gap??-1e9));
  const show=trMachineAll?list:list.slice(0,10);
  return '<label class="tr-kind">種類 <select onchange="trKind=this.value;renderTrends()">'+[['all','すべて'],['s','スマスロなど'],['j','ジャグラー'],['o','沖スロ']].map(([k,l])=>'<option value="'+k+'"'+(k===trKind?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
- trTable(['機種','選んだ日','ふだん','差','判定'],show.map(x=>[esc(x.name)+'<div class="small">今'+x.units+'台・'+x.c.n+'日分</div>',trNum(x.c.sel),trNum(x.c.base),trNum(x.c.gap),x.c.pairs?trMark(x.c.pairs,x.c.z,list.length):'-']))+
- (list.length>10?'<div class="island-actions"><button onclick="trMachineAll=!trMachineAll;renderTrends()">'+(trMachineAll?'上位10機種だけ':'全'+list.length+'機種を見る')+'</button></div>':'');
+ trTable(['機種','選んだ日','差','回転比','判定'],show.map(x=>[esc(x.name)+'<div class="small">今'+x.units+'台・'+x.c.n+'日分</div>',trNum(x.c.sel)+'<div class="small">ふだん '+trNum(x.c.base)+'</div>',trNum(x.c.gap),trTimes(trGames(x.id,[...trSel],trNear)),x.c.pairs?trMark(x.c.pairs,x.c.z,list.length):'-']))+
+ (list.length>10?'<div class="island-actions"><button onclick="trMachineAll=!trMachineAll;renderTrends()">'+(trMachineAll?'上位10機種だけ':'全'+list.length+'機種を見る')+'</button></div>':'')+TR_GAMES_NOTE;
 }
 function trTailHtml(){
  // 末尾のプラス台の割合が、その日の店全体よりどれだけ高いか
@@ -630,11 +643,95 @@ function trEventTags(date){
  return '<div class="tr-tags">'+t.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
 }
 
-function openLayout(id){const l=layouts.find(x=>x.id===id);if(!l)return;const images=[...(l.images||[])].sort((a,b)=>b.date.localeCompare(a.date));const first=images[0]?.date||'';const last=images[images.length-1]?.date||'';const html=images.length?'<div class="grid">'+images.map(x=>'<div><button type="button" class="image-button" onclick="openLayoutImage(\''+x.date+'\')"><div class="image-date">'+esc(x.date)+'</div><img src="'+esc(x.url)+'" alt=""></button></div>').join('')+'</div>':'<p class="small">画像はありません。</p>';document.getElementById('layoutView').innerHTML='<div class="card"><h2>このレイアウトの過去画像</h2><p class="small">使用回数：'+images.length+'回　初登場：'+esc(last)+'　最終使用：'+esc(first)+'</p>'+html+'</div>';window.scrollTo({top:document.getElementById('layoutView').offsetTop-80,behavior:'smooth'})}
+// ===== レイアウト（ポスターの絵柄）と店の成績 =====
+let layView='';
+async function loadTrIndex(){
+ if(trIndex)return true;
+ try{const r=await fetch('trend_index.json',{cache:'no-cache'});if(!r.ok)throw 0;trIndex=await r.json();return true}catch(e){return false}
+}
+// ---- 回転数の比 ----
+// その機種の1台あたりG数が、ふだん（前後15日）の何倍か。店全体が混んだ分は、店の平均G数で割って差し引く
+let trMapCache=null;
+function trMap(){
+ if(!trMapCache){trMapCache={};Object.entries(trIndex.days).forEach(([d,x])=>x.m.forEach(([id,...v])=>{(trMapCache[id]=trMapCache[id]||{})[d]=v}))}
+ return trMapCache;
+}
+const trShare=(id,d)=>{const m=trMap()[id]?.[d],s=trIndex.days[d]?.s[1];return m&&s?m[1]/s:null};
+function trUsualShare(id,near){const l=near.map(e=>trShare(id,e)).filter(v=>v!=null);return l.length>=5?trAvg(l):null}
+function trGames(id,days,nearOf){return trAvg(days.map(d=>{const v=trShare(id,d),o=v==null?null:trUsualShare(id,nearOf(d));return o?v/o:null}).filter(v=>v!=null))}
+const trTimes=v=>v==null?'-':v.toFixed(2)+'倍';
+const trNearDays=(d,skip)=>{const t=Date.parse(d);return trKeys().filter(e=>!skip.has(e)&&Math.abs(Date.parse(e)-t)<=TR_NEAR*864e5)};
+// 島図で開いている日の、1台ごとの回転数の比
+const SM_HOT=1.3,SM_HOT_GAMES=3000;
+let smUsualFor=null,smUsualG={};
+function smGames(n){
+ const v=smDay.data[n],g=Number(v?.g);if(!trIndex||!v||v.g==null||!Number.isFinite(g))return null;
+ if(smUsualFor!==smDay){
+  smUsualFor=smDay;smUsualG={};
+  const all=Object.values(smDay.data).map(x=>Number(x.g)).filter(Number.isFinite),store=trIndex.days[smDay.date]?.s[1]||trAvg(all),near=trNearDays(smDay.date,new Set([smDay.date]));
+  for(let id=0;id<trIndex.current;id++){const u=trUsualShare(id,near);if(u)smUsualG[trIndex.names[id]]=u*store}
+ }
+ const usual=smUsualG[smNfkc(smDay.names[n]).trim()];return usual?{g,usual,ratio:g/usual}:null;
+}
+// スマスロで、ふだんよりかなり回ったのに差枚がマイナスの台
+function smHot(n){const r=smGames(n);return !!r&&smCategory(smDay.names[n])==='s'&&r.ratio>=SM_HOT&&r.g>=SM_HOT_GAMES&&smDay.data[n].d<0}
+function smGamesClass(n){const r=smGames(n)?.ratio;return r==null?'gn':r>=1.6?'t4':r>=1.3?'t3':r>=1?'t2':r>=.7?'t1':'t0'}
+function smGamesHtml(n){
+ const r=smGames(n);if(!r)return '';
+ return '<h4 class="sm-h4">回転数</h4><p>ふだんの <strong>'+trTimes(r.ratio)+'</strong>'+(smHot(n)?'<span class="tr-mark some sm-hotmark">★ 注目</span>':'')+'</p><p class="small">この日の店の混み具合だと、この機種はふつう '+formatNum(Math.round(r.usual))+'G ほど回ります。'+(smHot(n)?'よく回ったのに差枚がマイナスの台です。高設定で出玉が伸びなかった可能性はありますが、設定を断定するものではありません。':'')+'</p>';
+}
+const layDays=l=>[...new Set((l.images||[]).map(x=>x.date))].filter(d=>trIndex.days[d]).sort();
+// ふだん＝前後15日以内の、同じレイアウトを使っていない日の平均。傾向タブと同じ考え方
+function layCompare(days,value){
+ const skip=new Set(days),gaps=[],rows=days.map(d=>{
+  const v=value(d),t=Date.parse(d),o=v==null?[]:trKeys().filter(e=>!skip.has(e)&&Math.abs(Date.parse(e)-t)<=TR_NEAR*864e5).map(value).filter(x=>x!=null);
+  const usual=o.length>=5?trAvg(o):null,gap=usual==null?null:v-usual;if(gap!=null)gaps.push(gap);return {d,v,usual,gap};
+ });
+ return {rows,...trStat(gaps),up:gaps.filter(x=>x>0).length};
+}
+const layStore=l=>l._store||(l._store=layCompare(layDays(l),d=>trIndex.days[d].s[0]));
+const TR_GAMES_NOTE='<p class="small">「回転比」は、その機種のふだんの何倍回ったかです。店全体が混んだ分は差し引いています。よく出た台は長く回されるので、比が高い＝高設定とは限りません。</p>';
+function layMachines(l){
+ if(l._machines)return l._machines;
+ const map=trMap(),days=layDays(l),skip=new Set(days),out=[];
+ for(let id=0;id<trIndex.current;id++){const c=layCompare(days,d=>map[id]?.[d]?.[0]);if(c.n>=3)out.push({name:trIndex.names[id],c,g:trGames(id,days,d=>trNearDays(d,skip))})}
+ return l._machines=out.sort((a,b)=>b.c.m-a.c.m);
+}
+function layMachineHtml(l){
+ const list=layMachines(l),row=x=>[esc(x.name)+'<div class="small">'+x.c.n+'日中'+x.c.up+'日で上回り</div>',trNum(x.c.m),trTimes(x.g),trMark(x.c.n,x.c.z,list.length)],head=['機種','差枚の差','回転比','判定'];
+ if(!list.length)return '<p class="small">3日分以上のデータがそろうと表示します。</p>';
+ return '<h4 class="sm-h4">良かった機種</h4>'+trTable(head,list.filter(x=>x.c.m>0).slice(0,5).map(row))+'<h4 class="sm-h4">悪かった機種</h4>'+trTable(head,list.filter(x=>x.c.m<0).slice(-5).reverse().map(row))+TR_GAMES_NOTE;
+}
+async function layGuessHtml(l){
+ const rows=[];
+ for(const d of layDays(l).filter(d=>d>=SM_START)){
+  const x=await smFetchDay(d);if(!x?.bonus_data||!x.all_data?.length)continue;
+  const day={names:Object.fromEntries(x.all_data.map(r=>[r[0],r[1]])),bonus:x.bonus_data},ok=Object.keys(day.bonus).map(n=>smGuess(n,day)).filter(r=>r.state==='ok');
+  if(ok.length)rows.push([d.slice(5).replace('-','/'),ok.length+'台',ok.filter(r=>r.high>=.6).length+'台',smPct(ok.reduce((a,r)=>a+r.high,0)/ok.length)]);
+ }
+ return rows.length?trTable(['日付','判定できた台','60%以上の台','平均'],rows.reverse())+'<p class="small">設定5・6（ハナハナはV）の可能性です。'+SM_MIN_GAMES+'G以上回った台だけで計算しています。</p>':'<p class="small">BB・RB回数があるのは2026/12/23以降です。このレイアウトの日のデータはまだありません。</p>';
+}
+async function layStatsHtml(l){
+ if(!await loadTrIndex())return '<div class="card"><p class="small">成績を読み込めませんでした。</p></div>';
+ const c=layStore(l),card=(h,b)=>'<div class="card"><h3>'+h+'</h3>'+b+'</div>',day=d=>d.slice(2).replaceAll('-','/')+'（'+'日月火水木金土'[new Date(d+'T00:00:00').getDay()]+'）';
+ if(!c.rows.length)return card('使用日の成績','<p class="small">使用日のデータがまだありません。</p>');
+ return card('使用日の成績',(c.n?'<p class="tr-lead">ふだんとの差 平均 <strong>'+trNum(c.m)+'枚</strong>'+trMark(c.n,c.z,1)+'<br>ふだんより良かった日：<strong>'+c.up+' / '+c.n+'日</strong></p>':'')+
+  trTable(['日付','平均差枚','ふだん','差'],[...c.rows].reverse().map(r=>['<strong>'+day(r.d)+'</strong>',trNum(r.v),trNum(r.usual),trNum(r.gap)]))+'<p class="small">「ふだん」は、前後'+TR_NEAR+'日以内の、このレイアウトを使っていない日の平均です。</p>')+
+  card('機種',layMachineHtml(l))+card('ジャグラー・ハナハナの設定推測',await layGuessHtml(l));
+}
+async function openLayout(id){
+ const l=layouts.find(x=>x.id===id);if(!l)return;layView=id;
+ const view=document.getElementById('layoutView'),images=[...(l.images||[])].sort((a,b)=>b.date.localeCompare(a.date));
+ view.innerHTML='<div class="card"><h2>このレイアウトの過去画像</h2><p class="small">使用回数：'+images.length+'回　初登場：'+esc(images.at(-1)?.date||'')+'　最終使用：'+esc(images[0]?.date||'')+'</p>'+(images.length?'<div class="grid">'+images.map(x=>'<div><button type="button" class="image-button" onclick="openLayoutImage(\''+x.date+'\')"><div class="image-date">'+esc(x.date)+'</div><img src="'+esc(x.url)+'" alt=""></button></div>').join('')+'</div>':'<p class="small">画像はありません。</p>')+'</div>';
+ view.insertAdjacentHTML('afterbegin','<div id="layoutStats"><div class="card"><p class="small">成績を計算中…</p></div></div>');
+ window.scrollTo({top:view.offsetTop-80,behavior:'smooth'});
+ const html=await layStatsHtml(l);if(layView===id)document.getElementById('layoutStats').innerHTML=html;
+}
 function layoutDates(l){
  const dates=(l.images||[]).map(x=>x.date).filter(Boolean).sort();
  return {first:dates[0]||'',latest:dates[dates.length-1]||''};
 }
+function layGapHtml(l){if(!trIndex)return '';const c=layStore(l);return c.n?'<div class="lay-gap">ふだんとの差 <strong>'+trNum(c.m)+'</strong>'+trMark(c.n,c.z,layouts.length)+'</div>':''}
 function renderLayoutList(){
  const select=document.getElementById('layoutSort');
  const sort=select?select.value:'latest_desc';
@@ -646,11 +743,15 @@ function renderLayoutList(){
    if(sort==='count_asc') return a.count-b.count||bd.latest.localeCompare(ad.latest);
    if(sort==='first_desc') return bd.first.localeCompare(ad.first)||b.count-a.count;
    if(sort==='first_asc') return ad.first.localeCompare(bd.first)||b.count-a.count;
+   if(sort.startsWith('gap')&&trIndex){
+    // 5回分のデータがないものは、成績順では後ろにまとめる
+    const x=layStore(a),y=layStore(b);return (y.n>=5)-(x.n>=5)||(sort==='gap_desc'?1:-1)*((y.m??-1e9)-(x.m??-1e9));
+   }
    return 0;
  });
  document.getElementById('layoutList').innerHTML=sorted.map(x=>{
    const d=layoutDates(x);
-   return '<button class="layout-card" onclick="openLayout(\''+x.id+'\')"><img src="'+esc(x.representative)+'" alt=""><div class="layout-meta"><strong>'+x.count+'回使用</strong>最終使用 '+esc(d.latest)+'</div></button>';
+   return '<button class="layout-card" onclick="openLayout(\''+x.id+'\')"><img src="'+esc(x.representative)+'" alt=""><div class="layout-meta"><strong>'+x.count+'回使用</strong>最終使用 '+esc(d.latest)+layGapHtml(x)+'</div></button>';
  }).join('')||'<p class="small">まだレイアウトデータがありません。</p>';
 }
 function searchOCR(){const q=document.getElementById('ocrSearchInput').value.trim().toLowerCase();const view=document.getElementById('ocrView');if(!q){view.innerHTML='';return}const hits=Object.entries(ocrIndex).filter(([k,v])=>String(v.text||'').toLowerCase().includes(q));if(!hits.length){view.innerHTML='<div class="card"><p class="small">「'+esc(q)+'」を含むOCRデータはありません。</p></div>';return}view.innerHTML='<div class="card"><h2>OCR検索結果</h2>'+hits.map(([key,v])=>'<div class="search-result"><button onclick="openLayoutImage(\''+key.split('/')[0]+'\')"><img src="'+esc(v.url)+'" alt=""><div class="image-date">'+esc(key.split('/')[0])+' / '+esc(key.split('/')[1])+'</div></button></div>').join('')+'</div>'}
