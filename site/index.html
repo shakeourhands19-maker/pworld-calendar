@@ -17,7 +17,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .layout-card{border:0;background:#fff;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;box-shadow:0 1px 4px #0001}
 .layout-card img{width:100%;height:180px;object-fit:contain;background:#f7f7f7}
 .layout-meta{padding:8px;text-align:center;font-size:13px}
-.layout-meta strong{display:block;font-size:14px;margin-bottom:2px}
+.layout-meta strong{display:block;font-size:14px;margin-bottom:2px}.layout-meta .lay-gap{margin-top:5px}.layout-meta .lay-gap strong{display:inline;margin:0 5px 0 0}
 .image-button{border:0;background:transparent;padding:0;cursor:pointer;text-align:left;width:100%}
 .image-button img{width:100%}
 .image-date{padding:3px 0;color:#777;font-size:12px}
@@ -98,7 +98,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 </div><div id="calendarView"></div>
 </section>
 <section id="layouts" class="hidden">
-<div class="card"><h2>基本レイアウト</h2><div class="layout-sort"><span>並び順</span><select id="layoutSort" onchange="renderLayoutList()"><option value="latest_desc">最終使用順（新）</option><option value="latest_asc">最終使用順（古）</option><option value="count_desc">使用回数順（多）</option><option value="count_asc">使用回数順（少）</option><option value="first_desc">初登場順（新）</option><option value="first_asc">初登場順（古）</option></select></div><div class="search-box"><input id="ocrSearchInput" type="search" placeholder="ポスターの文字を検索（例：周年、OPEN）"><button onclick="searchOCR()">検索</button></div><div id="layoutList" class="grid">読み込み中…</div></div>
+<div class="card"><h2>基本レイアウト</h2><div class="layout-sort"><span>並び順</span><select id="layoutSort" onchange="renderLayoutList()"><option value="latest_desc">最終使用順（新）</option><option value="latest_asc">最終使用順（古）</option><option value="count_desc">使用回数順（多）</option><option value="count_asc">使用回数順（少）</option><option value="first_desc">初登場順（新）</option><option value="first_asc">初登場順（古）</option><option value="gap_desc">成績順（良）</option><option value="gap_asc">成績順（悪）</option></select></div><div class="search-box"><input id="ocrSearchInput" type="search" placeholder="ポスターの文字を検索（例：周年、OPEN）"><button onclick="searchOCR()">検索</button></div><div id="layoutList" class="grid">読み込み中…</div></div>
 <div id="layoutView"></div><div id="ocrView"></div>
 </section>
 <section id="trends" class="hidden">
@@ -140,7 +140,7 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 let dates=[],layouts=[],minrepoDates={},ocrIndex={};let calendarMonth=new Date();calendarMonth.setDate(1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function localDateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function showTab(tab){['calendar','layouts','island','trends'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));['tabCalendar','tabLayouts','tabIsland','tabTrends'].forEach(x=>document.getElementById(x).classList.remove('active'));document.getElementById('tab'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active');if(tab==='calendar')renderCalendar();if(tab==='island')initSlotMap();if(tab==='trends')initTrends()}
+function showTab(tab){['calendar','layouts','island','trends'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));['tabCalendar','tabLayouts','tabIsland','tabTrends'].forEach(x=>document.getElementById(x).classList.remove('active'));document.getElementById('tab'+tab[0].toUpperCase()+tab.slice(1)).classList.add('active');if(tab==='calendar')renderCalendar();if(tab==='island')initSlotMap();if(tab==='trends')initTrends();if(tab==='layouts'&&!trIndex)loadTrIndex().then(ok=>ok&&renderLayoutList())}
 function imageHtml(x){return '<div><button class="image-button" onclick="openImageModal(\''+esc(x.url)+'\');event.stopPropagation()"><div class="image-date">'+esc(x.filename)+'</div><img src="'+esc(x.url)+'" alt=""></button></div>'}
 function renderImages(items){return items.length?'<div class="grid">'+items.map(imageHtml).join('')+'</div>':'<p class="small">告知画像はありません。</p>'}
 function findLayoutForImage(date,filename){return layouts.find(l=>(l.images||[]).some(x=>x.date===date&&x.filename===filename))}
@@ -277,11 +277,11 @@ const SM_SPEC=[
  [/ニューキングハナハナV/,[299,291,281,268,253],[496,471,442,409,372],'なな徹','https://nana-press.com/kaiseki/machine/1075/',['1','2','3','4','V']]
 ];
 const SM_MIN_GAMES=2000;
-function smSpec(n){const s=smNfkc(smDay.names[n]);return SM_SPEC.find(([re])=>re.test(s))}
+function smSpec(n,day=smDay){const s=smNfkc(day.names[n]);return SM_SPEC.find(([re])=>re.test(s))}
 // 設定1〜6が同じ割合で入っている前提で、BB・RBの回数から各設定の可能性を計算する
-function smGuess(n){
- const spec=smSpec(n);if(!spec)return {state:'none'};
- const c=smDay.bonus[n];if(!c)return {state:'nodata',spec};
+function smGuess(n,day=smDay){
+ const spec=smSpec(n,day);if(!spec)return {state:'none'};
+ const c=day.bonus[n];if(!c)return {state:'nodata',spec};
  const [bb,rb,g]=c;if(g<SM_MIN_GAMES)return {state:'few',spec,bb,rb,g};
  const log=spec[1].map((b,i)=>{const pb=1/b,pr=1/spec[2][i];return bb*Math.log(pb)+rb*Math.log(pr)+(g-bb-rb)*Math.log(1-pb-pr)});
  const top=Math.max(...log),w=log.map(x=>Math.exp(x-top)),sum=w.reduce((a,b)=>a+b,0),p=w.map(x=>x/sum);
@@ -373,7 +373,7 @@ function smAria(n){const v=smDay.data[n];return n+'番 '+(smDay.names[n]||'機�
 function smGroupHtml(g,body){
  const ds=g.nums.map(n=>smDay.data[n]?.d).filter(d=>d!=null),sum=ds.reduce((a,b)=>a+b,0);
  if(smColorMode==='guess'){
-  const ok=g.nums.map(smGuess).filter(r=>r.state==='ok');
+  const ok=g.nums.map(n=>smGuess(n)).filter(r=>r.state==='ok');
   return '<div class="sm-name '+smCategory(g.name)+'">'+esc(g.name||'機種不明')+'<span>'+g.nums.length+'台'+(ok.length?'　平均 '+smPct(ok.reduce((a,r)=>a+r.high,0)/ok.length):smSpec(g.nums[0])?'':'　対象外')+'</span></div>'+body;
  }
  return '<div class="sm-name '+smCategory(g.name)+'">'+esc(g.name||'機種不明')+'<span>'+g.nums.length+'台'+(ds.length===g.nums.length?'　平均 '+smSigned(Math.round(sum/ds.length)):'')+'</span></div>'+body;
@@ -488,7 +488,7 @@ async function loadEvents(){
 }
 async function initTrends(){
  if(trDays){renderTrends();return}
- try{const r=await fetch('trend_index.json',{cache:'no-cache'});if(!r.ok)throw 0;trIndex=await r.json()}catch(e){document.getElementById('trendView').innerHTML='<div class="card"><p>データを読み込めませんでした。もう一度開いてください。</p></div>';return}
+ if(!await loadTrIndex()){document.getElementById('trendView').innerHTML='<div class="card"><p>データを読み込めませんでした。もう一度開いてください。</p></div>';return}
  const keys=Object.keys(minrepoDates).filter(k=>k>=SM_START).sort().slice(-TR_MAX_DAYS);
  const files=await Promise.all(keys.map(smFetchDay));
  trDays=keys.map((date,i)=>{
@@ -528,7 +528,9 @@ function trNear(d){
  if(!trNearCache[d]){const t=Date.parse(d);trNearCache[d]=trKeys().filter(e=>!trSel.has(e)&&Math.abs(Date.parse(e)-t)<=TR_NEAR*864e5)}
  return trNearCache[d];
 }
-function trStat(a){const m=trAvg(a),se=a.length>1?Math.sqrt(a.reduce((x,v)=>x+(v-m)**2,0)/(a.length-1)/a.length):null;return {m,se,z:se?m/se:0,n:a.length}}
+// 日数が少ないと、たまたまそろっただけでも差が大きく見える。その分を割り引く（t値→z値の近似）
+const trSmallN=(t,df)=>Math.sign(t)*(8*df+1)/(8*df+3)*Math.sqrt(df*Math.log(1+t*t/df));
+function trStat(a){const m=trAvg(a),se=a.length>1?Math.sqrt(a.reduce((x,v)=>x+(v-m)**2,0)/(a.length-1)/a.length):null;return {m,se,z:se?trSmallN(m/se,a.length-1):0,n:a.length}}
 function trCompare(value,min=5){
  const sel=[],base=[],gap=[];
  [...trSel].forEach(d=>{const v=value(d);if(v==null)return;sel.push(v);const o=trNear(d).map(value).filter(x=>x!=null);if(o.length>=min){const b=trAvg(o);base.push(b);gap.push(v-b)}});
@@ -630,11 +632,64 @@ function trEventTags(date){
  return '<div class="tr-tags">'+t.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
 }
 
-function openLayout(id){const l=layouts.find(x=>x.id===id);if(!l)return;const images=[...(l.images||[])].sort((a,b)=>b.date.localeCompare(a.date));const first=images[0]?.date||'';const last=images[images.length-1]?.date||'';const html=images.length?'<div class="grid">'+images.map(x=>'<div><button type="button" class="image-button" onclick="openLayoutImage(\''+x.date+'\')"><div class="image-date">'+esc(x.date)+'</div><img src="'+esc(x.url)+'" alt=""></button></div>').join('')+'</div>':'<p class="small">画像はありません。</p>';document.getElementById('layoutView').innerHTML='<div class="card"><h2>このレイアウトの過去画像</h2><p class="small">使用回数：'+images.length+'回　初登場：'+esc(last)+'　最終使用：'+esc(first)+'</p>'+html+'</div>';window.scrollTo({top:document.getElementById('layoutView').offsetTop-80,behavior:'smooth'})}
+// ===== レイアウト（ポスターの絵柄）と店の成績 =====
+let layView='';
+async function loadTrIndex(){
+ if(trIndex)return true;
+ try{const r=await fetch('trend_index.json',{cache:'no-cache'});if(!r.ok)throw 0;trIndex=await r.json();return true}catch(e){return false}
+}
+const layDays=l=>[...new Set((l.images||[]).map(x=>x.date))].filter(d=>trIndex.days[d]).sort();
+// ふだん＝前後15日以内の、同じレイアウトを使っていない日の平均。傾向タブと同じ考え方
+function layCompare(days,value){
+ const skip=new Set(days),gaps=[],rows=days.map(d=>{
+  const v=value(d),t=Date.parse(d),o=v==null?[]:trKeys().filter(e=>!skip.has(e)&&Math.abs(Date.parse(e)-t)<=TR_NEAR*864e5).map(value).filter(x=>x!=null);
+  const usual=o.length>=5?trAvg(o):null,gap=usual==null?null:v-usual;if(gap!=null)gaps.push(gap);return {d,v,usual,gap};
+ });
+ return {rows,...trStat(gaps),up:gaps.filter(x=>x>0).length};
+}
+const layStore=l=>l._store||(l._store=layCompare(layDays(l),d=>trIndex.days[d].s[0]));
+function layMachines(l){
+ if(l._machines)return l._machines;
+ const map={};Object.entries(trIndex.days).forEach(([d,x])=>x.m.forEach(m=>{(map[m[0]]=map[m[0]]||{})[d]=m[1]}));
+ const days=layDays(l),out=[];
+ for(let id=0;id<trIndex.current;id++){const c=layCompare(days,d=>map[id]?.[d]);if(c.n>=3)out.push({name:trIndex.names[id],c})}
+ return l._machines=out.sort((a,b)=>b.c.m-a.c.m);
+}
+function layMachineHtml(l){
+ const list=layMachines(l),row=x=>[esc(x.name),trNum(x.c.m),x.c.up+' / '+x.c.n+'日',trMark(x.c.n,x.c.z,list.length)],head=['機種','ふだんとの差','上回った日','判定'];
+ if(!list.length)return '<p class="small">3日分以上のデータがそろうと表示します。</p>';
+ return '<h4 class="sm-h4">良かった機種</h4>'+trTable(head,list.filter(x=>x.c.m>0).slice(0,5).map(row))+'<h4 class="sm-h4">悪かった機種</h4>'+trTable(head,list.filter(x=>x.c.m<0).slice(-5).reverse().map(row));
+}
+async function layGuessHtml(l){
+ const rows=[];
+ for(const d of layDays(l).filter(d=>d>=SM_START)){
+  const x=await smFetchDay(d);if(!x?.bonus_data||!x.all_data?.length)continue;
+  const day={names:Object.fromEntries(x.all_data.map(r=>[r[0],r[1]])),bonus:x.bonus_data},ok=Object.keys(day.bonus).map(n=>smGuess(n,day)).filter(r=>r.state==='ok');
+  if(ok.length)rows.push([d.slice(5).replace('-','/'),ok.length+'台',ok.filter(r=>r.high>=.6).length+'台',smPct(ok.reduce((a,r)=>a+r.high,0)/ok.length)]);
+ }
+ return rows.length?trTable(['日付','判定できた台','60%以上の台','平均'],rows.reverse())+'<p class="small">設定5・6（ハナハナはV）の可能性です。'+SM_MIN_GAMES+'G以上回った台だけで計算しています。</p>':'<p class="small">BB・RB回数があるのは2026/12/23以降です。このレイアウトの日のデータはまだありません。</p>';
+}
+async function layStatsHtml(l){
+ if(!await loadTrIndex())return '<div class="card"><p class="small">成績を読み込めませんでした。</p></div>';
+ const c=layStore(l),card=(h,b)=>'<div class="card"><h3>'+h+'</h3>'+b+'</div>',day=d=>d.slice(2).replaceAll('-','/')+'（'+'日月火水木金土'[new Date(d+'T00:00:00').getDay()]+'）';
+ if(!c.rows.length)return card('使用日の成績','<p class="small">使用日のデータがまだありません。</p>');
+ return card('使用日の成績',(c.n?'<p class="tr-lead">ふだんとの差 平均 <strong>'+trNum(c.m)+'枚</strong>'+trMark(c.n,c.z,1)+'<br>ふだんより良かった日：<strong>'+c.up+' / '+c.n+'日</strong></p>':'')+
+  trTable(['日付','平均差枚','ふだん','差'],[...c.rows].reverse().map(r=>['<strong>'+day(r.d)+'</strong>',trNum(r.v),trNum(r.usual),trNum(r.gap)]))+'<p class="small">「ふだん」は、前後'+TR_NEAR+'日以内の、このレイアウトを使っていない日の平均です。</p>')+
+  card('機種',layMachineHtml(l))+card('ジャグラー・ハナハナの設定推測',await layGuessHtml(l));
+}
+async function openLayout(id){
+ const l=layouts.find(x=>x.id===id);if(!l)return;layView=id;
+ const view=document.getElementById('layoutView'),images=[...(l.images||[])].sort((a,b)=>b.date.localeCompare(a.date));
+ view.innerHTML='<div class="card"><h2>このレイアウトの過去画像</h2><p class="small">使用回数：'+images.length+'回　初登場：'+esc(images.at(-1)?.date||'')+'　最終使用：'+esc(images[0]?.date||'')+'</p>'+(images.length?'<div class="grid">'+images.map(x=>'<div><button type="button" class="image-button" onclick="openLayoutImage(\''+x.date+'\')"><div class="image-date">'+esc(x.date)+'</div><img src="'+esc(x.url)+'" alt=""></button></div>').join('')+'</div>':'<p class="small">画像はありません。</p>')+'</div>';
+ view.insertAdjacentHTML('afterbegin','<div id="layoutStats"><div class="card"><p class="small">成績を計算中…</p></div></div>');
+ window.scrollTo({top:view.offsetTop-80,behavior:'smooth'});
+ const html=await layStatsHtml(l);if(layView===id)document.getElementById('layoutStats').innerHTML=html;
+}
 function layoutDates(l){
  const dates=(l.images||[]).map(x=>x.date).filter(Boolean).sort();
  return {first:dates[0]||'',latest:dates[dates.length-1]||''};
 }
+function layGapHtml(l){if(!trIndex)return '';const c=layStore(l);return c.n?'<div class="lay-gap">ふだんとの差 <strong>'+trNum(c.m)+'</strong>'+trMark(c.n,c.z,layouts.length)+'</div>':''}
 function renderLayoutList(){
  const select=document.getElementById('layoutSort');
  const sort=select?select.value:'latest_desc';
@@ -646,11 +701,15 @@ function renderLayoutList(){
    if(sort==='count_asc') return a.count-b.count||bd.latest.localeCompare(ad.latest);
    if(sort==='first_desc') return bd.first.localeCompare(ad.first)||b.count-a.count;
    if(sort==='first_asc') return ad.first.localeCompare(bd.first)||b.count-a.count;
+   if(sort.startsWith('gap')&&trIndex){
+    // 5回分のデータがないものは、成績順では後ろにまとめる
+    const x=layStore(a),y=layStore(b);return (y.n>=5)-(x.n>=5)||(sort==='gap_desc'?1:-1)*((y.m??-1e9)-(x.m??-1e9));
+   }
    return 0;
  });
  document.getElementById('layoutList').innerHTML=sorted.map(x=>{
    const d=layoutDates(x);
-   return '<button class="layout-card" onclick="openLayout(\''+x.id+'\')"><img src="'+esc(x.representative)+'" alt=""><div class="layout-meta"><strong>'+x.count+'回使用</strong>最終使用 '+esc(d.latest)+'</div></button>';
+   return '<button class="layout-card" onclick="openLayout(\''+x.id+'\')"><img src="'+esc(x.representative)+'" alt=""><div class="layout-meta"><strong>'+x.count+'回使用</strong>最終使用 '+esc(d.latest)+layGapHtml(x)+'</div></button>';
  }).join('')||'<p class="small">まだレイアウトデータがありません。</p>';
 }
 function searchOCR(){const q=document.getElementById('ocrSearchInput').value.trim().toLowerCase();const view=document.getElementById('ocrView');if(!q){view.innerHTML='';return}const hits=Object.entries(ocrIndex).filter(([k,v])=>String(v.text||'').toLowerCase().includes(q));if(!hits.length){view.innerHTML='<div class="card"><p class="small">「'+esc(q)+'」を含むOCRデータはありません。</p></div>';return}view.innerHTML='<div class="card"><h2>OCR検索結果</h2>'+hits.map(([key,v])=>'<div class="search-result"><button onclick="openLayoutImage(\''+key.split('/')[0]+'\')"><img src="'+esc(v.url)+'" alt=""><div class="image-date">'+esc(key.split('/')[0])+' / '+esc(key.split('/')[1])+'</div></button></div>').join('')+'</div>'}
