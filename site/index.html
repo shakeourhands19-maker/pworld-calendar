@@ -44,8 +44,8 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 .sm-modes{display:flex;margin-top:10px;border:1px solid #263a52;border-radius:9px;overflow:hidden}.sm-modes button{flex:1;border:0;background:#fff;color:#263a52;padding:9px 6px;font-size:14px}.sm-modes button[aria-pressed=true]{background:#263a52;color:#fff;font-weight:700}
 .sm-status{font-weight:600;color:#263a52}
 .sm-key{font-size:12px;border-radius:5px;padding:2px 7px}.sm-key.s,.sm-name.s{background:#d3e4fa;color:#123f78}.sm-key.j,.sm-name.j{background:#d3ecd3;color:#1c5427}.sm-key.o,.sm-name.o{background:#e2d9f8;color:#46318f}.sm-key.v,.sm-name.v{background:#e0e0e0;color:#444}
-.sm-key.p2,.sm-cell.p2{background:#7fcf93;color:#0c3a18}.sm-key.p1,.sm-cell.p1{background:#d3f0da;color:#17502a}.sm-key.m1,.sm-cell.m1{background:#fbdcdc;color:#7a1f1f}.sm-key.m2,.sm-cell.m2{background:#ee9c9c;color:#4e0d0d}.sm-key.g4,.sm-cell.g4{background:#f0862a;color:#3a1a00}.sm-key.g3,.sm-cell.g3{background:#fbc27c;color:#4a2500}.sm-key.g2,.sm-cell.g2{background:#fdebd2;color:#5c3a10}.sm-key.g1,.sm-cell.g1{background:#cfe0ee;color:#24455f}.sm-key.gf,.sm-cell.gf{background:#dcdcdc;color:#555}.sm-key.gn{background:#fff;color:#666;border:1px solid #ccc}
-#smMap .g4,.sm-arc .g4 rect{fill:#f0862a}#smMap .g3,.sm-arc .g3 rect{fill:#fbc27c}#smMap .g2,.sm-arc .g2 rect{fill:#fdebd2}#smMap .g1,.sm-arc .g1 rect{fill:#cfe0ee}#smMap .gf,.sm-arc .gf rect{fill:#dcdcdc}#smMap .gn{fill:#f3f3f3}.c-g4{stroke:#f0862a}.c-g3{stroke:#fbc27c}.c-g2{stroke:#fdebd2}.c-g1{stroke:#cfe0ee}.c-gf{stroke:#dcdcdc}.c-gn{stroke:#f3f3f3}
+.sm-key.p2{background:#7fcf93;color:#0c3a18}.sm-key.p1{background:#d3f0da;color:#17502a}.sm-key.m1{background:#fbdcdc;color:#7a1f1f}.sm-key.m2{background:#ee9c9c;color:#4e0d0d}.sm-key.g4{background:#f0862a;color:#3a1a00}.sm-key.g3{background:#fbc27c;color:#4a2500}.sm-key.g2{background:#fdebd2;color:#5c3a10}.sm-key.g1{background:#cfe0ee;color:#24455f}.sm-key.gf{background:#dcdcdc;color:#555}.sm-key.gn{background:#fff;color:#666;border:1px solid #ccc}
+#smMap .g4{fill:#f0862a}#smMap .g3{fill:#fbc27c}#smMap .g2{fill:#fdebd2}#smMap .g1{fill:#cfe0ee}#smMap .gf{fill:#dcdcdc}#smMap .gn{fill:#f3f3f3}.c-g4{stroke:#f0862a}.c-g3{stroke:#fbc27c}.c-g2{stroke:#fdebd2}.c-g1{stroke:#cfe0ee}.c-gf{stroke:#dcdcdc}.c-gn{stroke:#f3f3f3}
 .sm-h4{margin:14px 0 4px;font-size:15px}.sm-split{display:flex;gap:6px;margin:6px 0}.sm-split div{flex:1;text-align:center;font-size:12px;background:#f1f3f5;border-radius:8px;padding:7px 4px}.sm-split strong{display:block;font-size:20px}.sm-split .hi{background:#fdebd2;color:#5c3a10}.sm-bar{display:inline-block;height:10px;background:#f0862a;border-radius:2px;margin-right:6px}
 .sm-key.d0{background:#ececec;color:#555}
 #smMap svg{display:block;width:100%;max-width:560px;margin:0 auto}
@@ -56,15 +56,15 @@ img{max-width:100%;height:auto;border-radius:8px;display:block}.small{color:#777
 #smMap .tick{stroke:#fff;stroke-width:1}#smMap .sep{stroke:#fff;stroke-width:3}#smMap .vsep{stroke:#fff;stroke-width:1}
 #smMap path[class^="c-"]{fill:none}.c-s{stroke:#d3e4fa}.c-j{stroke:#d3ecd3}.c-o{stroke:#e2d9f8}.c-v{stroke:#e0e0e0}.c-p2{stroke:#7fcf93}.c-p1{stroke:#d3f0da}.c-m1{stroke:#fbdcdc}.c-m2{stroke:#ee9c9c}.c-d0{stroke:#ececec}.c-tick{stroke:#fff}
 #smMap.diff text:not(.nt){fill:#222;paint-order:stroke;stroke:#ffffffb0;stroke-width:2px}
+.sm-zoom{display:block;width:100%;max-width:640px;margin:0 auto 4px}.sm-zoom text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d2a38}
+.sm-zoom .z{cursor:pointer;outline:none;fill:#fff}.sm-zoom .z rect,.sm-zoom .z path{stroke:#b9c2cc;stroke-width:.8}.sm-zoom .z:focus-visible rect,.sm-zoom .z:focus-visible path{stroke:#111;stroke-width:2}.sm-zoom text.zn{text-anchor:start;font-size:12.5px}.sm-zoom text.zd{text-anchor:end;font-size:11px;font-weight:400;font-variant-numeric:tabular-nums}
+.sm-zoom .p2{fill:#7fcf93}.sm-zoom .p1{fill:#d3f0da}.sm-zoom .m1{fill:#fbdcdc}.sm-zoom .m2{fill:#ee9c9c}.sm-zoom .g4{fill:#f0862a}.sm-zoom .g3{fill:#fbc27c}.sm-zoom .g2{fill:#fdebd2}.sm-zoom .g1{fill:#cfe0ee}.sm-zoom .gf{fill:#dcdcdc}
+.sm-zoom .s{fill:#d3e4fa}.sm-zoom .j{fill:#d3ecd3}.sm-zoom .o{fill:#e2d9f8}.sm-zoom .v{fill:#e0e0e0}.sm-zoom text.s{fill:#123f78}.sm-zoom text.j{fill:#1c5427}.sm-zoom text.o{fill:#46318f}.sm-zoom text.v{fill:#444}
+.sm-zoom .pillar{fill:#c3c9cf}.sm-zoom .pillar.guess{fill:#fff;stroke:#8d97a1;stroke-dasharray:3 3}
+.sm-sum{display:grid;gap:5px;margin-top:8px}
 #smDetail{scroll-margin-top:116px}.sm-dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sm-dhead h3{margin:0}.sm-dhead button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:7px 10px;font-size:13px}
-.sm-side{font-size:12px;color:#666;margin:12px 0 4px}
 .sm-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-radius:7px;padding:7px 10px;font-size:14px;font-weight:700}.sm-name span{white-space:nowrap;font-weight:400;font-size:12px}
 #smMap .pillar{fill:#c3c9cf}#smMap .pillar.guess{fill:#fff;stroke:#8d97a1;stroke-dasharray:2 2}#smMap .pt{fill:#333;font-size:10px}
-.sm-pillar{margin:0 0 12px;padding:7px;text-align:center;font-size:13px;color:#444;background:#d5d9dd;border-radius:7px}
-.sm-pillar.g,.sm-pillar.e{background:#fff;border:1px dashed #8d97a1}
-.sm-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;margin:6px 0 12px}
-.sm-cell{height:44px;border:1px solid #b9c2cc;background:#fff;border-radius:7px;padding:0;font-size:14px;font-weight:700;color:#1d2a38;font-variant-numeric:tabular-nums;line-height:1.25}.sm-cell small{display:block;font-size:11px;font-weight:400}
-.sm-arc{display:block;width:100%;max-width:440px;margin:8px auto 14px}.sm-arc g{cursor:pointer;outline:none}.sm-arc rect{fill:#fff;stroke:#b9c2cc}.sm-arc text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d2a38}.sm-arc text.nt{font-weight:400;fill:#666}.sm-arc .p2 rect{fill:#7fcf93}.sm-arc .p1 rect{fill:#d3f0da}.sm-arc .m1 rect{fill:#fbdcdc}.sm-arc .m2 rect{fill:#ee9c9c}.sm-arc g:focus-visible rect{stroke:#111;stroke-width:2}
 .tr-table td,.tr-table th{padding:8px 5px;vertical-align:top}.tr-table td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}.tr-mark{font-size:11px;color:#555;background:#eceff1;border-radius:5px;padding:2px 6px;white-space:nowrap}.tr-mark.good{background:#7fcf93;color:#0c3a18}.tr-mark.bad{background:#ee9c9c;color:#4e0d0d}.tr-mark.some{background:#fdebd2;color:#5c3a10}.tr-mark.few{background:#fff;border:1px solid #ccc}
 .tr-quick{display:flex;flex-wrap:wrap;gap:6px}.tr-quick button{border:1px solid #2a3f5f;background:#fff;color:#2a3f5f;border-radius:8px;padding:9px 10px;font-size:14px;font-weight:600}.tr-quick button[aria-pressed="true"]{background:#2a3f5f;color:#fff}
 .tr-month{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.tr-month button{border:1px solid #ccc;background:#fff;border-radius:8px;min-width:44px;min-height:40px;font-size:16px}.tr-month button:disabled{opacity:.3}
@@ -370,17 +370,6 @@ function smSelect(id){smSel=id;renderSlotMap();document.getElementById('smDetail
 
 // ---- 選んだ島の拡大 ----
 function smAria(n){const v=smDay.data[n];return n+'番 '+(smDay.names[n]||'機種不明')+(v?.d!=null?' 差枚'+smSigned(v.d):'')}
-function smArc(){
- // 左の壁を下から上へ、カーブして上の壁を左から右へ
- const R=100,v=180,q=Math.PI/2*R,h=192,len=v+q+h,top=26,bottom=top+R+v;let s='';
- SM_CURVE.forEach((n,i)=>{
-  const d=len*(i+.5)/SM_CURVE.length;let x,y,a;
-  if(d<v){x=26;y=bottom-d;a=-90}else if(d<v+q){const f=(d-v)/R;x=26+R-R*Math.cos(f);y=top+R-R*Math.sin(f);a=f*180/Math.PI-90}else{x=26+R+d-v-q;y=top;a=0}
-  const w=a%90?29:32;
-  s+='<g class="'+smSeatClass(n)+'" role="button" tabindex="0" data-n="'+n+'" aria-label="'+esc(smAria(n))+'" onclick="smOpenCell(this.dataset.n)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smOpenCell(this.dataset.n)}"><rect x="'+(x-w/2).toFixed(1)+'" y="'+(y-20).toFixed(1)+'" width="'+w+'" height="40" rx="6" transform="rotate('+a.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/><text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+n+'</text></g>';
- });
- return '<svg class="sm-arc" viewBox="0 0 336 '+(bottom+4)+'">'+s+'<text class="nt" x="205" y="150">左の壁 → 上の壁へ続く</text></svg>';
-}
 function smGroupHtml(g,body){
  const ds=g.nums.map(n=>smDay.data[n]?.d).filter(d=>d!=null),sum=ds.reduce((a,b)=>a+b,0);
  if(smColorMode==='guess'){
@@ -389,14 +378,61 @@ function smGroupHtml(g,body){
  }
  return '<div class="sm-name '+smCategory(g.name)+'">'+esc(g.name||'機種不明')+'<span>'+g.nums.length+'台'+(ds.length===g.nums.length?'　平均 '+smSigned(Math.round(sum/ds.length)):'')+'</span></div>'+body;
 }
-function smCellNote(n){if(smColorMode==='guess'){const r=smGuess(n);return r.state==='ok'?'<small>'+smPct(r.high)+'</small>':r.state==='few'?'<small>不足</small>':''}const d=smDay.data[n]?.d;return d!=null?'<small>'+smSigned(d)+'</small>':''}
-function smCells(nums){return '<div class="sm-cells">'+nums.map(n=>'<button type="button" class="sm-cell '+smSeatClass(n)+'" data-n="'+n+'" onclick="smOpenCell(this.dataset.n)" aria-label="'+esc(smAria(n))+'">'+n+smCellNote(n)+'</button>').join('')+'</div>'}
+// 選んだ島を、全体図と同じ配置のまま大きく描く。1台は縦長のマスで、番号と差枚を縦向きに書く
+const SM_ZW=350,SM_ZH=92;
+const smCellText=n=>{if(smColorMode==='guess'){const r=smGuess(n);return r.state==='ok'?smPct(r.high):r.state==='few'?'不足':''}return smSigned(smDay.data[n]?.d)};
+function smZoomCell(n,shape,x,y,rot,len){
+ // (x,y) はマスの中心。len はマスの長い方の長さ
+ return '<g class="z '+smSeatClass(n)+'" role="button" tabindex="0" data-n="'+n+'" aria-label="'+esc(smAria(n))+'" onclick="smOpenCell(this.dataset.n)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();smOpenCell(this.dataset.n)}">'+shape+'<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot.toFixed(1)+')"><text class="zn" x="'+(5-len/2)+'">'+n+'</text><text class="zd"'+(rot<90?' style="text-anchor:start" x="'+(37-len/2):' x="'+(len/2-4))+'">'+esc(smCellText(n))+'</text></g></g>';
+}
+const smTextW=t=>[...t].reduce((a,c)=>a+(/[ -~]/.test(c)?7:11),0);
+function smZoomRows(isl){
+ const total=isl.rows.map((r,i)=>smParts(isl.rids[i],r).reduce((a,p)=>a+(p.nums?p.nums.length:p.w),0)),u=SM_ZW/Math.max(17,...total);
+ let y=1,s='';
+ isl.rows.forEach((nums,ri)=>{
+  const parts=smParts(isl.rids[ri],nums),up=ri===0&&isl.rows.length>1||isl.rows.length===1;
+  // 台の幅に入らない名前は縦向きに書く。その列だけ名前の欄を高くする
+  const tall=g=>smTextW(smShort(g.name))>g.nums.length*u*1.35,band=parts.some(p=>p.nums&&smGroups(p.nums).some(tall))?66:19;
+  const cy=up?y+band+2:y,by=up?y:y+SM_ZH+2;let x=0;
+  parts.forEach(p=>{
+   if(!p.nums){const w=p.w*u;if(p.kind!=='e')s+='<rect class="pillar'+(p.kind==='g'?' guess':'')+'" x="'+(x+1).toFixed(2)+'" y="'+(cy+.5)+'" width="'+(w-2).toFixed(2)+'" height="'+(SM_ZH-1)+'"/><text class="pt" x="'+(x+w/2).toFixed(2)+'" y="'+(cy+SM_ZH/2)+'">柱</text>';x+=w;return}
+   smGroups(p.nums).forEach(g=>{
+    const w=g.nums.length*u,cls=smCategory(g.name),mx=x+w/2,my=by+band/2;
+    s+='<rect class="'+cls+'" x="'+(x+.75).toFixed(2)+'" y="'+by+'" width="'+(w-1.5).toFixed(2)+'" height="'+band+'" rx="3"/>';
+    if(tall(g)){const f=smFit(smShort(g.name),band-4,1.4);s+='<text class="'+cls+'" transform="translate('+mx.toFixed(1)+' '+my+') rotate(90)"'+f.attr+'>'+esc(f.text)+'</text>'}
+    else{const f=smFit(smShort(g.name),w-3);s+='<text class="'+cls+'" x="'+mx.toFixed(1)+'" y="'+my+'"'+f.attr+'>'+esc(f.text)+'</text>'}
+    g.nums.forEach((n,k)=>{const cx=x+k*u;s+=smZoomCell(n,'<rect x="'+(cx+.5).toFixed(2)+'" y="'+cy+'" width="'+(u-1).toFixed(2)+'" height="'+SM_ZH+'" rx="2.5"/>',cx+u/2,cy+SM_ZH/2,90,SM_ZH)});
+    x+=w;
+   });
+  });
+  y+=band+SM_ZH+6;
+ });
+ return {s,h:y-3};
+}
+function smZoomCurve(){
+ // 左の壁からカーブして上の壁へ。全体図と同じ比率で、深さ D のマスを中心線に沿って並べる
+ const nums=SM_ISLANDS.L1.rows[0],D=92,u=(SM_ZW-D/2-1)/(SM_CURVE.length+SM_WALL.length-Math.PI*3.5+7),R=7*u,q=Math.PI/2*R,cx=D/2+1+R,cy=D/2+1+R;
+ // 中心線の上で始点から d 進み、内側へ off ずれた点
+ const at=(d,off)=>{if(d<=q){const a=d/R;return [cx-(R-off)*Math.cos(a),cy-(R-off)*Math.sin(a)]}return [cx+d-q,cy-R+off]};
+ const line=(a,b,off)=>Array.from({length:9},(_,i)=>at(a+(b-a)*i/8,off)),str=l=>l.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+ const area=(a,b,o1,o2)=>'M'+str(line(a,b,o1))+' L'+str(line(a,b,o2).reverse())+' Z';
+ let s='',i=0;
+ smGroups(nums).forEach((g,gi)=>{
+  const a=i*u,b=(i+g.nums.length)*u,cls=smCategory(g.name),o=D/2+2;
+  s+='<path class="'+cls+'" d="'+area(a+.8,b-.8,o,o+18)+'"/><path id="smZoomName'+gi+'" d="M'+str(line(a,b,o+9))+'" style="fill:none"/><text class="'+cls+'"><textPath href="#smZoomName'+gi+'" startOffset="50%">'+esc(smShort(g.name))+'</textPath></text>';
+  g.nums.forEach((n,k)=>{const d=(i+k+.5)*u,[x,y]=at(d,0);s+=smZoomCell(n,'<path d="'+area(d-u/2+.4,d+u/2-.4,-D/2,D/2)+'"/>',x,y,d<=q?d/R*180/Math.PI:90,D)});
+  i+=g.nums.length;
+ });
+ return {s,h:cy+2};
+}
+function smSummary(isl){
+ const by=new Map();isl.rows.flat().forEach(n=>{const k=smDay.names[n]||'';by.set(k,[...(by.get(k)||[]),n])});
+ return '<div class="sm-sum">'+[...by].map(([name,nums])=>smGroupHtml({name,nums},'')).join('')+'</div>';
+}
 function renderSmDetail(){
- const isl=SM_ISLANDS[smSel];
- let html='<div class="sm-dhead"><h3>'+esc(isl.title)+'</h3><button type="button" onclick="document.getElementById(\'smMap\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">全体図へ戻る</button></div>';
- if(isl.id==='L1')html+=smGroups(SM_CURVE).map((g,i)=>smGroupHtml(g,i?'':smArc())).join('')+smGroups(SM_WALL).map(g=>smGroupHtml(g,smCells(g.nums))).join('');
- else isl.rows.forEach((nums,ri)=>{html+=(isl.rows.length>1?'<p class="sm-side">'+(ri?'下側の列':'上側の列')+'　左から順</p>':'')+smParts(isl.rids[ri],nums).map(p=>p.nums?smGroups(p.nums).map(g=>smGroupHtml(g,smCells(g.nums))).join(''):'<p class="sm-pillar'+(p.kind==='p'?'':' '+p.kind)+'">'+({p:'柱',g:'柱（推測）',e:'空き'})[p.kind]+'　'+p.w+'台分</p>').join('')});
- document.getElementById('smDetail').innerHTML=html;
+ const isl=SM_ISLANDS[smSel],z=isl.id==='L1'?smZoomCurve():isl.id==='L9'?null:smZoomRows(isl);
+ const pic=z?'<svg class="sm-zoom" viewBox="0 0 '+SM_ZW+' '+z.h.toFixed(1)+'" aria-label="'+esc(isl.title)+'の拡大図">'+z.s+'</svg>':'<svg class="sm-zoom" viewBox="0 0 '+SM_ZW+' '+(SM_ZH+2)+'">'+smZoomCell(1310,'<rect x="1" y="1" width="20" height="'+SM_ZH+'" rx="2.5"/>',11,1+SM_ZH/2,90,SM_ZH)+'</svg>';
+ document.getElementById('smDetail').innerHTML='<div class="sm-dhead"><h3>'+esc(isl.title)+'</h3><button type="button" onclick="document.getElementById(\'smMap\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">全体図へ戻る</button></div>'+pic+'<p class="small">台をタップすると、詳しいデータが出ます。</p>'+smSummary(isl);
 }
 function smRanges(nums){
  // 店の番号で連続していれば「572〜585」のようにまとめる
